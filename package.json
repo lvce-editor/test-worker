@@ -27,8 +27,8 @@
     "@lvce-editor/eslint-config": "^18.17.0",
     "@lvce-editor/eslint-plugin-tsconfig": "^18.17.0",
     "@types/node": "^25.9.9",
-    "eslint": "^10.15.0",
-    "knip": "^6.48.0",
+    "eslint": "^10.16.0",
+    "knip": "^6.49.0",
     "prettier": "^3.10.1",
     "typescript": "^6.0.3"
   },
