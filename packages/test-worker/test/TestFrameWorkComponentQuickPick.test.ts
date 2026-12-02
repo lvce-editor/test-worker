@@ -13,6 +13,17 @@ test('open', async () => {
   expect(mockRpc.invocations).toEqual([['Viewlet.openWidget', 'QuickPick', 'everything']])
 })
 
+test('showRecent', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'QuickPick.showRecent'() {
+      return undefined
+    },
+  })
+
+  await QuickPick.showRecent()
+  expect(mockRpc.invocations).toEqual([['QuickPick.showRecent']])
+})
+
 test('handleInput', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
     'QuickPick.handleInput'() {
