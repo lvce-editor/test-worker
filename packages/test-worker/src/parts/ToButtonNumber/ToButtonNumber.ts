@@ -1,3 +1,5 @@
+import { UnsupportedButtonTypeError } from '../UnsupportedButtonTypeError/UnsupportedButtonTypeError.ts'
+
 export const toButtonNumber = (buttonType: string): number => {
   switch (buttonType) {
     case 'left':
@@ -7,6 +9,6 @@ export const toButtonNumber = (buttonType: string): number => {
     case 'right':
       return 2
     default:
-      throw new Error(`unsupported button type: ${buttonType}`)
+      throw new UnsupportedButtonTypeError(buttonType)
   }
 }
