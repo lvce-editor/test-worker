@@ -20,6 +20,10 @@ export const refresh = async (): Promise<void> => {
   await DirectViewWorker.invoke('ProcessExplorer', 'ProcessExplorer.refresh')
 }
 
+export const setUpdateInterval = async (interval: number): Promise<void> => {
+  await RendererWorker.invoke('ProcessExplorer.setUpdateInterval', interval)
+}
+
 export const collapseAll = async (): Promise<void> => {
   await DirectViewWorker.invoke('ProcessExplorer', 'ProcessExplorer.collapseAll')
 }

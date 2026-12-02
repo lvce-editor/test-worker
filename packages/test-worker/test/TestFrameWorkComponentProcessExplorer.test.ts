@@ -68,10 +68,15 @@ test('command helpers', async () => {
     'ProcessExplorer.refresh'() {
       return undefined
     },
+    'ProcessExplorer.setUpdateInterval'() {
+      return undefined
+    },
   })
 
   await ProcessExplorer.open()
+  await ProcessExplorer.setUpdateInterval(-1)
   await ProcessExplorer.refresh()
+  await ProcessExplorer.setUpdateInterval(1000)
   await ProcessExplorer.collapseAll()
   await ProcessExplorer.expandAll()
   await ProcessExplorer.focusFirst()
@@ -88,7 +93,9 @@ test('command helpers', async () => {
 
   expect(mockRpc.invocations).toEqual([
     ['Developer.openProcessExplorer'],
+    ['ProcessExplorer.setUpdateInterval', -1],
     ['ProcessExplorer.refresh'],
+    ['ProcessExplorer.setUpdateInterval', 1000],
     ['ProcessExplorer.collapseAll'],
     ['ProcessExplorer.expandAll'],
     ['ProcessExplorer.focusFirst'],
