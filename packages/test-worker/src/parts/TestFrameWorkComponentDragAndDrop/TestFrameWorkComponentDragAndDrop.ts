@@ -1,6 +1,8 @@
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import { AssertionError } from '../AssertionError/AssertionError.ts'
 import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
+import * as Explorer from '../TestFrameWorkComponentExplorer/TestFrameWorkComponentExplorer.ts'
+import * as Main from '../TestFrameWorkComponentMain/TestFrameWorkComponentMain.ts'
 
 interface DropSessionStringItem {
   readonly kind: 'string'
@@ -19,6 +21,16 @@ export type DropSessionItem = DropSessionFileItem | DropSessionStringItem
 
 export const createDropSession = (items: readonly DropSessionItem[]): Promise<number> => {
   return RendererProcess.invoke('TestFrameWork.createDropSession', items)
+}
+
+export const dropOnMain = async (items: readonly DropSessionItem[]): Promise<void> => {
+  const dropId = await createDropSession(items)
+  await Main.handleDrop(dropId)
+}
+
+export const dropOnExplorer = async (items: readonly DropSessionItem[], x: number, y: number): Promise<void> => {
+  const dropId = await createDropSession(items)
+  await Explorer.handleDrop(x, y, dropId)
 }
 
 export interface DragDataItem {

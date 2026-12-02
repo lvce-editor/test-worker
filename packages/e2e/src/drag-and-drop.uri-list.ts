@@ -10,10 +10,7 @@ export const test: Test = async ({ DragAndDrop, Editor, expect, FileSystem, Loca
   const first = `${workspaceUrl}/left.txt`
   const second = `${workspaceUrl}/right.txt`
 
-  const dropId = await DragAndDrop.createDropSession([
-    { kind: 'string', type: 'text/uri-list', value: `# ignored comment\r\n${first}\r\n\r\n${second}\r\n` },
-  ])
-  await Main.handleDrop(dropId)
+  await DragAndDrop.dropOnMain([{ kind: 'string', type: 'text/uri-list', value: `# ignored comment\r\n${first}\r\n\r\n${second}\r\n` }])
 
   const tabs = Locator('.MainTab')
   const firstTab = Locator('.MainTab[title$="left.txt"]')

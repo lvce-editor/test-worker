@@ -26,6 +26,50 @@ test('createDropSession invokes renderer process', async () => {
   expect(rpc.invocations).toEqual([['TestFrameWork.createDropSession', items]])
 })
 
+test('dropOnMain passes the new session to the editor area', async () => {
+  const rpc = createMockRpc({
+    commandMap: {
+      'TestFrameWork.createDropSession'() {
+        return 42
+      },
+    },
+  })
+  RendererProcess.state.rpc = rpc
+  using mockRpc = RendererWorker.registerMockRpc({
+    'Main.handleDrop'() {
+      return undefined
+    },
+  })
+  const items = [{ kind: 'string' as const, type: 'text/uri-list', value: 'file:///test.txt' }]
+
+  await DragAndDrop.dropOnMain(items)
+
+  expect(rpc.invocations[0]).toEqual(['TestFrameWork.createDropSession', items])
+  expect(mockRpc.invocations).toEqual([['Main.handleDrop', 42]])
+})
+
+test('dropOnExplorer passes the drop coordinates and new session to Explorer', async () => {
+  const rpc = createMockRpc({
+    commandMap: {
+      'TestFrameWork.createDropSession'() {
+        return 42
+      },
+    },
+  })
+  RendererProcess.state.rpc = rpc
+  using mockRpc = RendererWorker.registerMockRpc({
+    'Explorer.handleDrop'() {
+      return undefined
+    },
+  })
+  const items = [{ file: new File(['content'], 'test.txt'), kind: 'file' as const, type: 'text/plain' }]
+
+  await DragAndDrop.dropOnExplorer(items, 150, 250)
+
+  expect(rpc.invocations[0]).toEqual(['TestFrameWork.createDropSession', items])
+  expect(mockRpc.invocations).toEqual([['Explorer.handleDrop', 150, 250, 42]])
+})
+
 test('getDragData returns the prepared payload', async () => {
   const dragData = { items: [{ data: 'live-component-state:///7.json', type: 'text/uri-list' }], label: 'Explorer' }
   using mockRpc = RendererWorker.registerMockRpc({
