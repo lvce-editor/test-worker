@@ -7,6 +7,10 @@ export const open = async (): Promise<void> => {
   await RendererWorker.invoke('Viewlet.openWidget', ViewletModuleId.QuickPick, 'everything')
 }
 
+export const showRecent = async (): Promise<void> => {
+  await RendererWorker.invoke('QuickPick.showRecent')
+}
+
 export const handleInput = async (value: string): Promise<void> => {
   await DirectViewWorker.invoke('QuickPick', 'QuickPick.handleInput', value, 0)
 }
