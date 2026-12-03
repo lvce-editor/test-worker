@@ -2,7 +2,7 @@ version: 1
 pages:
   build_type: workflow
 requiredStatusChecks:
-  - pr (ubuntu-24.04)
+  - pr (ubuntu-26.04)
   - pr (macos-15)
   - pr (windows-2025)
 settings:
