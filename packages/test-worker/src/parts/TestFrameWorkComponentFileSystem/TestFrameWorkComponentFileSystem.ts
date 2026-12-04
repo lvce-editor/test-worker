@@ -20,7 +20,7 @@ export const writeJson = async (uri: string, data: unknown): Promise<void> => {
 }
 
 export const readFile = async (uri: string): Promise<string> => {
-  return RendererWorker.invoke('FileSystem.readFile', uri)
+  return RendererWorker.readFile(uri)
 }
 
 export const addFileHandle = async (file: File | FileSystemHandle): Promise<void> => {

@@ -9,7 +9,7 @@ export const add = async (uri: string): Promise<void> => {
 }
 
 export const get = async (): Promise<readonly string[]> => {
-  return RendererWorker.invoke('RecentlyOpened.getRecentlyOpened') as Promise<readonly string[]>
+  return RendererWorker.getRecentlyOpened()
 }
 
 export const remove = async (uri: string): Promise<void> => {

@@ -8,7 +8,7 @@ export interface ComponentInfo {
 }
 
 export const getComponents = async (): Promise<readonly ComponentInfo[]> => {
-  return RendererWorker.invoke('ComponentState.getComponents')
+  return RendererWorker.getComponents()
 }
 
 export const getState = async <T = unknown>(uid: number): Promise<T> => {

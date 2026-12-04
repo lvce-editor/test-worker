@@ -1,5 +1,6 @@
-import { test, expect } from '@jest/globals'
+import { test, expect, jest } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
+import * as Callback from '../src/parts/Callback/Callback.ts'
 import * as QuickPick from '../src/parts/TestFrameWorkComponentQuickPick/TestFrameWorkComponentQuickPick.ts'
 
 test('open', async () => {
@@ -190,21 +191,23 @@ test('executeCommand', async () => {
 })
 
 test('selectItem2', async () => {
+  const callbackId = 0.25
+  const random = jest.spyOn(Math, 'random').mockReturnValue(callbackId)
   using mockRpc = RendererWorker.registerMockRpc({
-    async 'QuickPick.selectItem'(label: string) {
-      return
+    'QuickPick.selectItem'() {
+      Callback.executeCallback(callbackId)
     },
-    async 'Test.registerTestCommand'(commandId: string) {
-      return
-    },
+    'Test.registerTestCommand'() {},
   })
 
-  const selectPromise = QuickPick.selectItem2({ callbackCommand: 'testCommand', label: 'testLabel' })
+  try {
+    await QuickPick.selectItem2({ callbackCommand: 'testCommand', label: 'testLabel' })
+  } finally {
+    random.mockRestore()
+  }
 
-  // Wait for RPC calls to be made, but don't wait indefinitely for the callback
-  const timeoutPromise = new Promise<void>((resolve) => setTimeout(resolve, 100))
-  await Promise.race([selectPromise, timeoutPromise])
-
-  expect(mockRpc.invocations).toContainEqual(['Test.registerTestCommand', 'testCommand'])
-  expect(mockRpc.invocations).toContainEqual(['QuickPick.selectItem', 'testLabel'])
+  expect(mockRpc.invocations).toEqual([
+    ['Test.registerTestCommand', 'testCommand'],
+    ['QuickPick.selectItem', 'testLabel'],
+  ])
 })

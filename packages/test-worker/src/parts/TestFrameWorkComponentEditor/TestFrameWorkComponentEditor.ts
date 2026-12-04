@@ -190,11 +190,11 @@ export const type = async (text: string): Promise<void> => {
 }
 
 export const findAllReferences = async (): Promise<void> => {
-  await RendererWorker.invoke('SideBar.show', 'References', /* focus */ true)
+  await RendererWorker.showSideBar('References', /* focus */ true)
 }
 
 export const findAllImplementations = async (): Promise<void> => {
-  await RendererWorker.invoke('SideBar.show', 'Implementations', /* focus */ true)
+  await RendererWorker.showSideBar('Implementations', /* focus */ true)
 }
 
 export const setSelections = async (selections: Uint32Array | readonly number[]): Promise<void> => {
@@ -473,9 +473,9 @@ export const shouldHaveDiagnostics = async (expectedDiagnostics: readonly Diagno
 
 export const shouldHaveDiagnosticProviderResult = async (expectedDiagnostics: readonly Diagnostic[], editorId = 1): Promise<void> => {
   const [languageId, text, uri] = await Promise.all([
-    EditorWorker.invoke('Editor.getLanguageId', editorId),
+    EditorWorker.getLanguageId(editorId),
     EditorWorker.invoke('Editor.getText', editorId),
-    EditorWorker.invoke('Editor.getUri', editorId),
+    EditorWorker.getUri(editorId),
   ])
   const textDocument = {
     documentId: editorId,

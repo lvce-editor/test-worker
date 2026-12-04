@@ -65,7 +65,7 @@ export const shouldHaveImage = async (expectedUri: string): Promise<void> => {
   if (!(actualImage instanceof Blob)) {
     throw new AssertionError(`expected clipboard to have image "${expectedUri}" but it had no image`)
   }
-  const expectedImage = await RendererWorker.invoke('FileSystem.getBlob', expectedUri)
+  const expectedImage = await RendererWorker.getBlob(expectedUri)
   if (!(expectedImage instanceof Blob)) {
     throw new AssertionError(`expected image "${expectedUri}" could not be read`)
   }

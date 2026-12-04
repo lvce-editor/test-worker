@@ -47,11 +47,11 @@ export const executeCompletionProvider = async (
 }
 
 export const enableWorkspace = async (id: string): Promise<void> => {
-  await ExtensionManagementWorker.invoke('Extensions.enableWorkspace', id)
+  await ExtensionManagementWorker.enableWorkspace(id)
 }
 
 export const disableWorkspace = async (id: string): Promise<void> => {
-  await ExtensionManagementWorker.invoke('Extensions.disableWorkspace', id)
+  await ExtensionManagementWorker.disableWorkspace(id)
 }
 
 export const addNodeExtension = async (relativePath: string): Promise<void> => {
