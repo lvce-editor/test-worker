@@ -5,7 +5,7 @@ import * as ConditionErrors from '../src/parts/ConditionErrors/ConditionErrors.t
 import * as ConditionType from '../src/parts/ConditionType/ConditionType.ts'
 import { parseCssSelector } from '../src/parts/ParseCssSelector/ParseCssSelector.ts'
 
-const createLocator = (selector: string, { hasText = '', nth = -1 }: { readonly hasText?: string; readonly nth?: number } = {}): ILocatorInternal => {
+const createLocator = (selector: string, { hasText = '' }: { readonly hasText?: string } = {}): ILocatorInternal => {
   const parsed = parseCssSelector(selector)
   return {
     _parsed: [
@@ -18,14 +18,6 @@ const createLocator = (selector: string, { hasText = '', nth = -1 }: { readonly 
             },
           ]
         : []),
-      ...(nth === -1
-        ? []
-        : [
-            {
-              index: nth,
-              type: 4 as const,
-            },
-          ]),
     ],
     _selector: selector,
   }

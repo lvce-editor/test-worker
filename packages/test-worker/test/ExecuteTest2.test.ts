@@ -37,8 +37,8 @@ const testFunction5 = async (): Promise<void> => {
 }
 
 const timestampGenerator7 = (): number => 5000
-const receivedGlobals: any = {}
-const testFunction7 = async (globals: any): Promise<void> => {
+const receivedGlobals: Record<string, unknown> = {}
+const testFunction7 = async (globals: unknown): Promise<void> => {
   Object.assign(receivedGlobals, globals)
 }
 
@@ -76,7 +76,7 @@ test('executeTest2 with failing test function', async () => {
 
   expect(result.name).toBe('failing-test')
   expect(result.error).toBeInstanceOf(Error)
-  expect(result.error.message).toBe('Test failed')
+  expect(result.error).toMatchObject({ message: 'Test failed' })
   expect(result.start).toBe(2000)
   expect(result.end).toBe(2000)
   expect(result.duration).toBe(0)

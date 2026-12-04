@@ -1,6 +1,6 @@
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 
-export const update = (settings: any): Promise<void> => {
+export const update = (settings: unknown): Promise<void> => {
   return RendererWorker.invoke('Preferences.update', settings)
 }
 

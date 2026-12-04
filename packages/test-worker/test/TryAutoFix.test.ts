@@ -15,11 +15,11 @@ const testFileState = {
 }
 const escapeRegex = /[.*+?^${}()|[\]\\]/g
 
-const setLocation = (href: string): (() => void) => {
+const setLocation = (): (() => void) => {
   const originalDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'location')
   Object.defineProperty(globalThis, 'location', {
     configurable: true,
-    value: new URL(href),
+    value: new URL('http://localhost:3000'),
   })
   return () => {
     if (originalDescriptor) {
@@ -78,7 +78,7 @@ test('tryAutoFixWith returns early when there is no latest test item', async () 
       return undefined
     },
   })
-  const restoreLocation = setLocation('http://localhost:3000')
+  const restoreLocation = setLocation()
   setAutoFixError({ expected: true }, { actual: true })
 
   await tryAutoFixWith()
@@ -96,7 +96,7 @@ test('tryAutoFixWith returns early for unsupported url scheme', async () => {
       return undefined
     },
   })
-  const restoreLocation = setLocation('http://localhost:3000')
+  const restoreLocation = setLocation()
   setAutoFixError({ expected: true }, { actual: true })
   pushLatestTestInfo('memfs:///file.ts', PlatformType.Web)
 
@@ -134,7 +134,7 @@ export const test = async ({ ChatDebug }) => {
       return undefined
     },
   })
-  const restoreLocation = setLocation('http://localhost:3000')
+  const restoreLocation = setLocation()
   jest.spyOn(Date, 'now').mockImplementation(() => 999)
   const consoleInfoSpy = jest.spyOn(console, 'info').mockImplementation(() => {})
   setAutoFixError({ actual: false }, { actual: true })
@@ -188,7 +188,7 @@ export const test = async ({ ChatDebug }) => {
       return undefined
     },
   })
-  const restoreLocation = setLocation('http://localhost:3000')
+  const restoreLocation = setLocation()
   jest.spyOn(Date, 'now').mockImplementation(() => 321)
   jest.spyOn(console, 'info').mockImplementation(() => {})
   setAutoFixError({ input: 'abc' }, { ignored: true, input: 'def' })
@@ -257,7 +257,7 @@ export const test = async ({ ChatDebug }) => {
       return undefined
     },
   })
-  const restoreLocation = setLocation('http://localhost:3000')
+  const restoreLocation = setLocation()
   jest.spyOn(console, 'info').mockImplementation(() => {})
   setAutoFixError(
     {
@@ -351,7 +351,7 @@ export const test = async ({ ChatDebug }) => {
       return undefined
     },
   })
-  const restoreLocation = setLocation('http://localhost:3000')
+  const restoreLocation = setLocation()
   jest.spyOn(console, 'info').mockImplementation(() => {})
   setAutoFixError(
     {
@@ -435,7 +435,7 @@ test.each(['export const test = () => {}', 'await ChatDebug.shouldHavePayload(tr
     using mockRpc = RendererWorker.registerMockRpc({
       'FileSystem.readFile': () => content,
     })
-    const restoreLocation = setLocation('http://localhost:3000')
+    const restoreLocation = setLocation()
     setAutoFixError(true, true)
     pushLatestTestInfo(fileUrl)
     const originalError = AutoFixState.get()

@@ -6,7 +6,7 @@ import * as MemoryClipBoardState from '../MemoryClipBoardState/MemoryClipBoardSt
 import * as ClipBoard from '../TestFrameWorkComponentClipBoard/TestFrameworkComponentClipBoard.ts'
 import * as TestType from '../TestType/TestType.ts'
 
-const getAutoFixProperties = (error: any): any => {
+const getAutoFixProperties = (error: unknown): Pick<ExecuteTestResult, 'autoFixError' | 'overlayActions'> => {
   const isChatDebugPayloadError = error instanceof ChatDebugShouldHavePayloadError && error.actualPayload !== undefined
   const autoFixProperties = isChatDebugPayloadError
     ? {
@@ -27,7 +27,12 @@ const getAutoFixProperties = (error: any): any => {
   return autoFixProperties
 }
 
-export const executeTest2 = async (name: string, fn: any, globals: any, timestampGenerator: () => number): Promise<ExecuteTestResult> => {
+export const executeTest2 = async <T>(
+  name: string,
+  fn: (globals: T) => unknown,
+  globals: T,
+  timestampGenerator: () => number,
+): Promise<ExecuteTestResult> => {
   const getTimestamp = timestampGenerator
   const start = getTimestamp()
   let error = await callFunction(fn, globals)
@@ -49,7 +54,8 @@ export const executeTest2 = async (name: string, fn: any, globals: any, timestam
       name,
       ...autoFixProperties,
       start,
-      text: `test failed: ${error}`,
+      // eslint-disable-next-line @typescript-eslint/no-base-to-string -- Match native stringification for arbitrary values thrown by test scripts.
+      text: `test failed: ${String(error)}`,
       type: TestType.Fail,
     }
   }

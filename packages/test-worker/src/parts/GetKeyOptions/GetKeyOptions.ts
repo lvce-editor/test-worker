@@ -1,6 +1,12 @@
+interface KeyOptions {
+  altKey: boolean
+  ctrlKey: boolean
+  key: string
+  shiftKey: boolean
+}
 import * as Key from '../Key/Key.ts'
 
-const applyKeyPart = (part: string, options: any): void => {
+const applyKeyPart = (part: string, options: KeyOptions): void => {
   switch (part) {
     case Key.Alt: {
       options.altKey = true
@@ -24,7 +30,7 @@ const applyKeyPart = (part: string, options: any): void => {
   }
 }
 
-export const getKeyOptions = (rawKey: string): any => {
+export const getKeyOptions = (rawKey: string): Readonly<KeyOptions> => {
   if (rawKey.includes('+')) {
     const parts = rawKey.split('+')
     const options = {

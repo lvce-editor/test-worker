@@ -90,13 +90,19 @@ test('disableMemoryClipBoard', async () => {
   expect(MemoryClipBoardState.isEnabled()).toBe(false)
 })
 
-test('shouldHaveText - correct', async () => {
+test.each([
+  { actual: 'hello', description: 'correct', expected: 'hello' },
+  { actual: 'Hello World 123', description: 'regex success', expected: helloNumberRegex },
+  { actual: '', description: 'empty string', expected: '' },
+  { actual: 'Hello\nWorld\t!', description: 'special characters', expected: 'Hello\nWorld\t!' },
+  { actual: 'test@example.com', description: 'regex with special characters', expected: emailRegex },
+])('shouldHaveText - $description', async ({ actual, expected }) => {
   using mockRpc = RendererWorker.registerMockRpc({
     'ClipBoard.readMemoryText'() {
-      return 'hello'
+      return actual
     },
   })
-  await ClipBoard.shouldHaveText('hello')
+  await ClipBoard.shouldHaveText(expected)
   expect(mockRpc.invocations).toEqual([['ClipBoard.readMemoryText']])
 })
 
@@ -233,16 +239,6 @@ test('shouldHaveImage - different sizes', async () => {
   expect(mockRpc.invocations).toEqual([['ClipBoard.readMemoryImage'], ['FileSystem.getBlob', expectedUri]])
 })
 
-test('shouldHaveText - regex success', async () => {
-  using mockRpc = RendererWorker.registerMockRpc({
-    'ClipBoard.readMemoryText'() {
-      return 'Hello World 123'
-    },
-  })
-  await ClipBoard.shouldHaveText(helloNumberRegex)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.readMemoryText']])
-})
-
 test('shouldHaveText - regex error', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
     'ClipBoard.readMemoryText'() {
@@ -262,34 +258,4 @@ test('writeText', async () => {
   const text = 'test content'
   await ClipBoard.writeText(text)
   expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', text]])
-})
-
-test('shouldHaveText - empty string', async () => {
-  using mockRpc = RendererWorker.registerMockRpc({
-    'ClipBoard.readMemoryText'() {
-      return ''
-    },
-  })
-  await ClipBoard.shouldHaveText('')
-  expect(mockRpc.invocations).toEqual([['ClipBoard.readMemoryText']])
-})
-
-test('shouldHaveText - special characters', async () => {
-  using mockRpc = RendererWorker.registerMockRpc({
-    'ClipBoard.readMemoryText'() {
-      return 'Hello\nWorld\t!'
-    },
-  })
-  await ClipBoard.shouldHaveText('Hello\nWorld\t!')
-  expect(mockRpc.invocations).toEqual([['ClipBoard.readMemoryText']])
-})
-
-test('shouldHaveText - regex with special characters', async () => {
-  using mockRpc = RendererWorker.registerMockRpc({
-    'ClipBoard.readMemoryText'() {
-      return 'test@example.com'
-    },
-  })
-  await ClipBoard.shouldHaveText(emailRegex)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.readMemoryText']])
 })

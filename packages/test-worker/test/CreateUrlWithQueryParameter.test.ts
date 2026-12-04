@@ -4,44 +4,19 @@ import { createUrlWithQueryParameter } from '../src/parts/CreateUrlWithQueryPara
 const mockLocationHref = 'http://localhost:3000'
 
 describe('createUrlWithQueryParameter', () => {
-  test('adds time query parameter to URL', () => {
-    const url = 'https://example.com'
+  test.each([
+    { name: 'adds time query parameter to URL', preserved: 'https://example.com', url: 'https://example.com' },
+    { name: 'preserves existing URL structure', preserved: '/path/to/resource', url: 'https://example.com/path/to/resource' },
+    { name: 'handles URLs with existing query parameters', preserved: 'existing=param', url: 'https://example.com?existing=param' },
+    { name: 'handles relative URLs', preserved: '/relative/path', url: '/relative/path' },
+    { name: 'handles empty string URL', preserved: mockLocationHref, url: '' },
+    { name: 'handles URLs with fragments', preserved: '#section', url: 'https://example.com#section' },
+  ])('$name', ({ preserved, url }) => {
     const time = Date.now()
     const result = createUrlWithQueryParameter(url, mockLocationHref, time)
 
-    expect(result).toContain('https://example.com')
-    expect(result).toContain('time=')
-    expect(result).toContain(`time=${time}`)
-  })
-
-  test('preserves existing URL structure', () => {
-    const url = 'https://example.com/path/to/resource'
-    const time = Date.now()
-    const result = createUrlWithQueryParameter(url, mockLocationHref, time)
-
-    expect(result).toContain('https://example.com/path/to/resource')
-    expect(result).toContain('time=')
-    expect(result).toContain(`time=${time}`)
-  })
-
-  test('handles URLs with existing query parameters', () => {
-    const url = 'https://example.com?existing=param'
-    const time = Date.now()
-    const result = createUrlWithQueryParameter(url, mockLocationHref, time)
-
-    expect(result).toContain('existing=param')
-    expect(result).toContain('time=')
-    expect(result).toContain(`time=${time}`)
-  })
-
-  test('handles relative URLs', () => {
-    const url = '/relative/path'
-    const time = Date.now()
-    const result = createUrlWithQueryParameter(url, mockLocationHref, time)
-
-    expect(result).toContain('/relative/path')
-    expect(result).toContain('time=')
-    expect(result).toContain(`time=${time}`)
+    expect(result).toContain(preserved)
+    expect(new URL(result).searchParams.get('time')).toBe(String(time))
   })
 
   test('time parameter is numeric timestamp', () => {
@@ -70,24 +45,5 @@ describe('createUrlWithQueryParameter', () => {
 
     expect(timeParam1).toBe('1234567890')
     expect(timeParam2).toBe('1234567891')
-  })
-
-  test('handles empty string URL', () => {
-    const url = ''
-    const time = Date.now()
-    const result = createUrlWithQueryParameter(url, mockLocationHref, time)
-
-    expect(result).toContain('time=')
-    expect(result).toContain(`time=${time}`)
-  })
-
-  test('handles URLs with fragments', () => {
-    const url = 'https://example.com#section'
-    const time = Date.now()
-    const result = createUrlWithQueryParameter(url, mockLocationHref, time)
-
-    expect(result).toContain('#section')
-    expect(result).toContain('time=')
-    expect(result).toContain(`time=${time}`)
   })
 })

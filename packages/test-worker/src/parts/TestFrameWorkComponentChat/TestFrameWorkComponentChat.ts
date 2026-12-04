@@ -48,7 +48,7 @@ export const handleClickClose = async (): Promise<void> => {
 }
 
 export const shouldHaveComposerSelection = async (start: number, end: number): Promise<void> => {
-  const selection = await DirectViewWorker.invoke('Chat', 'Chat.getComposerSelection')
+  const selection = await DirectViewWorker.invoke<{ readonly start: number; readonly end: number }>('Chat', 'Chat.getComposerSelection')
   if (selection.start !== start || selection.end !== end) {
     throw new Error(`Expected selection to be { start: ${start}, end: ${end} }, but got { start: ${selection.start}, end: ${selection.end} }`)
   }
@@ -114,7 +114,7 @@ export const mockOpenApiStreamPushChunk = async (chunk: string): Promise<void> =
   await DirectViewWorker.invoke('Chat', 'Chat.mockOpenApiStreamPushChunk', chunk)
 }
 
-export const openMockSession = async (sessionId: string, messages: readonly any[]): Promise<void> => {
+export const openMockSession = async (sessionId: string, messages: readonly unknown[]): Promise<void> => {
   await DirectViewWorker.invoke('Chat', 'Chat.openMockSession', sessionId, messages)
 }
 
@@ -160,11 +160,11 @@ export const setAuthEnabled = async (enabled: boolean): Promise<void> => {
   await DirectViewWorker.invoke('Chat', 'Chat.setAuthEnabled', enabled)
 }
 
-export const mockBackendAuthResponse = async (response: any): Promise<void> => {
+export const mockBackendAuthResponse = async (response: unknown): Promise<void> => {
   await DirectViewWorker.invoke('Chat', 'Chat.mockBackendAuthResponse', response)
 }
 
-export const mockOpenApiRequestGetAll = async (): Promise<readonly any[]> => {
+export const mockOpenApiRequestGetAll = async (): Promise<readonly unknown[]> => {
   return RendererWorker.invoke('Chat.mockOpenApiRequestGetAll')
 }
 
@@ -245,7 +245,7 @@ export const handleProjectListContextMenu = async (id: number, x: number, y: num
 
 export interface MockOpenAiResponseOptions {
   readonly status: number
-  readonly value: any
+  readonly value: unknown
 }
 
 export const mockOpenAiResponse = async (options: MockOpenAiResponseOptions): Promise<void> => {
@@ -280,11 +280,11 @@ export const setNowForTest = async (now: number): Promise<void> => {
   await DirectViewWorker.invoke('Chat', 'Chat.setNowForTest', now)
 }
 
-export const getAuthState = async (): Promise<any> => {
+export const getAuthState = async (): Promise<unknown> => {
   return RendererWorker.invoke('Chat.getAuthState')
 }
 
-export const setShowChatListTime = async (showTime: boolean): Promise<any> => {
+export const setShowChatListTime = async (showTime: boolean): Promise<unknown> => {
   return DirectViewWorker.invoke('Chat', 'Chat.setShowChatListTime', showTime)
 }
 

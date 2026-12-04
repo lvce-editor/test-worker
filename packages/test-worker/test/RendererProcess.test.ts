@@ -3,7 +3,7 @@ import { afterEach, expect, jest, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import * as RendererProcess from '../src/parts/RendererProcess/RendererProcess.ts'
 
-const directInvoke = jest.fn<(...params: readonly any[]) => Promise<any>>()
+const directInvoke = jest.fn<(...params: readonly unknown[]) => Promise<unknown>>()
 const directRpc = {
   dispose: async (): Promise<void> => {},
   invoke: directInvoke,

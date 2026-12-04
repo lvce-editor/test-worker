@@ -12,7 +12,7 @@ test('locatorInvoke: with WebViewState', async () => {
       return 'ok'
     },
   })
-  const locator: any = { webViewId: 'web' }
+  const locator: unknown = { webViewId: 'web' }
   WebViewState.set('web', { invoke: mockRpc.invoke })
 
   const result = await LocatorInvoke.locatorInvoke(locator, 'TestFrameWork.performAction', locator, 'click', 1)
@@ -26,7 +26,7 @@ test('locatorInvoke: with RendererWorker', async () => {
       return 'ok'
     },
   })
-  const locator: any = {}
+  const locator: unknown = {}
 
   const result = await LocatorInvoke.locatorInvoke(locator, 'TestFrameWork.performAction', locator, 'hover', 2)
   expect(result).toBe('ok')
@@ -38,6 +38,5 @@ test('locatorInvoke: asserts', async () => {
   await expect(LocatorInvoke.locatorInvoke(undefined, 'click')).rejects.toThrow(expectedObjectError)
 
   // string assertion
-  // @ts-ignore
   await expect(LocatorInvoke.locatorInvoke({}, 123)).rejects.toThrow(expectedStringError)
 })

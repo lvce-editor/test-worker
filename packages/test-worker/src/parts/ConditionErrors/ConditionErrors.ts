@@ -23,7 +23,13 @@ export const toHaveValue = (
 export const toHaveText = async (locator: ILocatorInternal, options: { readonly text: string }): Promise<string> => {
   const locatorString = printLocator(locator)
   const conditionLocator = GetConditionLocator.getConditionLocator(locator)
-  const { actual, wasFound } = await locatorInvoke(locator, 'TestFrameWork.checkConditionError', ConditionType.ToHaveText, conditionLocator, options)
+  const { actual, wasFound } = await locatorInvoke<{ readonly actual?: string | number; readonly wasFound: boolean }>(
+    locator,
+    'TestFrameWork.checkConditionError',
+    ConditionType.ToHaveText,
+    conditionLocator,
+    options,
+  )
   const { text } = options
   if (!wasFound) {
     return `expected selector ${locatorString} to have text "${text}" element was not found`
@@ -34,7 +40,7 @@ export const toHaveText = async (locator: ILocatorInternal, options: { readonly 
 export const toContainText = async (locator: ILocatorInternal, options: { readonly text: string }): Promise<string> => {
   const locatorString = printLocator(locator)
   const conditionLocator = GetConditionLocator.getConditionLocator(locator)
-  const { actual, wasFound } = await locatorInvoke(
+  const { actual, wasFound } = await locatorInvoke<{ readonly actual?: string | number; readonly wasFound: boolean }>(
     locator,
     'TestFrameWork.checkConditionError',
     ConditionType.ToContainText,
@@ -57,7 +63,7 @@ export const toHaveAttribute = async (
 ): Promise<string> => {
   const locatorString = printLocator(locator)
   const conditionLocator = GetConditionLocator.getConditionLocator(locator)
-  const { actual, wasFound } = await locatorInvoke(
+  const { actual, wasFound } = await locatorInvoke<{ readonly actual?: string | number; readonly wasFound: boolean }>(
     locator,
     'TestFrameWork.checkConditionError',
     ConditionType.ToHaveAttribute,
@@ -81,14 +87,24 @@ export const toHaveCount = async (
 ): Promise<string> => {
   const locatorString = printLocator(locator)
   const conditionLocator = GetConditionLocator.getConditionLocator(locator)
-  const { actual } = await locatorInvoke(locator, 'TestFrameWork.checkConditionError', ConditionType.ToHaveCount, conditionLocator)
+  const { actual } = await locatorInvoke<{ readonly actual?: string | number; readonly wasFound: boolean }>(
+    locator,
+    'TestFrameWork.checkConditionError',
+    ConditionType.ToHaveCount,
+    conditionLocator,
+  )
   return `expected ${locatorString} to have count ${count} but was ${actual}`
 }
 
 export const toBeFocused = async (locator: ILocatorInternal): Promise<string> => {
   const locatorString = printLocator(locator)
   const conditionLocator = GetConditionLocator.getConditionLocator(locator)
-  const { actual } = await locatorInvoke(locator, 'TestFrameWork.checkConditionError', ConditionType.ToBeFocused, conditionLocator)
+  const { actual } = await locatorInvoke<{ readonly actual?: string | number; readonly wasFound: boolean }>(
+    locator,
+    'TestFrameWork.checkConditionError',
+    ConditionType.ToBeFocused,
+    conditionLocator,
+  )
   return `expected ${locatorString} to be focused but active element is ${actual}`
 }
 
@@ -100,7 +116,13 @@ export const toHaveClass = async (
 ): Promise<string> => {
   const locatorString = printLocator(locator)
   const conditionLocator = GetConditionLocator.getConditionLocator(locator)
-  const { wasFound } = await locatorInvoke(locator, 'TestFrameWork.checkConditionError', ConditionType.ToHaveClass, conditionLocator, options)
+  const { wasFound } = await locatorInvoke<{ readonly actual?: string | number; readonly wasFound: boolean }>(
+    locator,
+    'TestFrameWork.checkConditionError',
+    ConditionType.ToHaveClass,
+    conditionLocator,
+    options,
+  )
   const { className } = options
   if (!wasFound) {
     return `expected ${locatorString} to have class ${className} but element was not found`
@@ -115,7 +137,13 @@ export const toHaveId = async (
   },
 ): Promise<string> => {
   const conditionLocator = GetConditionLocator.getConditionLocator(locator)
-  const { actual, wasFound } = await locatorInvoke(locator, 'TestFrameWork.checkConditionError', ConditionType.ToHaveId, conditionLocator, options)
+  const { actual, wasFound } = await locatorInvoke<{ readonly actual?: string | number; readonly wasFound: boolean }>(
+    locator,
+    'TestFrameWork.checkConditionError',
+    ConditionType.ToHaveId,
+    conditionLocator,
+    options,
+  )
   const locatorString = printLocator(locator)
   const { id } = options
   if (!wasFound) {
@@ -137,7 +165,13 @@ export const toHaveCss = async (
   },
 ): Promise<string> => {
   const conditionLocator = GetConditionLocator.getConditionLocator(locator)
-  const { actual, wasFound } = await locatorInvoke(locator, 'TestFrameWork.checkConditionError', ConditionType.ToHaveCss, conditionLocator, options)
+  const { actual, wasFound } = await locatorInvoke<{ readonly actual?: string | number; readonly wasFound: boolean }>(
+    locator,
+    'TestFrameWork.checkConditionError',
+    ConditionType.ToHaveCss,
+    conditionLocator,
+    options,
+  )
   const locatorString = printLocator(locator)
   const { key, value } = options
   if (!wasFound) {
@@ -154,7 +188,7 @@ export const toHaveJSProperty = async (
   },
 ): Promise<string> => {
   const conditionLocator = GetConditionLocator.getConditionLocator(locator)
-  const { actual, wasFound } = await locatorInvoke(
+  const { actual, wasFound } = await locatorInvoke<{ readonly actual?: string | number; readonly wasFound: boolean }>(
     locator,
     'TestFrameWork.checkConditionError',
     ConditionType.ToHaveJSProperty,

@@ -13,8 +13,7 @@ test('importTest: success returns module', async () => {
   const dataUrl = toBase64(validModuleCode)
 
   const result = await ImportTest.importTest(dataUrl)
-  expect(result.a).toBe(1)
-  expect(result.b).toBe(2)
+  expect(result).toMatchObject({ a: 1, b: 2 })
   expect(Object.keys(result)).toEqual(['a', 'b'])
 })
 

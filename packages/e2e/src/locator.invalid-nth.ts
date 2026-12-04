@@ -4,7 +4,7 @@ export const name = 'locator.invalid-nth'
 
 export const test: Test = async ({ Locator }) => {
   try {
-    Locator('.DialogContent', { nth: '1' as any })
+    Locator('.DialogContent', { nth: '1' as unknown as number })
     throw new Error('expected locator to throw')
   } catch (error) {
     if (!(error instanceof TypeError)) {

@@ -1,8 +1,9 @@
 import { expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
+import type { ILocatorInternal } from '../src/parts/ILocatorInternal/ILocatorInternal.ts'
 import * as SecretsView from '../src/parts/TestFrameWorkComponentSecretsView/TestFrameWorkComponentSecretsView.ts'
 
-const getSelector = (locator: any): string => locator._selector
+const getSelector = (locator: unknown): string => (locator as ILocatorInternal)._selector
 
 test('show and setData', async () => {
   using mockRpc = RendererWorker.registerMockRpc({

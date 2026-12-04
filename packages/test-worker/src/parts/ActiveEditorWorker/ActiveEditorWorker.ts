@@ -16,7 +16,7 @@ const rendererWorkerCommands = new Set([
   'FindWidget.focusElement',
 ])
 
-export const invokeMainArea = async (commandId: string, ...args: readonly any[]): Promise<any> => {
+export const invokeMainArea = async (commandId: string, ...args: readonly unknown[]): Promise<unknown> => {
   if (!RendererProcess.isInitialized() || rendererWorkerCommands.has(commandId)) {
     return RendererWorker.invoke(commandId, ...args)
   }
@@ -33,7 +33,7 @@ export const invokeMainArea = async (commandId: string, ...args: readonly any[])
   }
 }
 
-export const invoke = async (commandId: string, ...args: readonly any[]): Promise<any> => {
+export const invoke = async (commandId: string, ...args: readonly unknown[]): Promise<unknown> => {
   if (!RendererProcess.isInitialized() || rendererWorkerCommands.has(commandId)) {
     return RendererWorker.invoke(commandId, ...args)
   }

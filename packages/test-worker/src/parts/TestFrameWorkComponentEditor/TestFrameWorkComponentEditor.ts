@@ -197,7 +197,7 @@ export const findAllImplementations = async (): Promise<void> => {
   await RendererWorker.invoke('SideBar.show', 'Implementations', /* focus */ true)
 }
 
-export const setSelections = async (selections: any): Promise<void> => {
+export const setSelections = async (selections: Uint32Array | readonly number[]): Promise<void> => {
   await ActiveEditorWorker.invoke('Editor.setSelections', selections)
 }
 
@@ -361,7 +361,7 @@ export const getText = async (): Promise<string> => {
   return EditorWorker.invoke('Editor.getText', key)
 }
 
-export const getTextAsJson = async <T = any>(): Promise<T> => {
+export const getTextAsJson = async <T = unknown>(): Promise<T> => {
   const text = await getText()
   return JSON.parse(text) as T
 }
@@ -402,7 +402,7 @@ export const getSelections = async (): Promise<Uint32Array> => {
 
 export const shouldHaveText = async (expectedText: string): Promise<void> => {
   let text = await getText()
-  for (let attempt = 1; attempt < editorTextReadAttempts && text !== expectedText; attempt++) {
+  for (let attempt = 1; text !== expectedText && attempt < editorTextReadAttempts; attempt++) {
     await new Promise((resolve) => globalThis.setTimeout(resolve, editorTextReadDelay))
     text = await getText()
   }
@@ -413,7 +413,7 @@ export const shouldHaveText = async (expectedText: string): Promise<void> => {
 
 export const shouldHaveUri = async (expectedUri: string): Promise<void> => {
   let actualUri = await RendererWorker.invoke('GetActiveEditor.getActiveUri')
-  for (let attempt = 1; attempt < editorTextReadAttempts && actualUri !== expectedUri; attempt++) {
+  for (let attempt = 1; actualUri !== expectedUri && attempt < editorTextReadAttempts; attempt++) {
     await new Promise((resolve) => globalThis.setTimeout(resolve, editorTextReadDelay))
     actualUri = await RendererWorker.invoke('GetActiveEditor.getActiveUri')
   }
@@ -436,11 +436,12 @@ export const shouldContainText = async (expectedText: string): Promise<void> => 
 export const shouldHaveTokens = async (expectedTokens: readonly TokenRow[]): Promise<void> => {
   const key = await getEditorKey()
   const text = await EditorWorker.invoke('Editor.getTokens', key)
-  if (!areTokensEqual(text, expectedTokens)) {
-    const stringifiedActual = JSON.stringify(text)
-    const stringifiedExpected = JSON.stringify(expectedTokens)
-    throw new Error(`Expected editor to have tokens ${stringifiedExpected} but was ${stringifiedActual}`)
+  if (areTokensEqual(text, expectedTokens)) {
+    return
   }
+  const stringifiedActual = JSON.stringify(text)
+  const stringifiedExpected = JSON.stringify(expectedTokens)
+  throw new Error(`Expected editor to have tokens ${stringifiedExpected} but was ${stringifiedActual}`)
 }
 
 export const shouldHaveSelections = async (expectedSelections: Uint32Array): Promise<void> => {
@@ -462,11 +463,12 @@ export const redo = async (): Promise<void> => {
 export const shouldHaveDiagnostics = async (expectedDiagnostics: readonly Diagnostic[]): Promise<void> => {
   const key = await getEditorKey()
   const diagnostics = await EditorWorker.invoke('Editor.getDiagnostics', key)
-  if (!areDiagnosticsEqual(diagnostics, expectedDiagnostics)) {
-    const stringifiedActual = JSON.stringify(diagnostics)
-    const stringifiedExpected = JSON.stringify(expectedDiagnostics)
-    throw new Error(`Expected editor to have diagnostics ${stringifiedExpected} but was ${stringifiedActual}`)
+  if (areDiagnosticsEqual(diagnostics, expectedDiagnostics)) {
+    return
   }
+  const stringifiedActual = JSON.stringify(diagnostics)
+  const stringifiedExpected = JSON.stringify(expectedDiagnostics)
+  throw new Error(`Expected editor to have diagnostics ${stringifiedExpected} but was ${stringifiedActual}`)
 }
 
 export const shouldHaveDiagnosticProviderResult = async (expectedDiagnostics: readonly Diagnostic[], editorId = 1): Promise<void> => {
@@ -482,11 +484,12 @@ export const shouldHaveDiagnosticProviderResult = async (expectedDiagnostics: re
     uri,
   }
   const diagnostics = await ExtensionManagementWorker.invoke('Extensions.executeDiagnosticProvider', textDocument)
-  if (!areDiagnosticsEqual(diagnostics, expectedDiagnostics)) {
-    const stringifiedActual = JSON.stringify(diagnostics)
-    const stringifiedExpected = JSON.stringify(expectedDiagnostics)
-    throw new Error(`Expected diagnostic provider result ${stringifiedExpected} but was ${stringifiedActual}`)
+  if (areDiagnosticsEqual(diagnostics, expectedDiagnostics)) {
+    return
   }
+  const stringifiedActual = JSON.stringify(diagnostics)
+  const stringifiedExpected = JSON.stringify(expectedDiagnostics)
+  throw new Error(`Expected diagnostic provider result ${stringifiedExpected} but was ${stringifiedActual}`)
 }
 
 export const enableCompletionsOnType = async (): Promise<void> => {

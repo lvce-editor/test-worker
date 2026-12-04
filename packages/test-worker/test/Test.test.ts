@@ -309,9 +309,14 @@ export const test = async () => {
       assetDir,
     )
   } finally {
-    delete (globalThis as any).__parallelImportEvents
-    delete (globalThis as any).__resolveSecondImportStarted
-    delete (globalThis as any).__secondImportStarted
+    const testGlobals = globalThis as typeof globalThis & {
+      __parallelImportEvents?: string[]
+      __resolveSecondImportStarted?: () => void
+      __secondImportStarted?: Promise<void>
+    }
+    delete testGlobals.__parallelImportEvents
+    delete testGlobals.__resolveSecondImportStarted
+    delete testGlobals.__secondImportStarted
   }
 
   expect(events).toEqual([

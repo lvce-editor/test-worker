@@ -9,15 +9,17 @@ export const findClosingParenthesis = (fileContent: string, startIndex: number):
   for (let index = startIndex; index < fileContent.length;) {
     const character = fileContent[index]
     const nextCharacter = fileContent[index + 1]
-    const stringState = consumeString(stringDelimiter, character)
-    const { consumed: consumedString, stringDelimiter: nextStringDelimiter } = stringState
+    const { consumed: consumedString, stringDelimiter: nextStringDelimiter } = consumeString(stringDelimiter, character)
     stringDelimiter = nextStringDelimiter
     if (consumedString > 0) {
       index += consumedString
       continue
     }
-    const commentState = consumeComment(inBlockComment, inLineComment, character, nextCharacter)
-    const { consumed: consumedComment, inBlockComment: nextInBlockComment, inLineComment: nextInLineComment } = commentState
+    const {
+      consumed: consumedComment,
+      inBlockComment: nextInBlockComment,
+      inLineComment: nextInLineComment,
+    } = consumeComment(inBlockComment, inLineComment, character, nextCharacter)
     inBlockComment = nextInBlockComment
     inLineComment = nextInLineComment
     if (consumedComment > 0) {

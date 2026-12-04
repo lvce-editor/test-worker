@@ -22,8 +22,8 @@ export class Locator implements ILocator {
   }
 
   /**
-   * @deprecated Use commands instead to avoid race conditions.
-   */
+  @deprecated Use commands instead to avoid race conditions.
+  */
   async click({ button = 'left' }: { readonly button?: string } = {}): Promise<void> {
     const options = {
       bubbles: true,
@@ -35,8 +35,8 @@ export class Locator implements ILocator {
   }
 
   /**
-   * @deprecated Use commands instead to avoid race conditions.
-   */
+  @deprecated Use commands instead to avoid race conditions.
+  */
   async hover(): Promise<void> {
     const options = {
       bubbles: true,
@@ -45,32 +45,32 @@ export class Locator implements ILocator {
     return performAction(this, 'hover', options)
   }
 
-  first(): any {
+  first(): Locator {
     return new Locator(this._selector, {}, withNth(this._parsed, 0))
   }
 
-  locator(subSelector: string): any {
+  locator(subSelector: string): Locator {
     const selector = `${this._selector} ${subSelector}`
     return new Locator(selector, {}, [...this._parsed, ...parseCssSelector(subSelector)])
   }
 
-  nth(nth: number): any {
+  nth(nth: number): Locator {
     Assert.number(nth, 'nth must be of type number')
     return new Locator(this._selector, {}, withNth(this._parsed, nth))
   }
 
   /**
-   * @deprecated Use commands instead to avoid race conditions.
-   */
+  @deprecated Use commands instead to avoid race conditions.
+  */
   async type(text: string): Promise<void> {
     const options = { text }
     return performAction(this, 'type', options)
   }
 
   /**
-   * @deprecated Use commands instead to avoid race conditions.
-   */
-  async dispatchEvent(type: string, init: any): Promise<void> {
+  @deprecated Use commands instead to avoid race conditions.
+  */
+  async dispatchEvent(type: string, init: unknown): Promise<void> {
     return performAction(this, 'dispatchEvent', { init, type })
   }
 }

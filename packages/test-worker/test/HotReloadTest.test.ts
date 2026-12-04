@@ -2,7 +2,7 @@ import { afterEach, expect, jest, test } from '@jest/globals'
 import type { TestInfoItem } from '../src/parts/TestInfoCache/TestInfoItem.ts'
 
 const doHotReload = jest.fn(async (_url: string, _platform: number, _assetDir: string) => undefined)
-const getHotReloadArgs = jest.fn((_lastItem: TestInfoItem | undefined, _locationHref: string, _time: number) => undefined as any)
+const getHotReloadArgs = jest.fn((_lastItem: TestInfoItem | undefined, _locationHref: string, _time: number) => undefined as unknown)
 
 jest.unstable_mockModule('../src/parts/DoHotReload/DoHotReload.ts', () => ({
   doHotReload,

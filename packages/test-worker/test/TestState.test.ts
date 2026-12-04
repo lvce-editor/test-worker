@@ -1,8 +1,9 @@
-import { expect, jest, test } from '@jest/globals'
+import { expect, test } from '@jest/globals'
+import { createMockRpc as createRpc } from '@lvce-editor/rpc'
 import * as TestState from '../src/parts/TestState/TestState.ts'
 
-const createMockRpc = (name: string): any => {
-  return { invoke: jest.fn(), name }
+const createMockRpc = (name: string): Parameters<typeof TestState.setMockRpc>[0] => {
+  return Object.assign(createRpc({ commandMap: {} }), { name })
 }
 
 test('addTest and getTests empties queue', () => {
@@ -10,7 +11,7 @@ test('addTest and getTests empties queue', () => {
   TestState.addTest('t2', () => {})
   const tests1 = TestState.getTests()
   expect(Array.isArray(tests1)).toBe(true)
-  expect(tests1.map((t: any) => t.name)).toEqual(['t1', 't2'])
+  expect(tests1.map((t) => t.name)).toEqual(['t1', 't2'])
   const tests2 = TestState.getTests()
   expect(tests2).toEqual([])
 })

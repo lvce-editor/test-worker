@@ -14,7 +14,7 @@ test('transferWebViewPort transfers port successfully', async () => {
   const mockPort = messageChannel.port1
 
   using mockRpc = RendererWorker.registerMockRpc({
-    async 'WebView.getWebViewInfo2'(id: string): Promise<any> {
+    async 'WebView.getWebViewInfo2'(id: string): Promise<unknown> {
       expect(id).toBe(webViewId)
       return mockInfo
     },
@@ -52,7 +52,7 @@ test('transferWebViewPort handles different webViewIds', async () => {
     const mockPort = messageChannel.port1
 
     using mockRpc = RendererWorker.registerMockRpc({
-      async 'WebView.getWebViewInfo2'(id: string): Promise<any> {
+      async 'WebView.getWebViewInfo2'(id: string): Promise<unknown> {
         expect(id).toBe(testCase.webViewId)
         return mockInfo
       },

@@ -20,7 +20,7 @@ class DisposableStore {
   }
 }
 
-test('createPortRpc: creates RPC successfully with ready message', async (): Promise<any> => {
+test('createPortRpc: creates RPC successfully with ready message', async (): Promise<void> => {
   const webViewId = 'test-webview-123'
   const mockWebViewInfo = {
     origin: 'https://example.com',
@@ -32,7 +32,7 @@ test('createPortRpc: creates RPC successfully with ready message', async (): Pro
 
   // Mock RendererWorker for GetWebViewInfo and SetWebViewPort
   using mockRpc = RendererWorker.registerMockRpc({
-    async 'WebView.getWebViewInfo2'(webViewId: string): Promise<any> {
+    async 'WebView.getWebViewInfo2'(webViewId: string): Promise<unknown> {
       return mockWebViewInfo
     },
     async 'WebView.setPort'(uid: number, port: MessagePort, origin: string, portType: string): Promise<void> {
@@ -65,7 +65,7 @@ test('createPortRpc: throws error when first message is not ready', async (): Pr
   const store = new DisposableStore()
 
   using mockRpc = RendererWorker.registerMockRpc({
-    async 'WebView.getWebViewInfo2'(webViewId: string): Promise<any> {
+    async 'WebView.getWebViewInfo2'(webViewId: string): Promise<unknown> {
       return mockWebViewInfo
     },
     async 'WebView.setPort'(uid: number, port: MessagePort, origin: string, portType: string): Promise<void> {
@@ -88,7 +88,7 @@ test.skip('createPortRpc: propagates error from GetWebViewInfo', async (): Promi
   const webViewId = 'non-existent-webview'
 
   using mockRpc = RendererWorker.registerMockRpc({
-    'WebView.getWebViewInfo2'(webViewId: string): Promise<any> {
+    'WebView.getWebViewInfo2'(webViewId: string): Promise<unknown> {
       return Promise.reject(new Error('WebView not found'))
     },
   })
@@ -108,7 +108,7 @@ test('createPortRpc: propagates error from SetWebViewPort', async (): Promise<vo
   const store = new DisposableStore()
 
   using mockRpc = RendererWorker.registerMockRpc({
-    async 'WebView.getWebViewInfo2'(webViewId: string): Promise<any> {
+    async 'WebView.getWebViewInfo2'(webViewId: string): Promise<unknown> {
       return mockWebViewInfo
     },
     'WebView.setPort'(uid: number, port: MessagePort, origin: string, portType: string): Promise<void> {
@@ -126,7 +126,7 @@ test('createPortRpc: propagates error from SetWebViewPort', async (): Promise<vo
   await store.dispose()
 })
 
-test('createPortRpc: uses correct port type', async (): Promise<any> => {
+test('createPortRpc: uses correct port type', async (): Promise<void> => {
   const webViewId = 'test-webview-port-type'
   const mockWebViewInfo = {
     origin: 'https://example.com',
@@ -137,7 +137,7 @@ test('createPortRpc: uses correct port type', async (): Promise<any> => {
   const store = new DisposableStore()
 
   using mockRpc = RendererWorker.registerMockRpc({
-    async 'WebView.getWebViewInfo2'(webViewId: string): Promise<any> {
+    async 'WebView.getWebViewInfo2'(webViewId: string): Promise<unknown> {
       return mockWebViewInfo
     },
     async 'WebView.setPort'(uid: number, port: MessagePort, origin: string, portType: string): Promise<void> {
@@ -159,7 +159,7 @@ test('createPortRpc: uses correct port type', async (): Promise<any> => {
   await store.dispose()
 })
 
-test('createPortRpc: handles different webViewId values', async (): Promise<any> => {
+test('createPortRpc: handles different webViewId values', async (): Promise<void> => {
   const testCases = [
     { origin: 'https://example.com', uid: 100, webViewId: 'simple-id' },
     { origin: 'https://example.com', uid: 200, webViewId: 'complex-id-123' },
@@ -176,7 +176,7 @@ test('createPortRpc: handles different webViewId values', async (): Promise<any>
     const store = new DisposableStore()
 
     using mockRpc = RendererWorker.registerMockRpc({
-      async 'WebView.getWebViewInfo2'(webViewId: string): Promise<any> {
+      async 'WebView.getWebViewInfo2'(webViewId: string): Promise<unknown> {
         return mockWebViewInfo
       },
       async 'WebView.setPort'(uid: number, port: MessagePort, origin: string, portType: string): Promise<void> {

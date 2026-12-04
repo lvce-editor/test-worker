@@ -101,7 +101,7 @@ test('createApi FileSystem.loadFixture uses the configured platform', async () =
 
   const api = CreateApi.createApi(platform, assetDir)
 
-  await expect(api.FileSystem.loadFixture(undefined as any)).rejects.toThrow(new TypeError('fixture url must be of type string'))
+  await expect(api.FileSystem.loadFixture(undefined as unknown as string)).rejects.toThrow(new TypeError('fixture url must be of type string'))
 })
 
 test('createApi includes getTmpDir function', () => {

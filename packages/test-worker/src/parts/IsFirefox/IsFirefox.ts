@@ -2,8 +2,7 @@ export const getIsFirefox = (): boolean => {
   if (typeof navigator === 'undefined') {
     return false
   }
-  // @ts-expect-error
-  const { userAgentData } = navigator
+  const { userAgentData } = navigator as Navigator & { readonly userAgentData?: { readonly brands: readonly unknown[] } }
   if (userAgentData?.brands) {
     return userAgentData.brands.includes('Firefox')
   }

@@ -1,8 +1,8 @@
 import type { Rpc } from '@lvce-editor/rpc'
 import { beforeEach, expect, jest, test } from '@jest/globals'
 
-const listen = jest.fn<(...args: any[]) => Promise<void>>()
-const create = jest.fn<(...args: any[]) => Promise<Rpc>>()
+const listen = jest.fn<(...args: unknown[]) => Promise<void>>()
+const create = jest.fn<(...args: unknown[]) => Promise<Rpc>>()
 const set = jest.fn()
 
 jest.unstable_mockModule('@lvce-editor/rpc', () => ({ WebWorkerRpcClient2: { create } }))
