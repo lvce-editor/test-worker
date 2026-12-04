@@ -5,7 +5,7 @@ import * as Test from '../Test/Test.ts'
 import * as TestFrameWorkComponentDialog from '../TestFrameWorkComponentDialog/TestFrameWorkComponentDialog.ts'
 import * as TryAutoFix from '../TryAutoFix/TryAutoFix.ts'
 
-export const commandMap: Record<string, any> = {
+export const commandMap = {
   'FileWatcher.handleEvent': handleFileWatcherEvent,
   'RendererProcess.initialize': RendererProcess.initialize,
   'Test.execute': Test.execute,

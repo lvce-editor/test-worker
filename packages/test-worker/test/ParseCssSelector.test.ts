@@ -70,7 +70,7 @@ test('parseCssSelector: parses css selector with text filter', () => {
 })
 
 test('parseCssSelector: throws for non-string selector', () => {
-  expect(() => parseCssSelector(42 as any)).toThrow(new TypeError('selector must be of type string'))
+  expect(() => parseCssSelector(42 as unknown as Parameters<typeof parseCssSelector>[0])).toThrow(new TypeError('selector must be of type string'))
 })
 
 test('parseCssSelector: throws for unsupported selector', () => {

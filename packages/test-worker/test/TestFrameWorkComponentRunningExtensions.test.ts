@@ -1,13 +1,14 @@
 import { expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
+import type { ILocatorInternal } from '../src/parts/ILocatorInternal/ILocatorInternal.ts'
 import * as RunningExtensions from '../src/parts/TestFrameWorkComponentRunningExtensions/TestFrameWorkComponentRunningExtensions.ts'
 
-const getSelector = (locator: any): string => {
-  return locator._selector
+const getSelector = (locator: unknown): string => {
+  return (locator as ILocatorInternal)._selector
 }
 
-const getParsed = (locator: any): readonly any[] => {
-  return locator._parsed
+const getParsed = (locator: unknown): readonly unknown[] => {
+  return (locator as ILocatorInternal)._parsed
 }
 
 test('commands', async () => {

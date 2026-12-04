@@ -2,20 +2,19 @@ import { expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import * as Platform from '../src/parts/TestFrameWorkComponentPlatform/TestFrameWorkComponentPlatform.ts'
 
-const mockNavigator = (userAgent: string, userAgentData?: any): void => {
+const mockNavigator = (userAgent: string): void => {
   Object.defineProperty(globalThis, 'navigator', {
     configurable: true,
     value: {
       userAgent,
-      userAgentData,
     },
     writable: true,
   })
 }
 
 const clearNavigator = (): void => {
-  // @ts-expect-error
-  delete globalThis.navigator
+  const scope = globalThis as Record<string, unknown>
+  delete scope.navigator
 }
 
 test('getNodePath delegates to PlatformPaths.getNodePath', async () => {

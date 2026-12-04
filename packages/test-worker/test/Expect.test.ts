@@ -7,11 +7,11 @@ import * as ExpectMod from '../src/parts/Expect/Expect.ts'
 import { parseCssSelector } from '../src/parts/ParseCssSelector/ParseCssSelector.ts'
 import * as WebViewState from '../src/parts/WebViewState/WebViewState.ts'
 
-const createLocator = (selector: string = 'button'): any => {
+const createLocator = (selector: string = 'button'): ILocator => {
   return {
     _parsed: parseCssSelector(selector),
     _selector: selector,
-  }
+  } as ILocator
 }
 
 test('toHaveText: ok path', async () => {
@@ -43,9 +43,9 @@ test('sends chained, has-text, and nth locator data without duplicate selector t
 })
 
 test('keeps legacy locator payload for webview conditions', async () => {
-  const invocations: any[] = []
+  const invocations: unknown[] = []
   WebViewState.set('webview-1', {
-    async invoke(...params: readonly any[]) {
+    async invoke(...params: readonly unknown[]) {
       invocations.push(params)
       return {}
     },
@@ -487,6 +487,6 @@ test('screenshot matcher passes when the runner resolves', async () => {
 })
 
 test('screenshot matcher rejects invalid types and unsupported negation', async () => {
-  await expect(ExpectMod.expect(createLocator()).toMatchScreenShot(42 as any)).rejects.toThrow('screenshot uri must be of type string')
+  await expect(ExpectMod.expect(createLocator()).toMatchScreenShot(42 as unknown as string)).rejects.toThrow('screenshot uri must be of type string')
   await expect(ExpectMod.expect(createLocator()).not.toMatchScreenShot('about.svg')).rejects.toThrow('not.toMatchScreenShot is not supported')
 })

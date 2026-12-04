@@ -1,15 +1,12 @@
-import type { ILocator } from '../ILocator/ILocator.ts'
 import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 import * as WebViewState from '../WebViewState/WebViewState.ts'
 
 interface Invoke {
-  (method: string, ...params: readonly any[]): Promise<any>
+  (method: string, ...params: readonly unknown[]): Promise<unknown>
 }
 
-export const getLocatorInvoke = (locator: ILocator): Invoke => {
-  // @ts-ignore
+export const getLocatorInvoke = (locator: { readonly webViewId?: string }): Invoke => {
   if (locator.webViewId) {
-    // @ts-ignore
     const module = WebViewState.get(locator.webViewId)
     return module.invoke
   }

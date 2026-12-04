@@ -4,7 +4,7 @@ export const name = 'locator.invalid-selector'
 
 export const test: Test = async ({ Locator }) => {
   try {
-    Locator(42 as any)
+    Locator(42 as unknown as string)
     throw new Error('expected locator to throw')
   } catch (error) {
     if (!(error instanceof TypeError)) {

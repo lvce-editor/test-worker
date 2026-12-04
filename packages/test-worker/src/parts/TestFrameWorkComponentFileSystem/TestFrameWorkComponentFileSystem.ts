@@ -14,7 +14,7 @@ export const writeFile = async (uri: string, content: string): Promise<void> => 
   await RendererWorker.invoke('FileSystem.writeFile', uri, content)
 }
 
-export const writeJson = async (uri: string, data: any): Promise<void> => {
+export const writeJson = async (uri: string, data: unknown): Promise<void> => {
   const content = stringifyJson(data)
   await writeFile(uri, content)
 }
@@ -172,7 +172,7 @@ export const getTmpDir = async ({ scheme = FileSystemProtocol.Memfs }: FileSyste
   }
 }
 
-export const chmod = async (uri: string, permissions: any): Promise<void> => {
+export const chmod = async (uri: string, permissions: number | string): Promise<void> => {
   await RendererWorker.invoke('FileSystem.chmod', uri, permissions)
 }
 

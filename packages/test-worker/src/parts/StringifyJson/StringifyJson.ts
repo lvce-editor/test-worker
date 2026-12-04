@@ -1,3 +1,3 @@
-export const stringifyJson = (data: any): string => {
+export const stringifyJson = (data: unknown): string => {
   return JSON.stringify(data, null, 2) + '\n'
 }

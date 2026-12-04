@@ -32,8 +32,8 @@ export const setUri = async (uri: string): Promise<void> => {
 }
 
 /**
- * @deprecated use waitForMutation instead
- */
+@deprecated use waitForMutation instead
+*/
 export const waitForClick = async (): Promise<void> => {
   await RendererWorker.invoke('Preview.waitForClick')
 }

@@ -11,20 +11,23 @@ afterEach(async () => {
 })
 
 test('invokes a view command through a lazy direct worker rpc', async () => {
-  const rendererProcessInvocations: any[] = []
-  const viewInvocations: any[] = []
+  const rendererProcessInvocations: unknown[] = []
+  const viewInvocations: unknown[] = []
   RendererProcess.state.rpc = {
-    async invoke(method: string, ...args: readonly any[]) {
+    async invoke(method: string, ...args: readonly unknown[]) {
       rendererProcessInvocations.push([method, ...args])
       return 42
     },
   } as Rpc
   using mockRpc = RendererWorker.registerMockRpc({
     'SendMessagePortToExtensionHostWorker.sendMessagePortToViewWorker'(port: MessagePort): undefined {
-      port.onmessage = (event: any): void => {
+      port.onmessage = (
+        event: Readonly<MessageEvent<{ readonly method: string; readonly id: number; readonly params: readonly unknown[] }>>,
+      ): void => {
         const { data, target } = event
+        const replyPort = target as MessagePort
         viewInvocations.push([data.method, ...data.params])
-        target.postMessage({ id: data.id, jsonrpc: '2.0', result: undefined })
+        replyPort.postMessage({ id: data.id, jsonrpc: '2.0', result: undefined })
       }
       return undefined
     },
@@ -48,20 +51,23 @@ test('invokes a view command through a lazy direct worker rpc', async () => {
 })
 
 test('invokes status bar item commands through the initialized direct view rpc', async () => {
-  const rendererProcessInvocations: any[] = []
-  const viewInvocations: any[] = []
+  const rendererProcessInvocations: unknown[] = []
+  const viewInvocations: unknown[] = []
   RendererProcess.state.rpc = {
-    async invoke(method: string, ...args: readonly any[]) {
+    async invoke(method: string, ...args: readonly unknown[]) {
       rendererProcessInvocations.push([method, ...args])
       return 42
     },
   } as Rpc
   using mockRpc = RendererWorker.registerMockRpc({
     'SendMessagePortToExtensionHostWorker.sendMessagePortToViewWorker'(port: MessagePort): undefined {
-      port.onmessage = (event: any): void => {
+      port.onmessage = (
+        event: Readonly<MessageEvent<{ readonly method: string; readonly id: number; readonly params: readonly unknown[] }>>,
+      ): void => {
         const { data, target } = event
+        const replyPort = target as MessagePort
         viewInvocations.push([data.method, ...data.params])
-        target.postMessage({ id: data.id, jsonrpc: '2.0', result: undefined })
+        replyPort.postMessage({ id: data.id, jsonrpc: '2.0', result: undefined })
       }
       return undefined
     },
@@ -170,12 +176,18 @@ test('reconnects after a view worker is recreated between commands', async () =>
       const closed = Promise.withResolvers<void>()
       closedPorts.push(closed.promise)
       port.addEventListener('close', () => closed.resolve())
-      port.onmessage = (event: any): void => {
+      port.onmessage = (
+        event: Readonly<MessageEvent<{ readonly method: string; readonly id: number; readonly params: readonly unknown[] }>>,
+      ): void => {
         const { data, target } = event
         if (connectedGeneration === generation) {
-          target.postMessage({ id: data.id, jsonrpc: '2.0', result: connectedGeneration })
+          ;(target as MessagePort).postMessage({ id: data.id, jsonrpc: '2.0', result: connectedGeneration })
         } else {
-          target.postMessage({ error: { code: -32_001, message: 'The previous view worker was disposed' }, id: data.id, jsonrpc: '2.0' })
+          ;(target as MessagePort).postMessage({
+            error: { code: -32_001, message: 'The previous view worker was disposed' },
+            id: data.id,
+            jsonrpc: '2.0',
+          })
         }
       }
       return undefined
@@ -198,9 +210,11 @@ test('finishing another command keeps the first command connection alive', async
   const firstReceived = Promise.withResolvers<() => void>()
   using mockRpc = RendererWorker.registerMockRpc({
     'SendMessagePortToExtensionHostWorker.sendMessagePortToViewWorker'(port: MessagePort): undefined {
-      port.onmessage = (event: any): void => {
+      port.onmessage = (
+        event: Readonly<MessageEvent<{ readonly method: string; readonly id: number; readonly params: readonly unknown[] }>>,
+      ): void => {
         const { data, target } = event
-        const reply = (): void => target.postMessage({ id: data.id, jsonrpc: '2.0', result: data.params[1] })
+        const reply = (): void => (target as MessagePort).postMessage({ id: data.id, jsonrpc: '2.0', result: data.params[1] })
         if (data.params[1] === 'focusNext') {
           firstReceived.resolve(reply)
         } else {

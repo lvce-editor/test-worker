@@ -112,9 +112,9 @@ test('locator with nth', () => {
   const selector = 'button'
   const options = { nth: 2 }
   const locator = createLocator(selector, options)
-  const subLocator = locator.locator('span')
-  expect((subLocator as any)._selector).toBe('button span')
-  expect((subLocator as any)._parsed).toEqual([
+  const subLocator = locator.locator('span') as ReturnType<typeof createLocator>
+  expect(subLocator._selector).toBe('button span')
+  expect(subLocator._parsed).toEqual([
     {
       selector: 'button',
       type: 1,
@@ -134,8 +134,8 @@ test('locator without nth', () => {
   const selector = 'button'
   const options = {}
   const locator = createLocator(selector, options)
-  const subLocator = locator.locator('span')
-  expect((subLocator as any)._selector).toBe('button span')
+  const subLocator = locator.locator('span') as ReturnType<typeof createLocator>
+  expect(subLocator._selector).toBe('button span')
 })
 
 test('nth', () => {
@@ -143,7 +143,7 @@ test('nth', () => {
   const options = {}
   const locator = createLocator(selector, options)
   const nthLocator = locator.nth(1)
-  expect(nthLocator as any).toMatchObject({
+  expect(nthLocator as unknown).toMatchObject({
     _parsed: [
       {
         selector: 'button',
@@ -183,15 +183,17 @@ test('dispatchEvent', async () => {
 })
 
 test('constructor throws for non-object options', () => {
-  expect(() => new Locator('button', null as any)).toThrow(new TypeError('options must be of type object'))
+  expect(() => new Locator('button', null as unknown as ConstructorParameters<typeof Locator>[1])).toThrow(
+    new TypeError('options must be of type object'),
+  )
 })
 
 test('constructor throws for non-string hasText', () => {
-  expect(() => new Locator('button', { hasText: 42 as any })).toThrow(new TypeError('options.hasText must be of type string'))
+  expect(() => new Locator('button', { hasText: 42 as unknown as string })).toThrow(new TypeError('options.hasText must be of type string'))
 })
 
 test('constructor throws for non-number nth', () => {
-  expect(() => new Locator('button', { nth: '1' as any })).toThrow(new TypeError('options.nth must be of type number'))
+  expect(() => new Locator('button', { nth: '1' as unknown as number })).toThrow(new TypeError('options.nth must be of type number'))
 })
 
 test('constructor parses selector', () => {

@@ -1,6 +1,6 @@
 export interface IElementAction {
   readonly constructor: string
   readonly eventType: string
-  readonly options: any
+  readonly options: unknown
   readonly type: string
 }

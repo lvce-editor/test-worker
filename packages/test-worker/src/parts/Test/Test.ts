@@ -1,4 +1,5 @@
 import { RendererWorker } from '@lvce-editor/rpc-registry'
+import type { Api } from '../Api/Api.ts'
 import * as AutoFixState from '../AutoFixState/AutoFixState.ts'
 import { createApi } from '../CreateApi/CreateApi.ts'
 import * as DirectViewWorker from '../DirectViewWorker/DirectViewWorker.ts'
@@ -36,7 +37,7 @@ interface ExecuteAllTestResult {
 type ImportedExecuteAllTest =
   | {
       readonly item: ExecuteAllTest
-      readonly module: any
+      readonly module: Awaited<ReturnType<typeof ImportTest.importTest>>
       readonly type: 'success'
     }
   | {
@@ -85,7 +86,7 @@ const getImportErrorResult = (name: string, error: unknown): ExecuteAllTestResul
   }
 }
 
-const getExecutedResult = async (name: string, test: any, globals: any): Promise<ExecuteAllTestResult> => {
+const getExecutedResult = async (name: string, test: (globals: Api) => unknown, globals: Api): Promise<ExecuteAllTestResult> => {
   const result = await ExecuteTest2.executeTest2(name, test, globals, Timestamp.now)
   return {
     end: result.end,
@@ -113,7 +114,7 @@ const importExecuteAllTest = async (item: ExecuteAllTest): Promise<ImportedExecu
   }
 }
 
-const executeAllTest = async (importedTest: ImportedExecuteAllTest, globals: any): Promise<ExecuteAllTestResult> => {
+const executeAllTest = async (importedTest: ImportedExecuteAllTest, globals: Api): Promise<ExecuteAllTestResult> => {
   const { item } = importedTest
   if (importedTest.type === 'error') {
     return getImportErrorResult(item.name, importedTest.error)
@@ -146,11 +147,11 @@ const executeAllTest = async (importedTest: ImportedExecuteAllTest, globals: any
   }
 }
 
-const getCountText = (count: number, label: string): string => {
+const getCountText = (count: number): string => {
   if (count === 1) {
-    return `1 ${label}`
+    return '1 test'
   }
-  return `${count} ${label}s`
+  return `${count} tests`
 }
 
 const getSummaryParts = (results: readonly ExecuteAllTestResult[]): readonly string[] => {
@@ -159,13 +160,13 @@ const getSummaryParts = (results: readonly ExecuteAllTestResult[]): readonly str
   const skipped = results.filter((result) => result.status === 'skip').length
   const parts = []
   if (passed > 0) {
-    parts.push(`${getCountText(passed, 'test')} passed`)
+    parts.push(`${getCountText(passed)} passed`)
   }
   if (failed > 0) {
-    parts.push(`${getCountText(failed, 'test')} failed`)
+    parts.push(`${getCountText(failed)} failed`)
   }
   if (skipped > 0) {
-    parts.push(`${getCountText(skipped, 'test')} skipped`)
+    parts.push(`${getCountText(skipped)} skipped`)
   }
   if (parts.length === 0) {
     return ['0 tests passed']
@@ -209,8 +210,7 @@ export const execute = async (href: string, platform: number, assetDir: string):
   TestFrameWorkComponentUrl.setUrl(scriptUrl) // TODO avoid side effect
   try {
     // 2. import that script
-    const module = await ImportTest.importTest(scriptUrl)
-    const { mockRpc, name, skip, test } = module
+    const { mockRpc, name, skip, test } = await ImportTest.importTest(scriptUrl)
     if (mockRpc) {
       TestState.setMockRpc(mockRpc)
     }

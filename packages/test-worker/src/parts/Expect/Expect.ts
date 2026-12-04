@@ -21,36 +21,38 @@ class Expect {
     this.negated = negated
   }
 
-  async checkSingleElementCondition(conditionType: number, options?: any): Promise<void> {
+  async checkSingleElementCondition(conditionType: number, options?: unknown): Promise<void> {
     // TODO add rpcId property to locator instead
     const conditionLocator = GetConditionLocator.getConditionLocator(this.locator)
-    const result = await LocatorInvoke.locatorInvoke(
+    const result = await LocatorInvoke.locatorInvoke<{ readonly error?: unknown } | undefined>(
       this.locator,
       'TestFrameWork.checkSingleElementCondition',
       conditionLocator,
       conditionType,
       options,
     )
-    if (result && result.error) {
-      const fn = ConditionErrorMap.getFunction(conditionType)
-      const errorInfo = await fn(this.locator, options)
-      throw new AssertionError(errorInfo)
+    if (!result?.error) {
+      return
     }
+    const fn = ConditionErrorMap.getFunction(conditionType)
+    const errorInfo = await fn(this.locator, options as never)
+    throw new AssertionError(errorInfo)
   }
-  async checkMultiElementCondition(conditionType: number, options: any): Promise<void> {
+  async checkMultiElementCondition(conditionType: number, options: unknown): Promise<void> {
     const conditionLocator = GetConditionLocator.getConditionLocator(this.locator)
-    const result = await LocatorInvoke.locatorInvoke(
+    const result = await LocatorInvoke.locatorInvoke<{ readonly error?: unknown } | undefined>(
       this.locator,
       'TestFrameWork.checkMultiElementCondition',
       conditionLocator,
       conditionType,
       options,
     )
-    if (result && result.error) {
-      const fn = ConditionErrorMap.getFunction(conditionType)
-      const errorInfo = await fn(this.locator, options)
-      throw new AssertionError(errorInfo)
+    if (!result?.error) {
+      return
     }
+    const fn = ConditionErrorMap.getFunction(conditionType)
+    const errorInfo = await fn(this.locator, options as never)
+    throw new AssertionError(errorInfo)
   }
   async toMatchScreenShot(uri: string): Promise<void> {
     Assert.string(uri, 'screenshot uri must be of type string')
@@ -94,7 +96,7 @@ class Expect {
       value,
     })
   }
-  async toHaveJSProperty(key: string, value: any): Promise<void> {
+  async toHaveJSProperty(key: string, value: unknown): Promise<void> {
     Assert.string(key, 'key must be of type string')
     return this.checkSingleElementCondition(ConditionType.ToHaveJSProperty, {
       key,

@@ -1,32 +1,32 @@
 import type { IElementAction } from '../IElementAction/IElementAction.ts'
 import * as DomEventType from '../DomEventType/DomEventType.ts'
 
-const dispatchEvent = (constructor: string, eventType: string, options: any): IElementAction => {
+const dispatchEvent = (eventType: string, options: unknown): IElementAction => {
   return {
-    constructor,
+    constructor: 'MouseEvent',
     eventType,
     options,
     type: 'dispatch',
   }
 }
 
-export const mouseEvent = (eventType: string, options: any): IElementAction => {
-  return dispatchEvent('MouseEvent', eventType, options)
+export const mouseEvent = (eventType: string, options: unknown): IElementAction => {
+  return dispatchEvent(eventType, options)
 }
 
-export const mouseDown = (options: any): readonly IElementAction[] => {
+export const mouseDown = (options: unknown): readonly IElementAction[] => {
   return [mouseEvent(DomEventType.MouseDown, options)]
 }
 
-export const mouseUp = (options: any): readonly IElementAction[] => {
+export const mouseUp = (options: unknown): readonly IElementAction[] => {
   return [mouseEvent(DomEventType.MouseUp, options)]
 }
 
-const contextMenu = (options: any): readonly IElementAction[] => {
+const contextMenu = (options: unknown): readonly IElementAction[] => {
   return [mouseEvent(DomEventType.ContextMenu, options)]
 }
 
-export const click = (options: any): readonly IElementAction[] => {
+export const click = (options: { readonly button?: number }): readonly IElementAction[] => {
   const actions: IElementAction[] = [...mouseDown(options), mouseEvent(DomEventType.Click, options), ...mouseUp(options)]
   if (options.button === 2 /* right */) {
     actions.push(...contextMenu(options))
@@ -34,11 +34,11 @@ export const click = (options: any): readonly IElementAction[] => {
   return actions
 }
 
-export const hover = (options: any): readonly IElementAction[] => {
+export const hover = (options: unknown): readonly IElementAction[] => {
   return [mouseEvent(DomEventType.MouseEnter, options)]
 }
 
-export const type = (options: any): readonly IElementAction[] => {
+export const type = (options: unknown): readonly IElementAction[] => {
   return [
     {
       constructor: '',
@@ -49,14 +49,14 @@ export const type = (options: any): readonly IElementAction[] => {
   ]
 }
 
-export const keyboardEvent = (eventType: string, options: any): IElementAction => {
-  return dispatchEvent('MouseEvent', eventType, options)
+export const keyboardEvent = (eventType: string, options: unknown): IElementAction => {
+  return dispatchEvent(eventType, options)
 }
 
-export const keyDown = (options: any): readonly IElementAction[] => {
+export const keyDown = (options: unknown): readonly IElementAction[] => {
   return [keyboardEvent(DomEventType.KeyDown, options)]
 }
 
-export const keyUp = (options: any): readonly IElementAction[] => {
+export const keyUp = (options: unknown): readonly IElementAction[] => {
   return [keyboardEvent(DomEventType.KeyUp, options)]
 }

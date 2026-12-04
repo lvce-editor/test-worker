@@ -9,9 +9,9 @@ export const registerMock = (fn: MockFn): number => {
   return id
 }
 
-export const executeMock = (id: number, ...args: readonly any[]): any => {
+export const executeMock = (id: number, ...args: readonly unknown[]): unknown => {
   const fn = mocks[id]
-  return fn(...args)
+  return fn(...(args as never[]))
 }
 
 export const unregisterMock = (id: number): void => {

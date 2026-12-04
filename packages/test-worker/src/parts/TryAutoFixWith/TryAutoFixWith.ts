@@ -9,17 +9,11 @@ import { toFileUrl } from '../TryAutoFixToFileUrl/TryAutoFixToFileUrl.ts'
 
 export const tryAutoFixWith = async (): Promise<void> => {
   const latestTestInfo = TestInfo.maybeLast()
-  if (!latestTestInfo) {
-    return
-  }
-  if (latestTestInfo.inProgress) {
+  if (!latestTestInfo || latestTestInfo.inProgress) {
     return
   }
   const autoFixError = AutoFixState.get()
-  if (!isAutoFixError(autoFixError)) {
-    return
-  }
-  if (autoFixError.actualPayload === undefined) {
+  if (!isAutoFixError(autoFixError) || autoFixError.actualPayload === undefined) {
     return
   }
   const fileUrl = toFileUrl(latestTestInfo.url, location.href)

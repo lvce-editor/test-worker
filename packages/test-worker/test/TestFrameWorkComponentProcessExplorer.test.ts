@@ -1,23 +1,24 @@
 import { expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
+import type { ILocatorInternal } from '../src/parts/ILocatorInternal/ILocatorInternal.ts'
 import * as ConditionType from '../src/parts/ConditionType/ConditionType.ts'
 import * as ProcessExplorer from '../src/parts/TestFrameWorkComponentProcessExplorer/TestFrameWorkComponentProcessExplorer.ts'
 
-const getSelector = (locator: any): string => {
+const getSelector = (locator: unknown): string => {
   if (Array.isArray(locator)) {
     return locator
       .filter((part) => part.type === 1)
       .map((part) => part.selector)
       .join(' ')
   }
-  return locator._selector
+  return (locator as ILocatorInternal)._selector
 }
 
-const getParsed = (locator: any): readonly any[] => {
-  return locator._parsed
+const getParsed = (locator: unknown): readonly unknown[] => {
+  return (locator as ILocatorInternal)._parsed
 }
 
-const normalizeConditionInvocations = (invocations: readonly any[]): readonly any[] => {
+const normalizeConditionInvocations = (invocations: readonly (readonly unknown[])[]): readonly unknown[] => {
   return invocations.map(([command, locator, condition, options]) => [command, getSelector(locator), condition, options])
 }
 

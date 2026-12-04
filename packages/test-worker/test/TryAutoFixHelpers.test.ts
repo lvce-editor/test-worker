@@ -10,7 +10,7 @@ test('isAutoFixError returns false for other autofix codes', () => {
   expect(
     isAutoFixError({
       code: 'different-error',
-    } as any),
+    } as unknown as Parameters<typeof isAutoFixError>[0]),
   ).toBe(false)
 })
 
@@ -19,7 +19,7 @@ test('isAutoFixError returns true for should-have-payload errors', () => {
     isAutoFixError({
       code: 'chat-debug.should-have-payload',
       expectedPayload: {},
-    } as any),
+    } as unknown as Parameters<typeof isAutoFixError>[0]),
   ).toBe(true)
 })
 

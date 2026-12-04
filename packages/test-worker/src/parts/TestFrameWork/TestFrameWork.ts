@@ -1,3 +1,4 @@
+import type { Api } from '../Api/Api.ts'
 import * as Expect from '../Expect/Expect.ts'
 import * as NameAnonymousFunction from '../NameAnonymousFunction/NameAnonymousFunction.ts'
 import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
@@ -9,7 +10,7 @@ export const getTmpDir = async (): Promise<string> => {
   return 'memfs://'
 }
 
-export const test = async (name: string, fn: any): Promise<void> => {
+export const test = async (name: string, fn: (globals: Api) => unknown): Promise<void> => {
   NameAnonymousFunction.nameAnonymousFunction(fn, `test/${name}`)
   TestState.addTest(name, fn)
 }

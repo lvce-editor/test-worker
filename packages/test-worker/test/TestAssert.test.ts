@@ -6,7 +6,7 @@ test('string: ok', () => {
 })
 
 test('string: throws', () => {
-  expect(() => TestAssert.string(1 as any, 'message')).toThrow(new TypeError('message'))
+  expect(() => TestAssert.string(1, 'message')).toThrow(new TypeError('message'))
 })
 
 test('number: ok', () => {
@@ -14,5 +14,5 @@ test('number: ok', () => {
 })
 
 test('number: throws', () => {
-  expect(() => TestAssert.number('1' as any, 'message')).toThrow(new TypeError('message'))
+  expect(() => TestAssert.number('1', 'message')).toThrow(new TypeError('message'))
 })

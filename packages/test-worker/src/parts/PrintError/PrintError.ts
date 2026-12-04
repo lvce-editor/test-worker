@@ -1,6 +1,6 @@
-export const printError = (error: any): void => {
+export const printError = (error: unknown): void => {
   if (error && error.constructor.name === 'AssertionError') {
-    console.error(error.message)
+    console.error((error as Error).message)
   } else {
     console.error(error)
   }

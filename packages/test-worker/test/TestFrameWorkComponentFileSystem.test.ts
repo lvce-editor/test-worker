@@ -571,7 +571,9 @@ test('createDroppedFileHandle', async () => {
 })
 
 test('loadFixture throws when url is not a string', async () => {
-  await expect(FileSystem.loadFixture(PlatformType.Web, undefined as any)).rejects.toThrow(new TypeError('fixture url must be of type string'))
+  await expect(FileSystem.loadFixture(PlatformType.Web, undefined as unknown as Parameters<typeof FileSystem.loadFixture>[1])).rejects.toThrow(
+    new TypeError('fixture url must be of type string'),
+  )
 })
 
 test('loadFixture uses web file map on web platform', async () => {
@@ -626,6 +628,5 @@ test('loadFixture uses node file map on non-web platform', async () => {
 
 test('loadFixture - invalid url', async () => {
   const url = undefined
-  // @ts-expect-error
-  await expect(FileSystem.loadFixture(PlatformType.Remote, url)).rejects.toThrow(new Error(`fixture url must be of type string`))
+  await expect(FileSystem.loadFixture(PlatformType.Remote, url as unknown as string)).rejects.toThrow(new Error(`fixture url must be of type string`))
 })

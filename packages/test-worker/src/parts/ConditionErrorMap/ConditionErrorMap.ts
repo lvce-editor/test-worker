@@ -1,7 +1,10 @@
+import type { ILocatorInternal } from '../ILocatorInternal/ILocatorInternal.ts'
+
+type ConditionError = (locator: ILocatorInternal, options: never) => string | Promise<string>
 import * as ConditionErrors from '../ConditionErrors/ConditionErrors.ts'
 import * as ConditionType from '../ConditionType/ConditionType.ts'
 
-export const getFunction = (conditionType: number): any => {
+export const getFunction = (conditionType: number): ConditionError => {
   switch (conditionType) {
     case ConditionType.ToBeFocused:
       return ConditionErrors.toBeFocused

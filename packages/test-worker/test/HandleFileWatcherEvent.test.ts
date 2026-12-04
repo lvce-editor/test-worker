@@ -21,7 +21,8 @@ const setLocation = (href: string): (() => void) => {
       Object.defineProperty(globalThis, 'location', originalDescriptor)
       return
     }
-    delete (globalThis as any).location
+    const scope = globalThis as Record<string, unknown>
+    delete scope.location
   }
 }
 

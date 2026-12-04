@@ -9,7 +9,7 @@ test('execute', async () => {
     },
   })
 
-  const result: any = await Command.execute('Some.command', 1, 2)
+  const result: unknown = await Command.execute('Some.command', 1, 2)
 
   expect(result).toBe('ok')
   expect(mockRpc.invocations).toEqual([['Some.command', 1, 2]])

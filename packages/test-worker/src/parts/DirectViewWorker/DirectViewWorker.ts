@@ -57,7 +57,7 @@ const disposeRpc = async (pendingRpc: Promise<Rpc>): Promise<void> => {
   await rpc.dispose()
 }
 
-export const invoke = async (rpcId: string, commandId: string, ...args: readonly any[]): Promise<any> => {
+export const invoke = async <Result = unknown>(rpcId: string, commandId: string, ...args: readonly unknown[]): Promise<Result> => {
   if (!RendererProcess.isInitialized() || isRendererWorkerCommand(commandId)) {
     return RendererWorker.invoke(commandId, ...args)
   }

@@ -1,7 +1,9 @@
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import * as TestFrameWorkComponentFileSystem from '../TestFrameWorkComponentFileSystem/TestFrameWorkComponentFileSystem.ts'
 
-/** @deprecated Use setUri instead. */
+/**
+@deprecated Use setUri instead.
+*/
 export const setPath = async (path: string): Promise<void> => {
   await RendererWorker.invoke('Workspace.setPath', path)
 }

@@ -21,28 +21,24 @@ export interface CacheWorkerPageObject {
   readonly addIndexedDbFileHandle: (key: IDBValidKey, handle: unknown, databaseName?: string) => Promise<void>
   readonly dispose: () => Promise<void>
   readonly getCacheStorageItem: (
-    request: CacheRequest,
-    cacheName?: string,
-    bucketName?: string,
-    bucketOptions?: Readonly<StorageBucketOptions>,
+    ...args: [request: CacheRequest, cacheName?: string, bucketName?: string, bucketOptions?: Readonly<StorageBucketOptions>]
   ) => Promise<CacheStorageItem | null>
   readonly getIndexedDbFileHandle: (key: IDBValidKey, databaseName?: string) => Promise<unknown>
   readonly readFile: (name: string) => Promise<string>
   readonly removeCacheStorageItem: (
-    request: CacheRequest,
-    cacheName?: string,
-    bucketName?: string,
-    bucketOptions?: Readonly<StorageBucketOptions>,
+    ...args: [request: CacheRequest, cacheName?: string, bucketName?: string, bucketOptions?: Readonly<StorageBucketOptions>]
   ) => Promise<boolean>
   readonly removeFile: (name: string) => Promise<void>
   readonly removeIndexedDbFileHandle: (key: IDBValidKey, databaseName?: string) => Promise<void>
   readonly setCacheStorageItem: (
-    request: CacheRequest,
-    value: BodyInit,
-    cacheName?: string,
-    headers?: Readonly<Record<string, string>> | Readonly<Headers> | readonly (readonly [string, string])[],
-    bucketName?: string,
-    bucketOptions?: Readonly<StorageBucketOptions>,
+    ...args: [
+      request: CacheRequest,
+      value: BodyInit,
+      cacheName?: string,
+      headers?: Readonly<Record<string, string>> | Readonly<Headers> | readonly (readonly [string, string])[],
+      bucketName?: string,
+      bucketOptions?: Readonly<StorageBucketOptions>,
+    ]
   ) => Promise<CacheStorageWriteResult>
   readonly writeFile: (name: string, content: FileSystemWriteChunkType) => Promise<void>
 }

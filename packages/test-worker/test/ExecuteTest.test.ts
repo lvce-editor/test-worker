@@ -1,8 +1,9 @@
 import { afterEach, expect, jest, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import * as AutoFixState from '../src/parts/AutoFixState/AutoFixState.ts'
+import { createApi } from '../src/parts/CreateApi/CreateApi.ts'
 
-const executeTest2 = jest.fn(async (_name: string, _fn: any, _globals: any, _timestamp: () => number): Promise<any> => undefined)
+const executeTest2 = jest.fn(async (_name: string, _fn: unknown, _globals: unknown, _timestamp: () => number): Promise<unknown> => undefined)
 const printTestError = jest.fn(async (_error: unknown) => undefined)
 
 jest.unstable_mockModule('../src/parts/ExecuteTest2/ExecuteTest2.ts', () => ({
@@ -40,9 +41,10 @@ test('executeTest shows pass overlay when test succeeds', async () => {
     },
   })
 
-  await executeTest('sample-test', async () => undefined, { BaseUrl: {} })
+  const globals = createApi(0, '')
+  await executeTest('sample-test', async () => undefined, globals)
 
-  expect(executeTest2).toHaveBeenCalledWith('sample-test', expect.any(Function), { BaseUrl: {} }, expect.any(Function))
+  expect(executeTest2).toHaveBeenCalledWith('sample-test', expect.any(Function), globals, expect.any(Function))
   expect(printTestError).not.toHaveBeenCalled()
   expect(consoleInfoSpy).toHaveBeenCalledWith('PASS sample-test in 1.00ms')
   expect(mockRpc.invocations).toEqual([['TestFrameWork.showOverlay', 'pass', 'green', 'test passed in 1.00ms']])
@@ -66,7 +68,7 @@ test('executeTest prints generic pass message when test has no name', async () =
     },
   })
 
-  await executeTest(undefined as any, async () => undefined)
+  await executeTest(undefined as unknown as Parameters<typeof executeTest>[0], async () => undefined)
 
   expect(consoleInfoSpy).toHaveBeenCalledWith('Test passed')
   expect(mockRpc.invocations).toEqual([['TestFrameWork.showOverlay', 'pass', 'green', 'test passed in 1.00ms']])

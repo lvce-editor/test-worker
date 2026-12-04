@@ -9,7 +9,6 @@ test('returns parsed locator for renderer conditions', () => {
 })
 
 test('returns full locator for webview conditions', () => {
-  const locator = createLocator('button') as any
-  locator.webViewId = 'webview-1'
+  const locator = Object.assign(createLocator('button'), { webViewId: 'webview-1' })
   expect(GetConditionLocator.getConditionLocator(locator)).toBe(locator)
 })

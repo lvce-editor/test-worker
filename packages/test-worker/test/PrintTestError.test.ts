@@ -6,11 +6,11 @@ import * as PrintTestError from '../src/parts/PrintTestError/PrintTestError.js'
 test('printTestError prints prepared error', async () => {
   const mockRpc = createMockRpc({
     commandMap: {
-      'Errors.prepare'(error: any): any {
+      'Errors.prepare'(error: unknown): unknown {
         return {
           codeframe: '> 1 | throw new Error("boom")',
-          message: error.message,
-          stack: error.stack,
+          message: (error as Error).message,
+          stack: (error as Error).stack,
         }
       },
     },

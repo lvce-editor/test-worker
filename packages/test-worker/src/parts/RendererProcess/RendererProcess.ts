@@ -25,7 +25,7 @@ export const isInitialized = (): boolean => {
   return state.rpc !== undefined
 }
 
-export const invoke = (method: string, ...params: readonly any[]): Promise<any> => {
+export const invoke = <Result = unknown>(method: string, ...params: readonly unknown[]): Promise<Result> => {
   if (state.rpc) {
     return state.rpc.invoke(method, ...params)
   }

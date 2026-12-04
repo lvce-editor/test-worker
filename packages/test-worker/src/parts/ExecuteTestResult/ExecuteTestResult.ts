@@ -6,7 +6,7 @@ export interface ExecuteTestResult {
   readonly background: string
   readonly duration: number
   readonly end: number
-  readonly error: any
+  readonly error: unknown
   readonly formattedDuration: string
   readonly name: string
   readonly overlayActions?: readonly OverlayAction[]

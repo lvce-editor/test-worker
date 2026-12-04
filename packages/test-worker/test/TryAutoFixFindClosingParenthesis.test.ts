@@ -1,32 +1,24 @@
 import { expect, test } from '@jest/globals'
 import { findClosingParenthesis } from '../src/parts/TryAutoFixFindClosingParenthesis/TryAutoFixFindClosingParenthesis.ts'
 
-test('findClosingParenthesis ignores closing parentheses inside strings', () => {
-  const value = "shouldHavePayload({ text: 'value ) still open' })"
-  const startIndex = value.indexOf('(') + 1
-
-  const closingParenthesisIndex = findClosingParenthesis(value, startIndex)
-
-  expect(closingParenthesisIndex).toBe(value.length - 1)
-})
-
-test('findClosingParenthesis ignores closing parentheses inside comments', () => {
-  const value = `shouldHavePayload({
+test.each([
+  { name: 'findClosingParenthesis ignores closing parentheses inside strings', value2: "shouldHavePayload({ text: 'value ) still open' })" },
+  {
+    name: 'findClosingParenthesis ignores closing parentheses inside comments',
+    value2: `shouldHavePayload({
   // ) comment only
   value: true,
-})`
-  const startIndex = value.indexOf('(') + 1
-
-  const closingParenthesisIndex = findClosingParenthesis(value, startIndex)
-
-  expect(closingParenthesisIndex).toBe(value.length - 1)
-})
-
-test('findClosingParenthesis ignores closing parentheses inside block comments', () => {
-  const value = `shouldHavePayload({
+})`,
+  },
+  {
+    name: 'findClosingParenthesis ignores closing parentheses inside block comments',
+    value2: `shouldHavePayload({
   /* ) comment only */
   value: true,
-})`
+})`,
+  },
+] as const)('$name', ({ value2 }) => {
+  const value = value2
   const startIndex = value.indexOf('(') + 1
 
   const closingParenthesisIndex = findClosingParenthesis(value, startIndex)

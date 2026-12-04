@@ -121,17 +121,19 @@ test('create locator returns instance with expected methods', () => {
 })
 
 test('create locator throws for non-string selector', () => {
-  expect(() => createLocator(42 as any)).toThrow(new TypeError('selector must be of type string'))
+  expect(() => createLocator(42 as unknown as Parameters<typeof createLocator>[0])).toThrow(new TypeError('selector must be of type string'))
 })
 
 test('create locator throws for non-object options', () => {
-  expect(() => createLocator('button', null as any)).toThrow(new TypeError('options must be of type object'))
+  expect(() => createLocator('button', null as unknown as Parameters<typeof createLocator>[1])).toThrow(
+    new TypeError('options must be of type object'),
+  )
 })
 
 test('create locator throws for non-string hasText', () => {
-  expect(() => createLocator('button', { hasText: 42 as any })).toThrow(new TypeError('options.hasText must be of type string'))
+  expect(() => createLocator('button', { hasText: 42 as unknown as string })).toThrow(new TypeError('options.hasText must be of type string'))
 })
 
 test('create locator throws for non-number nth', () => {
-  expect(() => createLocator('button', { nth: '1' as any })).toThrow(new TypeError('options.nth must be of type number'))
+  expect(() => createLocator('button', { nth: '1' as unknown as number })).toThrow(new TypeError('options.nth must be of type number'))
 })

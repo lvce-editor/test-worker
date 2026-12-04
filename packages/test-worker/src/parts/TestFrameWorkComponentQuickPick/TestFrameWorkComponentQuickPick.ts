@@ -61,7 +61,7 @@ export const selectItem = async (label: string, { waitUntil = 'done' }: SelectIt
     return
   }
   const visiblePromise = waitUntil === 'quickPick' ? DirectViewWorker.invoke('QuickPick', 'QuickPick.waitUntilVisible') : undefined
-  const promise = Promise.resolve(DirectViewWorker.invoke('QuickPick', 'QuickPick.selectItem', label))
+  const promise = Promise.resolve(DirectViewWorker.invoke<void>('QuickPick', 'QuickPick.selectItem', label))
   if (waitUntil === 'none') {
     void ignoreSelectionFailure(promise)
     return

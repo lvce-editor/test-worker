@@ -202,7 +202,7 @@ export const setSessionId = async (sessionId: string): Promise<void> => {
   await DirectViewWorker.invoke('ChatDebug', 'ChatDebug.setSessionId', sessionId)
 }
 
-export const appendStoredEventForTest = async (event: any): Promise<void> => {
+export const appendStoredEventForTest = async (event: unknown): Promise<void> => {
   await DirectViewWorker.invoke('ChatDebug', 'ChatDebug.appendStoredEventForTest', event)
 }
 

@@ -1,9 +1,10 @@
 import { expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
+import type { ILocatorInternal } from '../src/parts/ILocatorInternal/ILocatorInternal.ts'
 import * as WorkersView from '../src/parts/TestFrameWorkComponentWorkersView/TestFrameWorkComponentWorkersView.ts'
 
-const getSelector = (locator: any): string => locator._selector
-const getNth = (locator: any): number | undefined => locator._parsed.find((part: any) => part.type === 4)?.index
+const getSelector = (locator: unknown): string => (locator as ILocatorInternal)._selector
+const getNth = (locator: unknown): number | undefined => (locator as ILocatorInternal)._parsed.find((part) => part.type === 4)?.index
 
 test('open and refresh', async () => {
   using mockRpc = RendererWorker.registerMockRpc({

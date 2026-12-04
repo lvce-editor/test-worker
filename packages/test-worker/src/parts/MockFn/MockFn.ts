@@ -1,3 +1,3 @@
 export interface MockFn {
-  (...args: readonly any[]): any
+  (...args: never[]): unknown
 }
