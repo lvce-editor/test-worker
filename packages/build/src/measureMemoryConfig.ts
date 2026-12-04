@@ -1,7 +1,8 @@
 import { join } from 'node:path'
 import { root } from './root.ts'
 
-export const threshold = 794_000
+// Typed registry calls: Linux and Windows PR CI 793,628 -> 796,128 bytes (+0.32%).
+export const threshold = 796_500
 
 export const instantiations = 181_000
 

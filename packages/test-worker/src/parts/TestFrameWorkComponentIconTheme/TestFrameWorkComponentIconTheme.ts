@@ -9,5 +9,5 @@ export const setIconTheme = async (id: string): Promise<void> => {
 }
 
 export const getFileIcon = async (file: FileIconRequest): Promise<string> => {
-  return RendererWorker.invoke('IconTheme.getFileIcon', file)
+  return RendererWorker.getFileIcon(file)
 }

@@ -42,7 +42,7 @@ export const setBadgeCount = async (itemName: string, count: number): Promise<vo
 }
 
 export const handleWorkspaceRefresh = async (): Promise<void> => {
-  await RendererWorker.invoke('Layout.handleWorkspaceRefresh')
+  await RendererWorker.handleWorkspaceRefresh()
 }
 
 export const handleExtensionsChanged = async (): Promise<void> => {

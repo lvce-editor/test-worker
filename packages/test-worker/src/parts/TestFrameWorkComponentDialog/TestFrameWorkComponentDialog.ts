@@ -5,7 +5,7 @@ import { AssertionError } from '../AssertionError/AssertionError.ts'
 import * as Mock from '../Mock/Mock.ts'
 
 export const showSaveFilePicker = async (): Promise<void> => {
-  await RendererWorker.invoke('FilePicker.showSaveFilePicker')
+  await RendererWorker.showSaveFilePicker()
 }
 
 export const mockSaveFilePicker = async (fn: () => string): Promise<void> => {
