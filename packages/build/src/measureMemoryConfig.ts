@@ -2,7 +2,9 @@ import { join } from 'node:path'
 import { root } from './root.ts'
 
 // Typed registry calls: Linux and Windows PR CI 793,628 -> 796,128 bytes (+0.32%).
-export const threshold = 796_500
+// Dependency update (rpc-registry 9.68, constants 5.33): main 795,972 -> candidate 798,168 bytes (+2,196, +0.28%).
+// Threshold raised to 798,500; largest measured platform value is 798,240 bytes.
+export const threshold = 798_500
 
 export const instantiations = 181_000
 
