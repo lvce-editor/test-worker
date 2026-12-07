@@ -26,6 +26,14 @@ export const updateItemRight = async (item: StatusBarItem): Promise<void> => {
   await DirectViewWorker.invoke('StatusBar', 'StatusBar.itemRightUpdate', item)
 }
 
+export const updateItemLeft = async (item: StatusBarItem): Promise<void> => {
+  await DirectViewWorker.invoke('StatusBar', 'StatusBar.itemLeftUpdate', item)
+}
+
+export const handleExtensionsChanged = async (): Promise<void> => {
+  await DirectViewWorker.invoke('StatusBar', 'StatusBar.handleExtensionsChanged')
+}
+
 export const update = async (): Promise<void> => {
   await DirectViewWorker.invoke('StatusBar', 'StatusBar.updateStatusBarItems')
 }

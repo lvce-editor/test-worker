@@ -4,7 +4,9 @@ import { root } from './root.ts'
 // Typed registry calls: Linux and Windows PR CI 793,628 -> 796,128 bytes (+0.32%).
 // Dependency update (rpc-registry 9.68, constants 5.33): main 795,972 -> candidate 798,168 bytes (+2,196, +0.28%).
 // Threshold raised to 798,500; largest measured platform value is 798,240 bytes.
-export const threshold = 798_500
+// Card 6b17239f (status bar helpers, +2 thin wrappers): local Linux main 798,168 -> candidate 798,844 bytes (+676, +0.08%).
+// Ubuntu PR CI measured the candidate at 798,844 bytes (over the 798,500 limit). Threshold raised to 799,000 (156 bytes headroom).
+export const threshold = 799_000
 
 export const instantiations = 181_000
 

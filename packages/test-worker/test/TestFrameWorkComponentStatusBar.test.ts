@@ -44,6 +44,32 @@ test('updateItemRight forwards the item', async () => {
   expect(mockRpc.invocations).toEqual([['StatusBar.itemRightUpdate', item]])
 })
 
+test('updateItemLeft forwards the item', async () => {
+  const item = {
+    ariaLabel: 'test.item',
+    elements: [{ type: 'text' as const, value: 'test.item' }],
+    name: 'test.item',
+    tooltip: 'test.item',
+  }
+  using mockRpc = RendererWorker.registerMockRpc({
+    'StatusBar.itemLeftUpdate'() {
+      return undefined
+    },
+  })
+  await StatusBar.updateItemLeft(item)
+  expect(mockRpc.invocations).toEqual([['StatusBar.itemLeftUpdate', item]])
+})
+
+test('handleExtensionsChanged invokes StatusBar.handleExtensionsChanged', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'StatusBar.handleExtensionsChanged'() {
+      return undefined
+    },
+  })
+  await StatusBar.handleExtensionsChanged()
+  expect(mockRpc.invocations).toEqual([['StatusBar.handleExtensionsChanged']])
+})
+
 test('handleContextMenu forwards button and coordinates', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
     'StatusBar.handleContextMenu'() {
