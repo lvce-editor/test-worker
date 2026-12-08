@@ -83,3 +83,39 @@ export const toggleMenu = async (): Promise<void> => {
 export const handleContextMenu = async (button: number, x: number, y: number): Promise<void> => {
   await DirectViewWorker.invoke('TitleBar', 'TitleBar.handleContextMenu', button, x, y)
 }
+
+export const hideCommandCenter = async (): Promise<void> => {
+  await DirectViewWorker.invoke('TitleBar', 'TitleBar.hideCommandCenter')
+}
+
+export const showCommandCenter = async (): Promise<void> => {
+  await DirectViewWorker.invoke('TitleBar', 'TitleBar.showCommandCenter')
+}
+
+export const handleCommandCenterClick = async (): Promise<void> => {
+  await DirectViewWorker.invoke('TitleBar', 'TitleBar.handleCommandCenterClick')
+}
+
+export const handleCommandCenterKeyDown = async (key: string): Promise<void> => {
+  await DirectViewWorker.invoke('TitleBar', 'TitleBar.handleCommandCenterKeyDown', key)
+}
+
+export const handleClick = async (button: number, index: number): Promise<void> => {
+  await DirectViewWorker.invoke('TitleBar', 'TitleBar.handleClick', button, index)
+}
+
+export const handleMenuClick = async (level: number, index: number): Promise<void> => {
+  await DirectViewWorker.invoke('TitleBar', 'TitleBar.handleMenuClick', level, index)
+}
+
+export const handleMouseOver = async (index: number): Promise<void> => {
+  await DirectViewWorker.invoke('TitleBar', 'TitleBar.handleMouseOver', index)
+}
+
+export const handlePointerOut = async (clientX: number, clientY: number): Promise<void> => {
+  await DirectViewWorker.invoke('TitleBar', 'TitleBar.handlePointerOut', clientX, clientY)
+}
+
+export const handleKeyEnter = async (): Promise<void> => {
+  await DirectViewWorker.invoke('TitleBar', 'TitleBar.handleKeyEnter')
+}

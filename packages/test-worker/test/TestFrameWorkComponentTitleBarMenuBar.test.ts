@@ -262,3 +262,102 @@ test('handleWorkspaceChange propagates command errors', async () => {
   await expect(TitleBar.handleWorkspaceChange('/workspace/project')).rejects.toThrow('workspace change failed')
   expect(mockRpc.invocations).toEqual([['TitleBar.handleWorkspaceChange', '/workspace/project']])
 })
+
+test('hideCommandCenter', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'TitleBar.hideCommandCenter'() {
+      return undefined
+    },
+  })
+
+  await TitleBar.hideCommandCenter()
+  expect(mockRpc.invocations).toEqual([['TitleBar.hideCommandCenter']])
+})
+
+test('showCommandCenter', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'TitleBar.showCommandCenter'() {
+      return undefined
+    },
+  })
+
+  await TitleBar.showCommandCenter()
+  expect(mockRpc.invocations).toEqual([['TitleBar.showCommandCenter']])
+})
+
+test('handleCommandCenterClick', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'TitleBar.handleCommandCenterClick'() {
+      return undefined
+    },
+  })
+
+  await TitleBar.handleCommandCenterClick()
+  expect(mockRpc.invocations).toEqual([['TitleBar.handleCommandCenterClick']])
+})
+
+test('handleCommandCenterKeyDown', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'TitleBar.handleCommandCenterKeyDown'() {
+      return undefined
+    },
+  })
+
+  await TitleBar.handleCommandCenterKeyDown('Enter')
+  expect(mockRpc.invocations).toEqual([['TitleBar.handleCommandCenterKeyDown', 'Enter']])
+})
+
+test('handleClick', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'TitleBar.handleClick'() {
+      return undefined
+    },
+  })
+
+  await TitleBar.handleClick(0, 2)
+  expect(mockRpc.invocations).toEqual([['TitleBar.handleClick', 0, 2]])
+})
+
+test('handleMenuClick', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'TitleBar.handleMenuClick'() {
+      return undefined
+    },
+  })
+
+  await TitleBar.handleMenuClick(0, 4)
+  expect(mockRpc.invocations).toEqual([['TitleBar.handleMenuClick', 0, 4]])
+})
+
+test('handleMouseOver', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'TitleBar.handleMouseOver'() {
+      return undefined
+    },
+  })
+
+  await TitleBar.handleMouseOver(7)
+  expect(mockRpc.invocations).toEqual([['TitleBar.handleMouseOver', 7]])
+})
+
+test('handlePointerOut', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'TitleBar.handlePointerOut'() {
+      return undefined
+    },
+  })
+
+  await TitleBar.handlePointerOut(1000, 1000)
+  expect(mockRpc.invocations).toEqual([['TitleBar.handlePointerOut', 1000, 1000]])
+})
+
+test('handleKeyEnter', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'TitleBar.handleKeyEnter'() {
+      return undefined
+    },
+  })
+
+  await TitleBar.handleKeyEnter()
+  expect(mockRpc.invocations).toEqual([['TitleBar.handleKeyEnter']])
+})

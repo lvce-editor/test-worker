@@ -6,7 +6,9 @@ import { root } from './root.ts'
 // Threshold raised to 798,500; largest measured platform value is 798,240 bytes.
 // Card 6b17239f (status bar helpers, +2 thin wrappers): local Linux main 798,168 -> candidate 798,844 bytes (+676, +0.08%).
 // Ubuntu PR CI measured the candidate at 798,844 bytes (over the 798,500 limit). Threshold raised to 799,000 (156 bytes headroom).
-export const threshold = 799_000
+// Card 6b18184d (title bar page objects, +9 thin wrappers): local Linux main 798,844 -> candidate 802,160 bytes (+3,316, +0.42%).
+// Threshold raised to 802,500 (340 bytes headroom).
+export const threshold = 802_500
 
 export const instantiations = 181_000
 
