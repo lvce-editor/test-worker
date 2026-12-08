@@ -361,3 +361,37 @@ test('handleKeyEnter', async () => {
   await TitleBar.handleKeyEnter()
   expect(mockRpc.invocations).toEqual([['TitleBar.handleKeyEnter']])
 })
+
+test('handleKeyArrowRight sends one invocation without options', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'TitleBar.handleKeyArrowRight'() {
+      return undefined
+    },
+  })
+
+  await TitleBar.handleKeyArrowRight({})
+  await TitleBar.handleKeyArrowRight()
+  expect(mockRpc.invocations).toEqual([['TitleBar.handleKeyArrowRight'], ['TitleBar.handleKeyArrowRight']])
+})
+
+test('handleKeyArrowDown repeats the command sequentially with times', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'TitleBar.handleKeyArrowDown'() {
+      return undefined
+    },
+  })
+
+  await TitleBar.handleKeyArrowDown({ times: 3 })
+  expect(mockRpc.invocations).toEqual([['TitleBar.handleKeyArrowDown'], ['TitleBar.handleKeyArrowDown'], ['TitleBar.handleKeyArrowDown']])
+})
+
+test('focusNext repeats the command with times', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'TitleBar.focusNext'() {
+      return undefined
+    },
+  })
+
+  await TitleBar.focusNext({ times: 2 })
+  expect(mockRpc.invocations).toEqual([['TitleBar.focusNext'], ['TitleBar.focusNext']])
+})

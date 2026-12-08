@@ -1,5 +1,18 @@
 import * as DirectViewWorker from '../DirectViewWorker/DirectViewWorker.ts'
 
+interface RepeatOptions {
+  readonly times?: number
+}
+
+// Invokes a no-argument command sequentially `times` times (default 1).
+// Calls are awaited one at a time because menu navigation depends on order.
+const repeat = async (options: RepeatOptions | undefined, invoke: () => Promise<void>): Promise<void> => {
+  const times = options?.times ?? 1
+  for (let i = 0; i < times; i++) {
+    await invoke()
+  }
+}
+
 export const closeMenu = async (): Promise<void> => {
   await DirectViewWorker.invoke('TitleBar', 'TitleBar.closeMenu')
 }
@@ -32,44 +45,44 @@ export const focusLast = async (): Promise<void> => {
   await DirectViewWorker.invoke('TitleBar', 'TitleBar.focusLast')
 }
 
-export const focusNext = async (): Promise<void> => {
-  await DirectViewWorker.invoke('TitleBar', 'TitleBar.focusNext')
+export const focusNext = async (options?: RepeatOptions): Promise<void> => {
+  await repeat(options, () => DirectViewWorker.invoke('TitleBar', 'TitleBar.focusNext'))
 }
 
-export const focusPrevious = async (): Promise<void> => {
-  await DirectViewWorker.invoke('TitleBar', 'TitleBar.focusPrevious')
+export const focusPrevious = async (options?: RepeatOptions): Promise<void> => {
+  await repeat(options, () => DirectViewWorker.invoke('TitleBar', 'TitleBar.focusPrevious'))
 }
 
-export const handleKeyArrowDown = async (): Promise<void> => {
-  await DirectViewWorker.invoke('TitleBar', 'TitleBar.handleKeyArrowDown')
+export const handleKeyArrowDown = async (options?: RepeatOptions): Promise<void> => {
+  await repeat(options, () => DirectViewWorker.invoke('TitleBar', 'TitleBar.handleKeyArrowDown'))
 }
 
-export const handleKeyArrowLeft = async (): Promise<void> => {
-  await DirectViewWorker.invoke('TitleBar', 'TitleBar.handleKeyArrowLeft')
+export const handleKeyArrowLeft = async (options?: RepeatOptions): Promise<void> => {
+  await repeat(options, () => DirectViewWorker.invoke('TitleBar', 'TitleBar.handleKeyArrowLeft'))
 }
 
-export const handleKeyArrowRight = async (): Promise<void> => {
-  await DirectViewWorker.invoke('TitleBar', 'TitleBar.handleKeyArrowRight')
+export const handleKeyArrowRight = async (options?: RepeatOptions): Promise<void> => {
+  await repeat(options, () => DirectViewWorker.invoke('TitleBar', 'TitleBar.handleKeyArrowRight'))
 }
 
-export const handleKeyArrowUp = async (): Promise<void> => {
-  await DirectViewWorker.invoke('TitleBar', 'TitleBar.handleKeyArrowUp')
+export const handleKeyArrowUp = async (options?: RepeatOptions): Promise<void> => {
+  await repeat(options, () => DirectViewWorker.invoke('TitleBar', 'TitleBar.handleKeyArrowUp'))
 }
 
-export const handleKeyEnd = async (): Promise<void> => {
-  await DirectViewWorker.invoke('TitleBar', 'TitleBar.handleKeyEnd')
+export const handleKeyEnd = async (options?: RepeatOptions): Promise<void> => {
+  await repeat(options, () => DirectViewWorker.invoke('TitleBar', 'TitleBar.handleKeyEnd'))
 }
 
-export const handleKeyHome = async (): Promise<void> => {
-  await DirectViewWorker.invoke('TitleBar', 'TitleBar.handleKeyHome')
+export const handleKeyHome = async (options?: RepeatOptions): Promise<void> => {
+  await repeat(options, () => DirectViewWorker.invoke('TitleBar', 'TitleBar.handleKeyHome'))
 }
 
-export const handleKeySpace = async (): Promise<void> => {
-  await DirectViewWorker.invoke('TitleBar', 'TitleBar.handleKeySpace')
+export const handleKeySpace = async (options?: RepeatOptions): Promise<void> => {
+  await repeat(options, () => DirectViewWorker.invoke('TitleBar', 'TitleBar.handleKeySpace'))
 }
 
-export const handleKeyEscape = async (): Promise<void> => {
-  await DirectViewWorker.invoke('TitleBar', 'TitleBar.handleKeyEscape')
+export const handleKeyEscape = async (options?: RepeatOptions): Promise<void> => {
+  await repeat(options, () => DirectViewWorker.invoke('TitleBar', 'TitleBar.handleKeyEscape'))
 }
 
 export const toggleIndex = async (index: number): Promise<void> => {
@@ -116,6 +129,6 @@ export const handlePointerOut = async (clientX: number, clientY: number): Promis
   await DirectViewWorker.invoke('TitleBar', 'TitleBar.handlePointerOut', clientX, clientY)
 }
 
-export const handleKeyEnter = async (): Promise<void> => {
-  await DirectViewWorker.invoke('TitleBar', 'TitleBar.handleKeyEnter')
+export const handleKeyEnter = async (options?: RepeatOptions): Promise<void> => {
+  await repeat(options, () => DirectViewWorker.invoke('TitleBar', 'TitleBar.handleKeyEnter'))
 }
