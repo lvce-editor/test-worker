@@ -362,6 +362,28 @@ test('toHaveJSProperty: error path', async () => {
   ])
 })
 
+test('toHaveJSProperty: accepts primitive values and rejects objects at compile time', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'TestFrameWork.checkSingleElementCondition'() {
+      return {}
+    },
+  })
+
+  const locator = createLocator('video')
+  const expectLocator = ExpectMod.expect(locator)
+  await expectLocator.toHaveJSProperty('error', null)
+  // Type-only check: this function is never invoked, so the object value is never sent.
+  const rejectObjectValue = (): Promise<void> => {
+    // @ts-expect-error object values are not valid JS property values
+    return expectLocator.toHaveJSProperty('style', { color: 'red' })
+  }
+  expect(typeof rejectObjectValue).toBe('function')
+
+  expect(mockRpc.invocations).toEqual([
+    ['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToHaveJSProperty, { key: 'error', value: null }],
+  ])
+})
+
 test('toHaveClass: success path', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
     'TestFrameWork.checkSingleElementCondition'() {

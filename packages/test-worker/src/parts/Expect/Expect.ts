@@ -1,5 +1,6 @@
 import type { ILocator } from '../ILocator/ILocator.ts'
 import type { ILocatorExternal } from '../ILocatorExternal/ILocatorExternal.ts'
+import type { JsPropertyValue } from '../JsPropertyValue/JsPropertyValue.ts'
 import type { LocatorExpect } from '../LocatorExpect/LocatorExpect.ts'
 import { AssertionError } from '../AssertionError/AssertionError.ts'
 import * as ConditionErrorMap from '../ConditionErrorMap/ConditionErrorMap.ts'
@@ -96,7 +97,7 @@ class Expect {
       value,
     })
   }
-  async toHaveJSProperty(key: string, value: unknown): Promise<void> {
+  async toHaveJSProperty(key: string, value: JsPropertyValue): Promise<void> {
     Assert.string(key, 'key must be of type string')
     return this.checkSingleElementCondition(ConditionType.ToHaveJSProperty, {
       key,
