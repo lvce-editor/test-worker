@@ -1,4 +1,5 @@
 import type { ILocatorInternal } from '../ILocatorInternal/ILocatorInternal.ts'
+import type { JsPropertyValue } from '../JsPropertyValue/JsPropertyValue.ts'
 import * as ConditionType from '../ConditionType/ConditionType.ts'
 import * as GetConditionLocator from '../GetConditionLocator/GetConditionLocator.ts'
 import { locatorInvoke } from '../LocatorInvoke/LocatorInvoke.ts'
@@ -184,11 +185,11 @@ export const toHaveJSProperty = async (
   locator: ILocatorInternal,
   options: {
     readonly key: string
-    readonly value: string
+    readonly value: JsPropertyValue
   },
 ): Promise<string> => {
   const conditionLocator = GetConditionLocator.getConditionLocator(locator)
-  const { actual, wasFound } = await locatorInvoke<{ readonly actual?: string | number; readonly wasFound: boolean }>(
+  const { actual, wasFound } = await locatorInvoke<{ readonly actual?: JsPropertyValue; readonly wasFound: boolean }>(
     locator,
     'TestFrameWork.checkConditionError',
     ConditionType.ToHaveJSProperty,

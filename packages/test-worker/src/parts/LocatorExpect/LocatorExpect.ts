@@ -1,3 +1,5 @@
+import type { JsPropertyValue } from '../JsPropertyValue/JsPropertyValue.ts'
+
 export interface LocatorExpect {
   /**
   @internal
@@ -21,7 +23,7 @@ export interface LocatorExpect {
   readonly toHaveCount: (count: number) => Promise<void>
   readonly toHaveCSS: (key: string, value: string) => Promise<void>
   readonly toHaveId: (id: string) => Promise<void>
-  readonly toHaveJSProperty: (key: string, value: unknown) => Promise<void>
+  readonly toHaveJSProperty: (key: string, value: JsPropertyValue) => Promise<void>
   readonly toHaveText: (text: string) => Promise<void>
   readonly toHaveValue: (value: string) => Promise<void>
   readonly toMatchScreenShot: (uri: string) => Promise<void>
