@@ -39,6 +39,7 @@ import type * as Main from '../TestFrameWorkComponentMain/TestFrameWorkComponent
 import type * as MarkdownPreview from '../TestFrameWorkComponentMarkdownPreview/TestFrameWorkComponentMarkdownPreview.ts'
 import type * as Open from '../TestFrameWorkComponentOpen/TestFrameworkComponentOpen.ts'
 import type * as OriginPrivateFileSystem from '../TestFrameWorkComponentOriginPrivateFileSystem/TestFrameWorkComponentOriginPrivateFileSystem.ts'
+import type * as Outline from '../TestFrameWorkComponentOutline/TestFrameWorkComponentOutline.ts'
 import type * as Output from '../TestFrameWorkComponentOutput/TestFrameWorkComponentOutput.ts'
 import type * as Panel from '../TestFrameWorkComponentPanel/TestFrameWorkComponentPanel.ts'
 import type * as Platform from '../TestFrameWorkComponentPlatform/TestFrameWorkComponentPlatform.ts'
@@ -120,6 +121,7 @@ export interface Api {
   MarkdownPreview: typeof MarkdownPreview
   Open: typeof Open
   OriginPrivateFileSystem: typeof OriginPrivateFileSystem
+  Outline: typeof Outline
   Output: typeof Output
   Panel: typeof Panel
   Platform: typeof Platform

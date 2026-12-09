@@ -38,6 +38,7 @@ export * as Layout from '../TestFrameWorkComponentLayout/TestFrameWorkComponentL
 export * as Main from '../TestFrameWorkComponentMain/TestFrameWorkComponentMain.ts'
 export * as MarkdownPreview from '../TestFrameWorkComponentMarkdownPreview/TestFrameWorkComponentMarkdownPreview.ts'
 export * as Open from '../TestFrameWorkComponentOpen/TestFrameworkComponentOpen.ts'
+export * as Outline from '../TestFrameWorkComponentOutline/TestFrameWorkComponentOutline.ts'
 export * as Output from '../TestFrameWorkComponentOutput/TestFrameWorkComponentOutput.ts'
 export * as Panel from '../TestFrameWorkComponentPanel/TestFrameWorkComponentPanel.ts'
 export * as Platform from '../TestFrameWorkComponentPlatform/TestFrameWorkComponentPlatform.ts'

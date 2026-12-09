@@ -8,7 +8,9 @@ import { root } from './root.ts'
 // Ubuntu PR CI measured the candidate at 798,844 bytes (over the 798,500 limit). Threshold raised to 799,000 (156 bytes headroom).
 // Card 6b18184d (title bar page objects, +9 thin wrappers): local Linux main 798,844 -> candidate 802,160 bytes (+3,316, +0.42%).
 // Threshold raised to 802,500 (340 bytes headroom).
-export const threshold = 802_500
+// Card 6b19b93c (Outline page object, +16 thin wrappers): local Linux main 802,372 -> candidate 807,736 bytes (+5,364, +0.67%).
+// Threshold raised to 808,000 (264 bytes headroom).
+export const threshold = 808_000
 
 export const instantiations = 181_000
 
