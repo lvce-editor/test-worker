@@ -12,7 +12,9 @@ import { root } from './root.ts'
 // Threshold raised to 808,000 (264 bytes headroom).
 // Card 6b227495 (KeyBoard.press times option, +1 optional parameter and loop): local Linux main 807,736 -> candidate 807,984 bytes (+248, +0.03%).
 // macOS PR CI measured the candidate at 808,056 bytes (over the 808,000 limit). Threshold raised to 808,500 (444 bytes headroom).
-export const threshold = 808_500
+// Card 6b21279e (extension detail and layout page objects, +8 thin wrappers): local Linux main 807,984 -> candidate 811,316 bytes (+3,332, +0.41%).
+// Threshold raised to 811,500 (184 bytes headroom).
+export const threshold = 811_500
 
 export const instantiations = 181_000
 

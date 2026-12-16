@@ -31,6 +31,22 @@ export const handleReadmeContextMenu = async (x: number, y: number, nodeName: st
   await DirectViewWorker.invoke('ExtensionDetail', 'ExtensionDetail.handleReadmeContextMenu', x, y, nodeName, href)
 }
 
+export const handleChangelogContextMenu = async (x: number, y: number, href: string): Promise<void> => {
+  await DirectViewWorker.invoke('ExtensionDetail', 'ExtensionDetail.handleChangelogContextMenu', x, y, href)
+}
+
+export const handleAdditionalDetailsContextMenu = async (x: number, y: number, nodeName: string, href: string): Promise<void> => {
+  await DirectViewWorker.invoke('ExtensionDetail', 'ExtensionDetail.handleAdditionalDetailsContextMenu', x, y, nodeName, href)
+}
+
+export const copyExtensionId = async (): Promise<void> => {
+  await DirectViewWorker.invoke('ExtensionDetail', 'ExtensionDetail.copyExtensionId')
+}
+
+export const copyExtensionInfo = async (): Promise<void> => {
+  await DirectViewWorker.invoke('ExtensionDetail', 'ExtensionDetail.copyExtensionInfo')
+}
+
 export const copyReadmeLink = async (href: string): Promise<void> => {
   await DirectViewWorker.invoke('ExtensionDetail', 'ExtensionDetail.copyReadmeLink', href)
 }
@@ -128,6 +144,18 @@ export const hideSizeLink = async (): Promise<void> => {
   return DirectViewWorker.invoke('ExtensionDetail', 'ExtensionDetail.hideSizeLink')
 }
 
+export const handleClickScrollToTop = async (): Promise<void> => {
+  await DirectViewWorker.invoke('ExtensionDetail', 'ExtensionDetail.handleClickScrollToTop')
+}
+
+export const handleIconError = async (): Promise<void> => {
+  await DirectViewWorker.invoke('ExtensionDetail', 'ExtensionDetail.handleIconError')
+}
+
+export const handleExtensionsChanged = async (): Promise<void> => {
+  await DirectViewWorker.invoke('ExtensionDetail', 'ExtensionDetail.handleExtensionsChanged')
+}
+
 export const handleTabFocus = async (tabName: string): Promise<void> => {
   return DirectViewWorker.invoke('ExtensionDetail', 'ExtensionDetail.handleTabFocus', tabName)
 }
@@ -138,6 +166,10 @@ export const handleClickSettings = async (x: number, y: number): Promise<void> =
 
 export const mockGithubApi = async (options: GithubApiMock): Promise<void> => {
   await DirectViewWorker.invoke('ExtensionDetail', 'ExtensionDetail.mockGithubApi', options)
+}
+
+export const resetGithubApiMock = async (): Promise<void> => {
+  await DirectViewWorker.invoke('ExtensionDetail', 'ExtensionDetail.resetGithubApiMock')
 }
 
 export const openGithubChangelog = async (extensionUri: string, extensionId: string, options: GithubApiMock): Promise<void> => {
