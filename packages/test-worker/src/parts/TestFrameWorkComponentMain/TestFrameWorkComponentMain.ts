@@ -42,33 +42,39 @@ type SavedState = {
   readonly layout?: LayoutState
 }
 
-type EditorInput =
-  | {
-      readonly type: 'editor'
-      readonly uri: string
-    }
-  | {
-      readonly type: 'image'
-      readonly uri: string
-    }
-  | {
-      readonly type: 'video'
-      readonly uri: string
-    }
-  | {
-      readonly providerId: string
-      readonly type: 'webview'
-      readonly uri: string
-    }
-  | {
-      readonly type: 'diff-editor'
-      readonly uriLeft: string
-      readonly uriRight: string
-    }
-  | {
-      readonly extensionId: string
-      readonly type: 'extension-detail-view'
-    }
+interface TextEditorInput {
+  readonly type: 'editor'
+  readonly uri: string
+}
+
+interface ImageEditorInput {
+  readonly type: 'image'
+  readonly uri: string
+}
+
+interface VideoEditorInput {
+  readonly type: 'video'
+  readonly uri: string
+}
+
+interface WebViewEditorInput {
+  readonly providerId: string
+  readonly type: 'webview'
+  readonly uri: string
+}
+
+interface DiffEditorInput {
+  readonly type: 'diff-editor'
+  readonly uriLeft: string
+  readonly uriRight: string
+}
+
+interface ExtensionDetailViewEditorInput {
+  readonly extensionId: string
+  readonly type: 'extension-detail-view'
+}
+
+type EditorInput = TextEditorInput | ImageEditorInput | VideoEditorInput | WebViewEditorInput | DiffEditorInput | ExtensionDetailViewEditorInput
 
 export interface OpenInputOptions {
   readonly editorInput: EditorInput
