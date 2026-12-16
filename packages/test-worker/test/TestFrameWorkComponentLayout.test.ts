@@ -137,3 +137,14 @@ test('handleExtensionsChanged', async () => {
   await Layout.handleExtensionsChanged()
   expect(mockRpc.invocations).toEqual([['Layout.handleExtensionsChanged']])
 })
+
+test('resize', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'Layout.handleResize'() {
+      return undefined
+    },
+  })
+
+  await Layout.resize(1200, 720)
+  expect(mockRpc.invocations).toEqual([['Layout.handleResize', 1200, 720]])
+})

@@ -264,3 +264,71 @@ test('openGithubChangelog', async () => {
     ['ExtensionDetail.selectTab', 'Changelog'],
   ])
 })
+
+test('handleChangelogContextMenu', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'ExtensionDetail.handleChangelogContextMenu'() {
+      return undefined
+    },
+  })
+  await ExtensionDetail.handleChangelogContextMenu(17, 23, 'https://example.com')
+  expect(mockRpc.invocations).toEqual([['ExtensionDetail.handleChangelogContextMenu', 17, 23, 'https://example.com']])
+})
+
+test('handleAdditionalDetailsContextMenu', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'ExtensionDetail.handleAdditionalDetailsContextMenu'() {
+      return undefined
+    },
+  })
+  await ExtensionDetail.handleAdditionalDetailsContextMenu(10, 20, 'A', 'https://example.com/repository')
+  expect(mockRpc.invocations).toEqual([['ExtensionDetail.handleAdditionalDetailsContextMenu', 10, 20, 'A', 'https://example.com/repository']])
+})
+
+test('copyExtensionId and copyExtensionInfo', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'ExtensionDetail.copyExtensionId'() {
+      return undefined
+    },
+    'ExtensionDetail.copyExtensionInfo'() {
+      return undefined
+    },
+  })
+  await ExtensionDetail.copyExtensionId()
+  await ExtensionDetail.copyExtensionInfo()
+  expect(mockRpc.invocations).toEqual([['ExtensionDetail.copyExtensionId'], ['ExtensionDetail.copyExtensionInfo']])
+})
+
+test('handleClickScrollToTop and handleIconError', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'ExtensionDetail.handleClickScrollToTop'() {
+      return undefined
+    },
+    'ExtensionDetail.handleIconError'() {
+      return undefined
+    },
+  })
+  await ExtensionDetail.handleClickScrollToTop()
+  await ExtensionDetail.handleIconError()
+  expect(mockRpc.invocations).toEqual([['ExtensionDetail.handleClickScrollToTop'], ['ExtensionDetail.handleIconError']])
+})
+
+test('handleExtensionsChanged', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'ExtensionDetail.handleExtensionsChanged'() {
+      return undefined
+    },
+  })
+  await ExtensionDetail.handleExtensionsChanged()
+  expect(mockRpc.invocations).toEqual([['ExtensionDetail.handleExtensionsChanged']])
+})
+
+test('resetGithubApiMock', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'ExtensionDetail.resetGithubApiMock'() {
+      return undefined
+    },
+  })
+  await ExtensionDetail.resetGithubApiMock()
+  expect(mockRpc.invocations).toEqual([['ExtensionDetail.resetGithubApiMock']])
+})

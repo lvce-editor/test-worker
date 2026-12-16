@@ -37,6 +37,10 @@ export const hideSecondarySideBar = async (): Promise<void> => {
   await Command.execute('Layout.hideSecondarySideBar')
 }
 
+export const resize = async (width: number, height: number): Promise<void> => {
+  await Command.execute('Layout.handleResize', width, height)
+}
+
 export const setBadgeCount = async (itemName: string, count: number): Promise<void> => {
   await Command.execute('Layout.setBadgeCount', itemName, count)
 }
