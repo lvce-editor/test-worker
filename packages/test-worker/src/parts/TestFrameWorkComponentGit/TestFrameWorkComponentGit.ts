@@ -43,10 +43,10 @@ export const commitStaged = async (message: string): Promise<void> => {
   await executeExtensionCommand('git.commitStaged', message)
 }
 
-export const push = async (remoteOrOptions?: string | GitPushOptions, branch?: string): Promise<void> => {
+export const push = async (remoteOrOptions?: string | GitPushOptions, branch: string = ''): Promise<void> => {
   if (typeof remoteOrOptions === 'string') {
     await executeExtensionCommand('git.push', {
-      setUpstream: [remoteOrOptions, branch || ''],
+      setUpstream: [remoteOrOptions, branch],
     })
     return
   }

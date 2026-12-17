@@ -50,7 +50,7 @@ test('createPortRpc: creates RPC successfully with ready message', async (): Pro
     ['WebView.setPort', mockWebViewInfo.uid, expect.any(MessagePort), mockWebViewInfo.origin, 'test'],
   ])
 
-  store.add(async () => await result.dispose())
+  store.add(async () => result.dispose())
   await store.dispose()
 })
 
@@ -155,7 +155,7 @@ test('createPortRpc: uses correct port type', async (): Promise<void> => {
     ['WebView.setPort', mockWebViewInfo.uid, expect.any(MessagePort), mockWebViewInfo.origin, 'test'],
   ])
 
-  store.add(async () => await result.dispose())
+  store.add(async () => result.dispose())
   await store.dispose()
 })
 
@@ -194,7 +194,7 @@ test('createPortRpc: handles different webViewId values', async (): Promise<void
       ['WebView.setPort', testCase.uid, expect.any(MessagePort), testCase.origin, 'test'],
     ])
 
-    store.add(async () => await result.dispose())
+    store.add(async () => result.dispose())
     await store.dispose()
   }
 })
