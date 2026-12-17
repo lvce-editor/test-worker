@@ -56,7 +56,7 @@ test('options record messages and dispose the mock on scope exit', async () => {
     await expect(dialog.shouldHaveBeenCalledWith('other')).rejects.toThrow('delete?')
   }
   expect(mockRpc.invocations.at(-1)).toEqual(['ConfirmPrompt.mock', 0])
-  expect(() => Dialog.executeMock(id, 'delete?')).toThrow()
+  expect(() => Dialog.executeMock(id, 'delete?')).toThrow(TypeError)
 })
 
 test('nested mocks restore the previous mock and dispose only once', async () => {
@@ -94,5 +94,5 @@ test('registration failure removes the callback', async () => {
   })
   await expect(Dialog.mockConfirm({ mockReturnValue: true })).rejects.toThrow('registration failed')
   const id = mockRpc.invocations[0][1] as number
-  expect(() => Dialog.executeMock(id)).toThrow()
+  expect(() => Dialog.executeMock(id)).toThrow(TypeError)
 })

@@ -1,5 +1,9 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import * as WebViewState from '../src/parts/WebViewState/WebViewState.js'
+
+beforeEach(() => {
+  WebViewState.clear()
+})
 
 test('set and get webView', () => {
   const webViewId = 'test-webview-123'

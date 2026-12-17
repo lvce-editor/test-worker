@@ -11,6 +11,7 @@ export class Locator implements ILocator {
   readonly _parsed: ParsedCssSelector
 
   constructor(selector: string, options: ILocatorCreateOptions = {}, parsed?: ParsedCssSelector) {
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- test scripts are untyped JavaScript, so options can be any runtime value
     if (!options || typeof options !== 'object' || Array.isArray(options)) {
       throw new TypeError('options must be of type object')
     }

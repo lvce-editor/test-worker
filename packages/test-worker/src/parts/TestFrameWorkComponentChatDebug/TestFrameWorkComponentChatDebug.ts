@@ -80,6 +80,7 @@ const getActualPayload = (error: unknown): unknown => {
 const useNewPayload = false
 
 export const shouldHavePayload = async (expectedPayload: unknown): Promise<void> => {
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- feature flag for switching to shouldHavePayload2
   if (useNewPayload) {
     return shouldHavePayload2(expectedPayload)
   }
