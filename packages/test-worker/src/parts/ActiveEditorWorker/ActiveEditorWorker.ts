@@ -20,17 +20,18 @@ export const invokeMainArea = async (commandId: string, ...args: readonly unknow
   if (!RendererProcess.isInitialized() || rendererWorkerCommands.has(commandId)) {
     return RendererWorker.invoke(commandId, ...args)
   }
+  let editorUid: unknown
   try {
     const mainAreaUid = await RendererProcess.invoke('DirectView.getUid', 'MainArea')
-    const editorUid = await MainAreaWorker.invoke('MainArea.getActiveEditorUid', mainAreaUid)
-    if (commandId === 'Editor.getText') {
-      // The rendering command dispatcher intentionally discards return values.
-      return EditorWorker.invoke(commandId, editorUid, ...args)
-    }
-    return EditorWorker.invoke('Editor.executeViewletCommand', editorUid, commandId, ...args)
+    editorUid = await MainAreaWorker.invoke('MainArea.getActiveEditorUid', mainAreaUid)
   } catch {
     return RendererWorker.invoke(commandId, ...args)
   }
+  if (commandId === 'Editor.getText') {
+    // The rendering command dispatcher intentionally discards return values.
+    return EditorWorker.invoke(commandId, editorUid, ...args)
+  }
+  return EditorWorker.invoke('Editor.executeViewletCommand', editorUid, commandId, ...args)
 }
 
 export const invoke = async (commandId: string, ...args: readonly unknown[]): Promise<unknown> => {

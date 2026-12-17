@@ -34,7 +34,7 @@ type LayoutGroupState = {
 
 type LayoutState = {
   readonly activeGroupId?: number | string
-  readonly groups?: readonly LayoutGroupState[]
+  readonly groups?: readonly (LayoutGroupState | undefined)[]
   readonly [key: string]: unknown
 }
 

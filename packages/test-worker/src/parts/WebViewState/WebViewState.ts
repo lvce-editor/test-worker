@@ -5,6 +5,12 @@ export const set = (id: string, webView: Pick<Rpc, 'invoke'>): void => {
   webViews[id] = webView
 }
 
+export const clear = (): void => {
+  for (const id of Object.keys(webViews)) {
+    delete webViews[id]
+  }
+}
+
 export const get = (id: string): Pick<Rpc, 'invoke'> => {
   return webViews[id]
 }

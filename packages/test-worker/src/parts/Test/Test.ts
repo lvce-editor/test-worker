@@ -141,7 +141,7 @@ const executeAllTest = async (importedTest: ImportedExecuteAllTest, globals: Api
       x: 0,
       y: 0,
     })
-    return getExecutedResult(item.name, test, globals)
+    return await getExecutedResult(item.name, test, globals)
   } catch (error) {
     return getImportErrorResult(item.name, error)
   }
