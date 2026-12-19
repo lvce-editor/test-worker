@@ -36,9 +36,9 @@ const isRendererWorkerCommand = (commandId: string): boolean => {
   }
 }
 
-const rpcs = new Set<Promise<Rpc>>()
+const rpcs = new Set<Rpc>()
 
-const createRpc = (rpcId: string): Promise<Rpc> => {
+const createRpc = (rpcId: string): Rpc => {
   return LazyTransferMessagePortRpcParent.create({
     commandMap: {},
     async send(port) {
@@ -47,13 +47,7 @@ const createRpc = (rpcId: string): Promise<Rpc> => {
   })
 }
 
-const disposeRpc = async (pendingRpc: Promise<Rpc>): Promise<void> => {
-  let rpc: Rpc
-  try {
-    rpc = await pendingRpc
-  } catch {
-    return
-  }
+const disposeRpc = async (rpc: Rpc): Promise<void> => {
   await rpc.dispose()
 }
 
@@ -69,16 +63,15 @@ export const invoke = async <Result = unknown>(rpcId: string, commandId: string,
   }
   // A view can dispose its worker between commands. A command-scoped port also
   // avoids invalidating another view's in-flight command when its uid changes.
-  const pendingRpc = createRpc(rpcId)
-  rpcs.add(pendingRpc)
+  const rpc = createRpc(rpcId)
+  rpcs.add(rpc)
   try {
-    const rpc = await pendingRpc
     const separatorIndex = commandId.indexOf('.')
     const command = commandId.slice(separatorIndex + 1)
     return await rpc.invoke('Viewlet.executeViewletCommand', uid, command, ...args)
   } finally {
-    if (rpcs.delete(pendingRpc)) {
-      await disposeRpc(pendingRpc)
+    if (rpcs.delete(rpc)) {
+      await disposeRpc(rpc)
     }
   }
 }
