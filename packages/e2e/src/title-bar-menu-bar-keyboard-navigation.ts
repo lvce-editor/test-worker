@@ -95,6 +95,16 @@ export const test: Test = async ({ expect, Locator, TitleBarMenuBar }) => {
   await TitleBarMenuBar.handleKeyEnd()
 
   // assert
+  // The File menu ends with the Preferences submenu after Auto Save.
+  const menuItemPreferences = Locator('.MenuItem', {
+    hasText: 'Preferences',
+  })
+  await expect(menuItemPreferences).toBeFocused()
+
+  // act
+  await TitleBarMenuBar.handleKeyArrowUp()
+
+  // assert
   const menuItemAutoSave = Locator('.MenuItem', {
     hasText: 'Auto Save',
   })

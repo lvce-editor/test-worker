@@ -11,7 +11,7 @@ const send = async (port: MessagePort): Promise<void> => {
 
 // Compatibility for launchers that detach the native worker RPC after startup.
 export const initialize = async (): Promise<void> => {
-  state.rpc = await LazyTransferMessagePortRpcParent.create({
+  state.rpc = LazyTransferMessagePortRpcParent.create({
     commandMap: {},
     send,
   })

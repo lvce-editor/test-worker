@@ -221,7 +221,7 @@ export const test = async () => {}
   expect(mockRpc.invocations.slice(5, 10)).toEqual(mockRpc.invocations.slice(0, 5))
   expect(mockRpc.invocations[10]).toEqual(['TestFrameWork.showOverlay', 'fail', 'red', expect.stringMatching(allTestsMixedSummaryPattern)])
   expect(mockRpc.invocations[11]?.[0]).toBe('TestFrameWork.showTestResults')
-  const results = JSON.parse(mockRpc.invocations[11]?.[1])
+  const results = JSON.parse(String(mockRpc.invocations[11]?.[1]))
   expect(results).toMatchObject([
     {
       error: '',
@@ -352,7 +352,7 @@ invalid syntax here
   await TestModule.executeAll([{ name: 'broken-test.js', url: brokenUrl }], href, 1, assetDir)
 
   expect(mockRpc.invocations[0]).toEqual(['TestFrameWork.showOverlay', 'fail', 'red', expect.stringMatching(allTestsFailedSummaryPattern)])
-  const results = JSON.parse(mockRpc.invocations[1]?.[1])
+  const results = JSON.parse(String(mockRpc.invocations[1]?.[1]))
   expect(results).toHaveLength(1)
   expect(results[0]).toMatchObject({
     name: 'broken-test.js',

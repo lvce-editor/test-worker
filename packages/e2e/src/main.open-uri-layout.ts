@@ -16,9 +16,11 @@ export const test: Test = async ({ Editor, expect, FileSystem, Locator, Main, Wo
   await Main.openUri(rightUri)
 
   // assert
+  // Splitting copies the active tab into the new group, so left.txt is open in both groups.
   const leftTab = Locator('.TabTitle', { hasText: 'left.txt' })
   const rightTab = Locator('.TabTitle', { hasText: 'right.txt' })
-  await expect(leftTab).toBeVisible()
+  await expect(leftTab).toHaveCount(2)
+  await expect(rightTab).toBeVisible()
   await expect(rightTab).toBeVisible()
   await Editor.shouldHaveText('right file\n')
 }
