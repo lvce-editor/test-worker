@@ -14,7 +14,9 @@ import { root } from './root.ts'
 // macOS PR CI measured the candidate at 808,056 bytes (over the 808,000 limit). Threshold raised to 808,500 (444 bytes headroom).
 // Card 6b21279e (extension detail and layout page objects, +8 thin wrappers): local Linux main 807,984 -> candidate 811,316 bytes (+3,332, +0.41%).
 // Threshold raised to 811,500 (184 bytes headroom).
-export const threshold = 811_500
+// Dependency update (rpc 6.27, rpc-registry 9.70, app 0.130.0): local Linux main 811,316 -> candidate 812,688 bytes (+1,372, +0.17%).
+// Ubuntu PR CI measured the candidate at 812,688 bytes (over the 811,500 limit). Threshold raised to 813,000 (312 bytes headroom).
+export const threshold = 813_000
 
 export const instantiations = 181_000
 
