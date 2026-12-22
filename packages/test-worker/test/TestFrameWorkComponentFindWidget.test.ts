@@ -11,7 +11,7 @@ test('focusNext', async () => {
 
   await FindWidget.focusNext()
 
-  expect(mockRpc.invocations).toEqual([['FindWidget.focusNext']])
+  expect(mockRpc.invocations).toStrictEqual([['FindWidget.focusNext']])
 })
 
 test('setValue', async () => {
@@ -23,7 +23,7 @@ test('setValue', async () => {
 
   await FindWidget.setValue('hello')
 
-  expect(mockRpc.invocations).toEqual([['FindWidget.handleInput', 'hello', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['FindWidget.handleInput', 'hello', 2]])
 })
 
 test('focusPrevious', async () => {
@@ -35,7 +35,7 @@ test('focusPrevious', async () => {
 
   await FindWidget.focusPrevious()
 
-  expect(mockRpc.invocations).toEqual([['FindWidget.focusPrevious']])
+  expect(mockRpc.invocations).toStrictEqual([['FindWidget.focusPrevious']])
 })
 
 test('close', async () => {
@@ -47,7 +47,7 @@ test('close', async () => {
 
   await FindWidget.close()
 
-  expect(mockRpc.invocations).toEqual([['FindWidget.close']])
+  expect(mockRpc.invocations).toStrictEqual([['FindWidget.close']])
 })
 
 test('setReplaceValue', async () => {
@@ -59,7 +59,7 @@ test('setReplaceValue', async () => {
 
   await FindWidget.setReplaceValue('replace text')
 
-  expect(mockRpc.invocations).toEqual([['FindWidget.handleReplaceInput', 'replace text', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['FindWidget.handleReplaceInput', 'replace text', 2]])
 })
 
 test('toggleReplace', async () => {
@@ -71,7 +71,7 @@ test('toggleReplace', async () => {
 
   await FindWidget.toggleReplace()
 
-  expect(mockRpc.invocations).toEqual([['FindWidget.toggleReplace']])
+  expect(mockRpc.invocations).toStrictEqual([['FindWidget.toggleReplace']])
 })
 
 test('toggleMatchCase', async () => {
@@ -83,7 +83,7 @@ test('toggleMatchCase', async () => {
 
   await FindWidget.toggleMatchCase()
 
-  expect(mockRpc.invocations).toEqual([['FindWidget.toggleMatchCase']])
+  expect(mockRpc.invocations).toStrictEqual([['FindWidget.toggleMatchCase']])
 })
 
 test('toggleMatchWholeWord', async () => {
@@ -95,7 +95,7 @@ test('toggleMatchWholeWord', async () => {
 
   await FindWidget.toggleMatchWholeWord()
 
-  expect(mockRpc.invocations).toEqual([['FindWidget.toggleMatchWholeWord']])
+  expect(mockRpc.invocations).toStrictEqual([['FindWidget.toggleMatchWholeWord']])
 })
 
 test('togglePreserveCase', async () => {
@@ -107,7 +107,7 @@ test('togglePreserveCase', async () => {
 
   await FindWidget.togglePreserveCase()
 
-  expect(mockRpc.invocations).toEqual([['FindWidget.togglePreserveCase']])
+  expect(mockRpc.invocations).toStrictEqual([['FindWidget.togglePreserveCase']])
 })
 
 test('toggleUseRegularExpression', async () => {
@@ -119,7 +119,7 @@ test('toggleUseRegularExpression', async () => {
 
   await FindWidget.toggleUseRegularExpression()
 
-  expect(mockRpc.invocations).toEqual([['FindWidget.toggleUseRegularExpression']])
+  expect(mockRpc.invocations).toStrictEqual([['FindWidget.toggleUseRegularExpression']])
 })
 
 test('replace', async () => {
@@ -131,7 +131,7 @@ test('replace', async () => {
 
   await FindWidget.replace()
 
-  expect(mockRpc.invocations).toEqual([['FindWidget.replace']])
+  expect(mockRpc.invocations).toStrictEqual([['FindWidget.replace']])
 })
 
 test('replaceAll', async () => {
@@ -143,7 +143,7 @@ test('replaceAll', async () => {
 
   await FindWidget.replaceAll()
 
-  expect(mockRpc.invocations).toEqual([['FindWidget.replaceAll']])
+  expect(mockRpc.invocations).toStrictEqual([['FindWidget.replaceAll']])
 })
 
 test('focusElement', async () => {
@@ -155,7 +155,7 @@ test('focusElement', async () => {
 
   await FindWidget.focusElement(1)
 
-  expect(mockRpc.invocations).toEqual([['FindWidget.focusElement', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['FindWidget.focusElement', 1]])
 })
 
 test('focusNextElement', async () => {
@@ -167,7 +167,7 @@ test('focusNextElement', async () => {
 
   await FindWidget.focusNextElement()
 
-  expect(mockRpc.invocations).toEqual([['FindWidget.focusNextElement']])
+  expect(mockRpc.invocations).toStrictEqual([['FindWidget.focusNextElement']])
 })
 
 test('focusPreviousElement', async () => {
@@ -179,5 +179,5 @@ test('focusPreviousElement', async () => {
 
   await FindWidget.focusPreviousElement()
 
-  expect(mockRpc.invocations).toEqual([['FindWidget.focusPreviousElement']])
+  expect(mockRpc.invocations).toStrictEqual([['FindWidget.focusPreviousElement']])
 })

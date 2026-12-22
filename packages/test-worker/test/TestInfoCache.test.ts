@@ -53,7 +53,7 @@ test('push adds multiple items to the cache', () => {
   TestInfoCache.push(testItem2)
 
   expect(TestInfoCache.hasItems()).toBe(true)
-  expect(TestInfoCache.last()).toEqual(testItem2)
+  expect(TestInfoCache.last()).toStrictEqual(testItem2)
 })
 
 test('last returns the last added item', () => {
@@ -74,7 +74,7 @@ test('last returns the last added item', () => {
   TestInfoCache.push(testItem1)
   TestInfoCache.push(testItem2)
 
-  expect(TestInfoCache.last()).toEqual(testItem2)
+  expect(TestInfoCache.last()).toStrictEqual(testItem2)
 })
 
 test('last returns the only item when only one exists', () => {
@@ -86,7 +86,7 @@ test('last returns the only item when only one exists', () => {
   }
 
   TestInfoCache.push(testItem)
-  expect(TestInfoCache.last()).toEqual(testItem)
+  expect(TestInfoCache.last()).toStrictEqual(testItem)
 })
 
 test('last throws an error when no items exist', () => {
@@ -112,7 +112,7 @@ test('clear removes all items', () => {
   TestInfoCache.push(testItem1)
   TestInfoCache.push(testItem2)
   expect(TestInfoCache.hasItems()).toBe(true)
-  expect(TestInfoCache.last()).toEqual(testItem2)
+  expect(TestInfoCache.last()).toStrictEqual(testItem2)
 
   // Clear items
   TestInfoCache.clear()

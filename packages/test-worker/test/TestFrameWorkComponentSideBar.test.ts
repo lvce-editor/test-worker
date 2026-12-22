@@ -10,7 +10,7 @@ test('open', async () => {
   })
 
   await SideBar.open('test-id')
-  expect(mockRpc.invocations).toEqual([['SideBar.openViewlet', 'test-id']])
+  expect(mockRpc.invocations).toStrictEqual([['SideBar.openViewlet', 'test-id']])
 })
 
 test('hide', async () => {
@@ -21,5 +21,5 @@ test('hide', async () => {
   })
 
   await SideBar.hide()
-  expect(mockRpc.invocations).toEqual([['Layout.hideSideBar']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.hideSideBar']])
 })

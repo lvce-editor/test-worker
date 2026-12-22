@@ -11,7 +11,7 @@ test('show', async () => {
 
   await EditorHover.show()
 
-  expect(mockRpc.invocations).toEqual([['Editor.showHover2']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.showHover2']])
 })
 
 test('close', async () => {
@@ -23,5 +23,5 @@ test('close', async () => {
 
   await EditorHover.close()
 
-  expect(mockRpc.invocations).toEqual([['EditorHover.close']])
+  expect(mockRpc.invocations).toStrictEqual([['EditorHover.close']])
 })

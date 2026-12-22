@@ -12,7 +12,7 @@ test('execute', async () => {
   const result: unknown = await Command.execute('Some.command', 1, 2)
 
   expect(result).toBe('ok')
-  expect(mockRpc.invocations).toEqual([['Some.command', 1, 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Some.command', 1, 2]])
 })
 
 test('executeExtensionCommand', async () => {
@@ -25,7 +25,7 @@ test('executeExtensionCommand', async () => {
   const result = await Command.executeExtensionCommand('test.command', 1, 2)
 
   expect(result).toBe('ok')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'test.command', 1, 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'test.command', 1, 2]])
 })
 
 test('executeExtensionCommand preserves undefined results', async () => {
@@ -36,7 +36,7 @@ test('executeExtensionCommand preserves undefined results', async () => {
   })
 
   await expect(Command.executeExtensionCommand('test.command')).resolves.toBeUndefined()
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'test.command']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'test.command']])
 })
 
 test.each(['Command "test.command" not found (renderer worker)', 'Extension command failed'])(
@@ -55,7 +55,7 @@ test.each(['Command "test.command" not found (renderer worker)', 'Extension comm
     })
 
     await expect(Command.executeExtensionCommand('test.command', 1, 2)).rejects.toThrow(error)
-    expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'test.command', 1, 2]])
-    expect(mockRendererRpc.invocations).toEqual([])
+    expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'test.command', 1, 2]])
+    expect(mockRendererRpc.invocations).toStrictEqual([])
   },
 )

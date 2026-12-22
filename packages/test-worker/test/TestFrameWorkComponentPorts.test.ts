@@ -15,7 +15,7 @@ test('addPort opens the editor, enters the value, and submits in order', async (
   await Ports.setPorts([])
   await Ports.addPort('5173')
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Layout.showPanel', 'Ports'],
     ['Ports.setPorts', []],
     ['Ports.startAddPort'],
@@ -44,7 +44,7 @@ test('port actions preserve their arguments', async () => {
   await Ports.removePort(5173)
   await Ports.setDeltaY(12_000)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Ports.setPorts', ports],
     ['Ports.cancelAddPort'],
     ['Ports.focusNext'],

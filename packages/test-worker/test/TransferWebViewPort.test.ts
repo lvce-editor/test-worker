@@ -28,7 +28,7 @@ test('transferWebViewPort transfers port successfully', async () => {
 
   await TransferWebViewPort.transferWebViewPort(webViewId, mockPort)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['WebView.getWebViewInfo2', webViewId],
     ['WebView.setPort', mockInfo.uid, mockPort, mockInfo.origin, 'test'],
   ])
@@ -66,7 +66,7 @@ test('transferWebViewPort handles different webViewIds', async () => {
 
     await TransferWebViewPort.transferWebViewPort(testCase.webViewId, mockPort)
 
-    expect(mockRpc.invocations).toEqual([
+    expect(mockRpc.invocations).toStrictEqual([
       ['WebView.getWebViewInfo2', testCase.webViewId],
       ['WebView.setPort', testCase.uid, mockPort, testCase.origin, 'test'],
     ])

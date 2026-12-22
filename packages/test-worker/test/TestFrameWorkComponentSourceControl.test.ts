@@ -10,7 +10,7 @@ test('selectIndex', async () => {
   })
 
   await SourceControl.selectIndex(2)
-  expect(mockRpc.invocations).toEqual([['Source Control.selectIndex', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Source Control.selectIndex', 2]])
 })
 
 test('acceptInput', async () => {
@@ -21,7 +21,7 @@ test('acceptInput', async () => {
   })
 
   await SourceControl.acceptInput()
-  expect(mockRpc.invocations).toEqual([['Source Control.acceptInput']])
+  expect(mockRpc.invocations).toStrictEqual([['Source Control.acceptInput']])
 })
 
 test('handleInput', async () => {
@@ -32,7 +32,7 @@ test('handleInput', async () => {
   })
 
   await SourceControl.handleInput('feat: message')
-  expect(mockRpc.invocations).toEqual([['Source Control.handleInput', 'feat: message', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Source Control.handleInput', 'feat: message', 2]])
 })
 
 test('handleClickSourceControlButtons', async () => {
@@ -43,7 +43,7 @@ test('handleClickSourceControlButtons', async () => {
   })
 
   await SourceControl.handleClickSourceControlButtons(1, 'commit')
-  expect(mockRpc.invocations).toEqual([['Source Control.handleClickSourceControlButtons', 1, 'commit']])
+  expect(mockRpc.invocations).toStrictEqual([['Source Control.handleClickSourceControlButtons', 1, 'commit']])
 })
 
 test('handleContextMenu', async () => {
@@ -54,7 +54,7 @@ test('handleContextMenu', async () => {
   })
 
   await SourceControl.handleContextMenu(2, 100, 200)
-  expect(mockRpc.invocations).toEqual([['Source Control.handleContextMenu', 2, 100, 200]])
+  expect(mockRpc.invocations).toStrictEqual([['Source Control.handleContextMenu', 2, 100, 200]])
 })
 
 test('show', async () => {
@@ -65,7 +65,7 @@ test('show', async () => {
   })
 
   await SourceControl.show()
-  expect(mockRpc.invocations).toEqual([['SideBar.openViewlet', 'Source Control']])
+  expect(mockRpc.invocations).toStrictEqual([['SideBar.openViewlet', 'Source Control']])
 })
 
 test('show with waitUntilReady waits for opening and readiness', async () => {
@@ -87,7 +87,7 @@ test('show with waitUntilReady waits for opening and readiness', async () => {
     completed = true
   })()
   await Promise.resolve()
-  expect(mockRpc.invocations).toEqual([['SideBar.openViewlet', 'Source Control']])
+  expect(mockRpc.invocations).toStrictEqual([['SideBar.openViewlet', 'Source Control']])
   expect(completed).toBe(false)
   opened.resolve()
   await readinessRequested.promise
@@ -95,7 +95,7 @@ test('show with waitUntilReady waits for opening and readiness', async () => {
   ready.resolve()
   await showing
   expect(completed).toBe(true)
-  expect(mockRpc.invocations).toEqual([['SideBar.openViewlet', 'Source Control'], ['Source Control.waitUntilReady']])
+  expect(mockRpc.invocations).toStrictEqual([['SideBar.openViewlet', 'Source Control'], ['Source Control.waitUntilReady']])
 })
 
 test('show with waitUntilReady false only opens the view', async () => {
@@ -103,7 +103,7 @@ test('show with waitUntilReady false only opens the view', async () => {
     'SideBar.openViewlet'() {},
   })
   await SourceControl.show({ waitUntilReady: false })
-  expect(mockRpc.invocations).toEqual([['SideBar.openViewlet', 'Source Control']])
+  expect(mockRpc.invocations).toStrictEqual([['SideBar.openViewlet', 'Source Control']])
 })
 
 test('show propagates readiness failures', async () => {
@@ -123,5 +123,5 @@ test('revealInExplorer', async () => {
     'Source Control.revealInExplorer'() {},
   })
   await SourceControl.revealInExplorer('/workspace/test.css')
-  expect(mockRpc.invocations).toEqual([['Source Control.revealInExplorer', '/workspace/test.css']])
+  expect(mockRpc.invocations).toStrictEqual([['Source Control.revealInExplorer', '/workspace/test.css']])
 })

@@ -10,7 +10,7 @@ test('handleInput', async () => {
   })
 
   await EditorRename.handleInput('newName')
-  expect(mockRpc.invocations).toEqual([['EditorRename.handleInput', 'newName', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['EditorRename.handleInput', 'newName', 2]])
 })
 
 test('accept', async () => {
@@ -21,7 +21,7 @@ test('accept', async () => {
   })
 
   await EditorRename.accept()
-  expect(mockRpc.invocations).toEqual([['EditorRename.accept']])
+  expect(mockRpc.invocations).toStrictEqual([['EditorRename.accept']])
 })
 
 test('cancel', async () => {
@@ -32,5 +32,5 @@ test('cancel', async () => {
   })
 
   await EditorRename.cancel()
-  expect(mockRpc.invocations).toEqual([['EditorRename.cancel']])
+  expect(mockRpc.invocations).toStrictEqual([['EditorRename.cancel']])
 })

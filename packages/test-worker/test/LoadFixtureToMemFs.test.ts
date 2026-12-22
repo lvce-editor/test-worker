@@ -23,7 +23,7 @@ test('loadFixtureToMemFs writes files in parallel', async () => {
 
   const resultPromise = loadFixtureToMemFs(fileMap)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.writeFile', 'memfs:///fixture/file-1.txt', 'content-1'],
     ['FileSystem.writeFile', 'memfs:///fixture/file-2.txt', 'content-2'],
   ])

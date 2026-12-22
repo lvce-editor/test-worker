@@ -10,7 +10,7 @@ test('showSideBar', async () => {
   })
 
   await Layout.showSideBar()
-  expect(mockRpc.invocations).toEqual([['Layout.showSideBar']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.showSideBar']])
 })
 
 test('hideSideBar', async () => {
@@ -21,7 +21,7 @@ test('hideSideBar', async () => {
   })
 
   await Layout.hideSideBar()
-  expect(mockRpc.invocations).toEqual([['Layout.hideSideBar']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.hideSideBar']])
 })
 
 test('getSideBarVisible', async () => {
@@ -33,7 +33,7 @@ test('getSideBarVisible', async () => {
 
   const sideBarVisible = await Layout.getSideBarVisible()
   expect(sideBarVisible).toBe(true)
-  expect(mockRpc.invocations).toEqual([['Layout.getSideBarVisible']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getSideBarVisible']])
 })
 
 test('waitForSideBarVisible', async () => {
@@ -44,7 +44,7 @@ test('waitForSideBarVisible', async () => {
   })
 
   await Layout.waitForSideBarVisible(true)
-  expect(mockRpc.invocations).toEqual([['Layout.getSideBarVisible']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getSideBarVisible']])
 })
 
 test('waitForSideBarVisible retries', async () => {
@@ -57,7 +57,7 @@ test('waitForSideBarVisible retries', async () => {
   })
 
   await Layout.waitForSideBarVisible(true)
-  expect(mockRpc.invocations).toEqual([['Layout.getSideBarVisible'], ['Layout.getSideBarVisible']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getSideBarVisible'], ['Layout.getSideBarVisible']])
 })
 
 test('waitForSideBarVisible throws when the expected visibility is not reached', async () => {
@@ -80,7 +80,7 @@ test('getSideBarPosition', async () => {
 
   const sideBarPosition = await Layout.getSideBarPosition()
   expect(sideBarPosition).toBe(2)
-  expect(mockRpc.invocations).toEqual([['Layout.getSideBarPosition']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getSideBarPosition']])
 })
 
 test('showSecondarySideBar', async () => {
@@ -91,7 +91,7 @@ test('showSecondarySideBar', async () => {
   })
 
   await Layout.showSecondarySideBar()
-  expect(mockRpc.invocations).toEqual([['Layout.showSecondarySideBar']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.showSecondarySideBar']])
 })
 
 test('hideSecondarySideBar', async () => {
@@ -102,7 +102,7 @@ test('hideSecondarySideBar', async () => {
   })
 
   await Layout.hideSecondarySideBar()
-  expect(mockRpc.invocations).toEqual([['Layout.hideSecondarySideBar']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.hideSecondarySideBar']])
 })
 
 test('setBadgeCount', async () => {
@@ -113,7 +113,7 @@ test('setBadgeCount', async () => {
   })
 
   await Layout.setBadgeCount('Source Control', 2)
-  expect(mockRpc.invocations).toEqual([['Layout.setBadgeCount', 'Source Control', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.setBadgeCount', 'Source Control', 2]])
 })
 
 test('handleWorkspaceRefresh', async () => {
@@ -124,7 +124,7 @@ test('handleWorkspaceRefresh', async () => {
   })
 
   await Layout.handleWorkspaceRefresh()
-  expect(mockRpc.invocations).toEqual([['Layout.handleWorkspaceRefresh']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.handleWorkspaceRefresh']])
 })
 
 test('handleExtensionsChanged', async () => {
@@ -135,7 +135,7 @@ test('handleExtensionsChanged', async () => {
   })
 
   await Layout.handleExtensionsChanged()
-  expect(mockRpc.invocations).toEqual([['Layout.handleExtensionsChanged']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.handleExtensionsChanged']])
 })
 
 test('resize', async () => {
@@ -146,5 +146,5 @@ test('resize', async () => {
   })
 
   await Layout.resize(1200, 720)
-  expect(mockRpc.invocations).toEqual([['Layout.handleResize', 1200, 720]])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.handleResize', 1200, 720]])
 })

@@ -10,5 +10,5 @@ test('setRelativeX', async () => {
   })
 
   await ColorPicker.setRelativeX(100)
-  expect(mockRpc.invocations).toEqual([['ColorPicker.setRelativeX', 100]])
+  expect(mockRpc.invocations).toStrictEqual([['ColorPicker.setRelativeX', 100]])
 })

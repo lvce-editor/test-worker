@@ -10,7 +10,7 @@ test('setPath forwards to rpc', async () => {
   })
   // eslint-disable-next-line @typescript-eslint/no-deprecated -- Verify backward compatibility for existing tests.
   await Workspace.setPath('/tmp/workspace')
-  expect(mockRpc.invocations).toEqual([['Workspace.setPath', '/tmp/workspace']])
+  expect(mockRpc.invocations).toStrictEqual([['Workspace.setPath', '/tmp/workspace']])
 })
 
 test.each(['file:///tmp/workspace%20folder', 'memfs:///workspace'])('setUri forwards %s to rpc', async (uri) => {
@@ -20,7 +20,7 @@ test.each(['file:///tmp/workspace%20folder', 'memfs:///workspace'])('setUri forw
     },
   })
   await Workspace.setUri(uri)
-  expect(mockRpc.invocations).toEqual([['Workspace.setUri', uri]])
+  expect(mockRpc.invocations).toStrictEqual([['Workspace.setUri', uri]])
 })
 
 test('openTmpDir sets workspace uri and returns it', async () => {
@@ -31,7 +31,7 @@ test('openTmpDir sets workspace uri and returns it', async () => {
   })
   const result = await Workspace.openTmpDir()
   expect(result).toBe('memfs:///workspace')
-  expect(mockRpc.invocations).toEqual([['Workspace.setUri', 'memfs:///workspace']])
+  expect(mockRpc.invocations).toStrictEqual([['Workspace.setUri', 'memfs:///workspace']])
 })
 
 test('close forwards to rpc', async () => {
@@ -41,7 +41,7 @@ test('close forwards to rpc', async () => {
     },
   })
   await Workspace.close()
-  expect(mockRpc.invocations).toEqual([['Workspace.close']])
+  expect(mockRpc.invocations).toStrictEqual([['Workspace.close']])
 })
 
 test('setUri rejects when rpc throws', async () => {

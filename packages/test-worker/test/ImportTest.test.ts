@@ -14,7 +14,7 @@ test('importTest: success returns module', async () => {
 
   const result = await ImportTest.importTest(dataUrl)
   expect(result).toMatchObject({ a: 1, b: 2 })
-  expect(Object.keys(result)).toEqual(['a', 'b'])
+  expect(Object.keys(result)).toStrictEqual(['a', 'b'])
 })
 
 // error wraps

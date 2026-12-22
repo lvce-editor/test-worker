@@ -33,7 +33,7 @@ test('initialize creates a lazy direct rpc and sends its message port to the ren
   await RendererProcess.initialize()
 
   await expect(RendererProcess.invoke('TestFrameWork.checkSingleElementCondition', { selector: '.Editor' })).resolves.toBe(123)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['SendMessagePortToExtensionHostWorker.sendMessagePortToRendererProcess', expect.anything(), 'HandleMessagePort.handleMessagePort', 'TestWorker'],
   ])
 })
@@ -42,7 +42,7 @@ test('invoke uses the direct renderer process rpc when initialized', async () =>
   directInvoke.mockResolvedValue({ error: false })
   RendererProcess.set(directRpc)
 
-  await expect(RendererProcess.invoke('TestFrameWork.checkSingleElementCondition', { selector: '.Editor' })).resolves.toEqual({ error: false })
+  await expect(RendererProcess.invoke('TestFrameWork.checkSingleElementCondition', { selector: '.Editor' })).resolves.toStrictEqual({ error: false })
 
   expect(directInvoke).toHaveBeenCalledTimes(1)
   expect(directInvoke).toHaveBeenCalledWith('TestFrameWork.checkSingleElementCondition', { selector: '.Editor' })
@@ -57,5 +57,5 @@ test('invoke falls back to the renderer worker before initialization', async () 
 
   await RendererProcess.invoke('TestFrameWork.showOverlay', 'pass', 'green', 'passed')
 
-  expect(mockRpc.invocations).toEqual([['TestFrameWork.showOverlay', 'pass', 'green', 'passed']])
+  expect(mockRpc.invocations).toStrictEqual([['TestFrameWork.showOverlay', 'pass', 'green', 'passed']])
 })

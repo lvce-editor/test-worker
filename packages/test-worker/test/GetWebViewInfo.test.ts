@@ -17,8 +17,8 @@ test('getWebViewInfo: calls RendererWorker.invoke with correct method and webVie
 
   const result: unknown = await GetWebViewInfo.getWebViewInfo('test-webview-id')
 
-  expect(result).toEqual(mockWebViewInfo)
-  expect(mockRpc.invocations).toEqual([['WebView.getWebViewInfo2', 'test-webview-id']])
+  expect(result).toStrictEqual(mockWebViewInfo)
+  expect(mockRpc.invocations).toStrictEqual([['WebView.getWebViewInfo2', 'test-webview-id']])
 })
 
 test('getWebViewInfo: handles different webViewId values', async (): Promise<void> => {
@@ -36,8 +36,8 @@ test('getWebViewInfo: handles different webViewId values', async (): Promise<voi
 
   const result: unknown = await GetWebViewInfo.getWebViewInfo('different-webview-id')
 
-  expect(result).toEqual(mockWebViewInfo)
-  expect(mockRpc.invocations).toEqual([['WebView.getWebViewInfo2', 'different-webview-id']])
+  expect(result).toStrictEqual(mockWebViewInfo)
+  expect(mockRpc.invocations).toStrictEqual([['WebView.getWebViewInfo2', 'different-webview-id']])
 })
 
 test('getWebViewInfo: propagates errors from RendererWorker.invoke', async (): Promise<void> => {
@@ -48,5 +48,5 @@ test('getWebViewInfo: propagates errors from RendererWorker.invoke', async (): P
   })
 
   await expect(GetWebViewInfo.getWebViewInfo('non-existent-id')).rejects.toThrow('WebView not found')
-  expect(mockRpc.invocations).toEqual([['WebView.getWebViewInfo2', 'non-existent-id']])
+  expect(mockRpc.invocations).toStrictEqual([['WebView.getWebViewInfo2', 'non-existent-id']])
 })

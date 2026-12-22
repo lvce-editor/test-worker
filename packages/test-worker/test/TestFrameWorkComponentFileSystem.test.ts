@@ -12,7 +12,7 @@ test('writeFile', async () => {
 
   await FileSystem.writeFile('memfs:///file.txt', 'content')
 
-  expect(mockRpc.invocations).toEqual([['FileSystem.writeFile', 'memfs:///file.txt', 'content']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.writeFile', 'memfs:///file.txt', 'content']])
 })
 
 test('writeJson', async () => {
@@ -25,7 +25,7 @@ test('writeJson', async () => {
   await FileSystem.writeJson('memfs:///data.json', { a: 1 })
 
   const expected = '{\n  "a": 1\n}\n'
-  expect(mockRpc.invocations).toEqual([['FileSystem.writeFile', 'memfs:///data.json', expected]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.writeFile', 'memfs:///data.json', expected]])
 })
 
 test('readFile', async () => {
@@ -37,7 +37,7 @@ test('readFile', async () => {
 
   const content: string = await FileSystem.readFile('memfs:///file.txt')
   expect(content).toBe('content')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readFile', 'memfs:///file.txt']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readFile', 'memfs:///file.txt']])
 })
 
 test('addFileHandle', async () => {
@@ -50,7 +50,7 @@ test('addFileHandle', async () => {
   const file = new File(['content'], 'test.txt', { type: 'text/plain' })
   await FileSystem.addFileHandle(file)
 
-  expect(mockRpc.invocations).toEqual([['FileSystem.addFileHandle', file]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.addFileHandle', file]])
 })
 
 test('registerFileHandle', async () => {
@@ -67,7 +67,7 @@ test('registerFileHandle', async () => {
   const id = await FileSystem.registerFileHandle(fileHandle)
 
   expect(id).toBe(42)
-  expect(mockRpc.invocations).toEqual([['FileSystemHandle.addFileHandle', fileHandle]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystemHandle.addFileHandle', fileHandle]])
 })
 
 test('getDirectoryHandle', async () => {
@@ -84,7 +84,7 @@ test('getDirectoryHandle', async () => {
   const result = await FileSystem.getDirectoryHandle('/tmp/folder')
 
   expect(result).toBe(directoryHandle)
-  expect(mockRpc.invocations).toEqual([['FileSystemHandle.getDirectoryHandle', '/tmp/folder']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystemHandle.getDirectoryHandle', '/tmp/folder']])
 })
 
 test('removeFileHandle', async () => {
@@ -96,7 +96,7 @@ test('removeFileHandle', async () => {
 
   await FileSystem.removeFileHandle(42)
 
-  expect(mockRpc.invocations).toEqual([['FileSystemHandle.removeFileHandle', 42]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystemHandle.removeFileHandle', 42]])
 })
 
 test('mkdir', async () => {
@@ -107,7 +107,7 @@ test('mkdir', async () => {
   })
 
   await FileSystem.mkdir('memfs:///dir')
-  expect(mockRpc.invocations).toEqual([['FileSystem.mkdir', 'memfs:///dir']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.mkdir', 'memfs:///dir']])
 })
 
 test('remove', async () => {
@@ -118,7 +118,7 @@ test('remove', async () => {
   })
 
   await FileSystem.remove('memfs:///file.txt')
-  expect(mockRpc.invocations).toEqual([['FileSystem.remove', 'memfs:///file.txt']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.remove', 'memfs:///file.txt']])
 })
 
 test('deleteFile', async () => {
@@ -130,7 +130,7 @@ test('deleteFile', async () => {
 
   await FileSystem.deleteFile('memfs:///test.txt')
 
-  expect(mockRpc.invocations).toEqual([['FileSystem.deleteFile', 'memfs:///test.txt']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.deleteFile', 'memfs:///test.txt']])
 })
 
 test('rename', async () => {
@@ -142,7 +142,7 @@ test('rename', async () => {
 
   await FileSystem.rename('memfs:///before.txt', 'memfs:///after.txt')
 
-  expect(mockRpc.invocations).toEqual([['FileSystem.rename', 'memfs:///before.txt', 'memfs:///after.txt']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.rename', 'memfs:///before.txt', 'memfs:///after.txt']])
 })
 
 test('setProviderError', async () => {
@@ -154,7 +154,7 @@ test('setProviderError', async () => {
 
   await FileSystem.setProviderError(true)
 
-  expect(mockRpc.invocations).toEqual([['FileSystemProvider.setError', true]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystemProvider.setError', true]])
 })
 
 test('setProviderInvalidData', async () => {
@@ -166,7 +166,7 @@ test('setProviderInvalidData', async () => {
 
   await FileSystem.setProviderInvalidData(true)
 
-  expect(mockRpc.invocations).toEqual([['FileSystemProvider.setInvalidData', true]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystemProvider.setInvalidData', true]])
 })
 
 test('setReadOnly', async () => {
@@ -178,7 +178,7 @@ test('setReadOnly', async () => {
 
   await FileSystem.setReadOnly('memfs:///test', true)
 
-  expect(mockRpc.invocations).toEqual([['FileSystem.setReadOnly', 'memfs:///test', true]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.setReadOnly', 'memfs:///test', true]])
 })
 
 test('symlink', async () => {
@@ -190,7 +190,7 @@ test('symlink', async () => {
 
   await FileSystem.symlink('memfs:///target', 'memfs:///link')
 
-  expect(mockRpc.invocations).toEqual([['FileSystem.symlink', 'memfs:///target', 'memfs:///link']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.symlink', 'memfs:///target', 'memfs:///link']])
 })
 
 test('setFiles', async () => {
@@ -206,7 +206,7 @@ test('setFiles', async () => {
   ]
   await FileSystem.setFiles(files)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.writeFile', 'memfs:///file1.txt', 'content1'],
     ['FileSystem.writeFile', 'memfs:///file2.txt', 'content2'],
   ])
@@ -233,7 +233,7 @@ test('writeFiles writes files in parallel', async () => {
 
   const resultPromise = FileSystem.writeFiles(files)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.writeFile', 'memfs:///file1.txt', 'content1'],
     ['FileSystem.writeFile', 'memfs:///file2.txt', 'content2'],
   ])
@@ -248,7 +248,7 @@ test('getTmpDir: memfs default', async () => {
 
   const tmpDir: string = await FileSystem.getTmpDir()
   expect(tmpDir).toBe('memfs:///workspace')
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('getTmpDir: file scheme', async () => {
@@ -264,7 +264,7 @@ test('getTmpDir: file scheme', async () => {
 
   const tmpDir: string = await FileSystem.getTmpDir({ scheme: 'file' })
   expect(tmpDir).toBe('file:///tmp/test-123')
-  expect(mockRpc.invocations).toEqual([['PlatformPaths.getTmpDir'], ['FileSystem.mkdir', 'file:///tmp/test-123']])
+  expect(mockRpc.invocations).toStrictEqual([['PlatformPaths.getTmpDir'], ['FileSystem.mkdir', 'file:///tmp/test-123']])
   dateNowMock.mockRestore()
 })
 
@@ -281,7 +281,7 @@ test('getTmpDir: file scheme keeps existing file protocol', async () => {
 
   const tmpDir: string = await FileSystem.getTmpDir({ scheme: 'file' })
   expect(tmpDir).toBe('file:///tmp/test-123')
-  expect(mockRpc.invocations).toEqual([['PlatformPaths.getTmpDir'], ['FileSystem.mkdir', 'file:///tmp/test-123']])
+  expect(mockRpc.invocations).toStrictEqual([['PlatformPaths.getTmpDir'], ['FileSystem.mkdir', 'file:///tmp/test-123']])
   dateNowMock.mockRestore()
 })
 
@@ -298,7 +298,7 @@ test('getTmpDir: file scheme normalizes a windows path', async () => {
 
   const tmpDir: string = await FileSystem.getTmpDir({ scheme: 'file' })
   expect(tmpDir).toBe('file:///C:/Users/test/AppData/Local/Temp/test-123')
-  expect(mockRpc.invocations).toEqual([['PlatformPaths.getTmpDir'], ['FileSystem.mkdir', 'file:///C:/Users/test/AppData/Local/Temp/test-123']])
+  expect(mockRpc.invocations).toStrictEqual([['PlatformPaths.getTmpDir'], ['FileSystem.mkdir', 'file:///C:/Users/test/AppData/Local/Temp/test-123']])
   dateNowMock.mockRestore()
 })
 
@@ -311,7 +311,7 @@ test('getTmpDir: default scheme uses platform tmp dir', async () => {
 
   const tmpDir: string = await FileSystem.getTmpDir({ scheme: 'vscode-test' })
   expect(tmpDir).toBe('/tmp/fallback')
-  expect(mockRpc.invocations).toEqual([['PlatformPaths.getTmpDir']])
+  expect(mockRpc.invocations).toStrictEqual([['PlatformPaths.getTmpDir']])
 })
 
 test('getOpfsRoot', async () => {
@@ -345,7 +345,7 @@ test('chmod', async () => {
   })
 
   await FileSystem.chmod('file:///bin', '755')
-  expect(mockRpc.invocations).toEqual([['FileSystem.chmod', 'file:///bin', '755']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.chmod', 'file:///bin', '755']])
 })
 
 test('readDir', async () => {
@@ -356,7 +356,7 @@ test('readDir', async () => {
   })
 
   await FileSystem.readDir('memfs:///dir')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', 'memfs:///dir']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', 'memfs:///dir']])
 })
 
 test('shouldHaveFolder', async () => {
@@ -367,7 +367,7 @@ test('shouldHaveFolder', async () => {
   })
 
   await FileSystem.shouldHaveFolder('memfs:///dir')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', 'memfs:///']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', 'memfs:///']])
 })
 
 test('shouldHaveFolder throws when folder does not exist', async () => {
@@ -378,7 +378,7 @@ test('shouldHaveFolder throws when folder does not exist', async () => {
   })
 
   await expect(FileSystem.shouldHaveFolder('memfs:///dir')).rejects.toThrow('expected filesystem to have folder "memfs:///dir" but it was not found')
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', 'memfs:///']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', 'memfs:///']])
 })
 
 test('shouldHaveFolder throws when entry is not a directory', async () => {
@@ -391,7 +391,7 @@ test('shouldHaveFolder throws when entry is not a directory', async () => {
   await expect(FileSystem.shouldHaveFolder('memfs:///dir')).rejects.toThrow(
     `expected filesystem entry "memfs:///dir" to be a folder but it was type ${DirentType.File}`,
   )
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', 'memfs:///']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', 'memfs:///']])
 })
 
 test('shouldHaveFile', async () => {
@@ -405,7 +405,7 @@ test('shouldHaveFile', async () => {
   })
 
   await FileSystem.shouldHaveFile('memfs:///file.txt', 'content')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.readDirWithFileTypes', 'memfs:///'],
     ['FileSystem.readFile', 'memfs:///file.txt'],
   ])
@@ -421,7 +421,7 @@ test('shouldHaveFile throws when file does not exist', async () => {
   await expect(FileSystem.shouldHaveFile('memfs:///file.txt', 'content')).rejects.toThrow(
     'expected filesystem to have file "memfs:///file.txt" but it was not found',
   )
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', 'memfs:///']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', 'memfs:///']])
 })
 
 test('shouldHaveFile throws when file content does not match', async () => {
@@ -437,7 +437,7 @@ test('shouldHaveFile throws when file content does not match', async () => {
   await expect(FileSystem.shouldHaveFile('memfs:///file.txt', 'expected')).rejects.toThrow(
     'expected file "memfs:///file.txt" to have content "expected" but got "actual"',
   )
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.readDirWithFileTypes', 'memfs:///'],
     ['FileSystem.readFile', 'memfs:///file.txt'],
   ])
@@ -453,7 +453,7 @@ test('shouldHaveFile throws when entry is not a file', async () => {
   await expect(FileSystem.shouldHaveFile('memfs:///file.txt', 'content')).rejects.toThrow(
     `expected filesystem entry "memfs:///file.txt" to be a file but it was type ${DirentType.Directory}`,
   )
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', 'memfs:///']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', 'memfs:///']])
 })
 
 test('createExecutable', async () => {
@@ -479,7 +479,7 @@ test('createExecutable', async () => {
   const path: string = await FileSystem.createExecutable("console.log('hi')")
 
   expect(path).toBe('file:///tmp/test-123/git')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['PlatformPaths.getTmpDir'],
     ['FileSystem.mkdir', 'file:///tmp/test-123'],
     ['PlatformPaths.getNodePath'],
@@ -517,7 +517,7 @@ test('createExecutableFrom', async () => {
 
   const path: string = await FileSystem.createExecutableFrom('fixtures/script.js')
   expect(path).toBe('file:///tmp/test-123/git')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['PlatformPaths.getTestPath'],
     ['Ajax.getText', '/tests/fixtures/script.js'],
     ['PlatformPaths.getTmpDir'],
@@ -563,11 +563,11 @@ test('createDroppedFileHandle', async () => {
 
   const result = await FileSystem.createDroppedFileHandle()
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     file: mockFile,
     id: 123,
   })
-  expect(mockRpc.invocations).toEqual([['FileSystemHandle.addFileHandle', mockFileHandle]])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystemHandle.addFileHandle', mockFileHandle]])
 })
 
 test('loadFixture throws when url is not a string', async () => {

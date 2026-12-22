@@ -11,5 +11,5 @@ test('setColorTheme', async () => {
 
   await ColorTheme.setColorTheme('slime-theme')
 
-  expect(mockRpc.invocations).toEqual([['ColorTheme.setColorTheme', 'slime-theme']])
+  expect(mockRpc.invocations).toStrictEqual([['ColorTheme.setColorTheme', 'slime-theme']])
 })

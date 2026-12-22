@@ -10,7 +10,7 @@ test('collapseAll', async () => {
   })
 
   await Outline.collapseAll()
-  expect(mockRpc.invocations).toEqual([['Outline.collapseAll']])
+  expect(mockRpc.invocations).toStrictEqual([['Outline.collapseAll']])
 })
 
 test('expandAll', async () => {
@@ -21,7 +21,7 @@ test('expandAll', async () => {
   })
 
   await Outline.expandAll()
-  expect(mockRpc.invocations).toEqual([['Outline.expandAll']])
+  expect(mockRpc.invocations).toStrictEqual([['Outline.expandAll']])
 })
 
 test('focusChildOrExpand', async () => {
@@ -32,7 +32,7 @@ test('focusChildOrExpand', async () => {
   })
 
   await Outline.focusChildOrExpand()
-  expect(mockRpc.invocations).toEqual([['Outline.focusChildOrExpand']])
+  expect(mockRpc.invocations).toStrictEqual([['Outline.focusChildOrExpand']])
 })
 
 test('focusFirst', async () => {
@@ -43,7 +43,7 @@ test('focusFirst', async () => {
   })
 
   await Outline.focusFirst()
-  expect(mockRpc.invocations).toEqual([['Outline.focusFirst']])
+  expect(mockRpc.invocations).toStrictEqual([['Outline.focusFirst']])
 })
 
 test('focusLast', async () => {
@@ -54,7 +54,7 @@ test('focusLast', async () => {
   })
 
   await Outline.focusLast()
-  expect(mockRpc.invocations).toEqual([['Outline.focusLast']])
+  expect(mockRpc.invocations).toStrictEqual([['Outline.focusLast']])
 })
 
 test('focusNext', async () => {
@@ -65,7 +65,7 @@ test('focusNext', async () => {
   })
 
   await Outline.focusNext()
-  expect(mockRpc.invocations).toEqual([['Outline.focusNext']])
+  expect(mockRpc.invocations).toStrictEqual([['Outline.focusNext']])
 })
 
 test('focusParentOrCollapse', async () => {
@@ -76,7 +76,7 @@ test('focusParentOrCollapse', async () => {
   })
 
   await Outline.focusParentOrCollapse()
-  expect(mockRpc.invocations).toEqual([['Outline.focusParentOrCollapse']])
+  expect(mockRpc.invocations).toStrictEqual([['Outline.focusParentOrCollapse']])
 })
 
 test('focusPrevious', async () => {
@@ -87,7 +87,7 @@ test('focusPrevious', async () => {
   })
 
   await Outline.focusPrevious()
-  expect(mockRpc.invocations).toEqual([['Outline.focusPrevious']])
+  expect(mockRpc.invocations).toStrictEqual([['Outline.focusPrevious']])
 })
 
 test('handleBlur', async () => {
@@ -98,7 +98,7 @@ test('handleBlur', async () => {
   })
 
   await Outline.handleBlur()
-  expect(mockRpc.invocations).toEqual([['Outline.handleBlur']])
+  expect(mockRpc.invocations).toStrictEqual([['Outline.handleBlur']])
 })
 
 test('handleClickItem', async () => {
@@ -109,7 +109,7 @@ test('handleClickItem', async () => {
   })
 
   await Outline.handleClickItem(2)
-  expect(mockRpc.invocations).toEqual([['Outline.handleClickItem', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Outline.handleClickItem', 2]])
 })
 
 test('handleClickToggle', async () => {
@@ -120,7 +120,7 @@ test('handleClickToggle', async () => {
   })
 
   await Outline.handleClickToggle(2)
-  expect(mockRpc.invocations).toEqual([['Outline.handleClickToggle', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Outline.handleClickToggle', 2]])
 })
 
 test('handleFocus', async () => {
@@ -131,7 +131,7 @@ test('handleFocus', async () => {
   })
 
   await Outline.handleFocus()
-  expect(mockRpc.invocations).toEqual([['Outline.handleFocus']])
+  expect(mockRpc.invocations).toStrictEqual([['Outline.handleFocus']])
 })
 
 test('handleWheel', async () => {
@@ -142,7 +142,7 @@ test('handleWheel', async () => {
   })
 
   await Outline.handleWheel(0, -500)
-  expect(mockRpc.invocations).toEqual([['Outline.handleWheel', 0, -500]])
+  expect(mockRpc.invocations).toStrictEqual([['Outline.handleWheel', 0, -500]])
 })
 
 test('refresh', async () => {
@@ -153,7 +153,7 @@ test('refresh', async () => {
   })
 
   await Outline.refresh()
-  expect(mockRpc.invocations).toEqual([['Outline.refresh']])
+  expect(mockRpc.invocations).toStrictEqual([['Outline.refresh']])
 })
 
 test('selectFocused', async () => {
@@ -164,7 +164,7 @@ test('selectFocused', async () => {
   })
 
   await Outline.selectFocused()
-  expect(mockRpc.invocations).toEqual([['Outline.selectFocused']])
+  expect(mockRpc.invocations).toStrictEqual([['Outline.selectFocused']])
 })
 
 test('toggleFocused', async () => {
@@ -175,5 +175,5 @@ test('toggleFocused', async () => {
   })
 
   await Outline.toggleFocused()
-  expect(mockRpc.invocations).toEqual([['Outline.toggleFocused']])
+  expect(mockRpc.invocations).toStrictEqual([['Outline.toggleFocused']])
 })

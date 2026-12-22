@@ -47,7 +47,7 @@ test('executeTest shows pass overlay when test succeeds', async () => {
   expect(executeTest2).toHaveBeenCalledWith('sample-test', expect.any(Function), globals, expect.any(Function))
   expect(printTestError).not.toHaveBeenCalled()
   expect(consoleInfoSpy).toHaveBeenCalledWith('PASS sample-test in 1.00ms')
-  expect(mockRpc.invocations).toEqual([['TestFrameWork.showOverlay', 'pass', 'green', 'test passed in 1.00ms']])
+  expect(mockRpc.invocations).toStrictEqual([['TestFrameWork.showOverlay', 'pass', 'green', 'test passed in 1.00ms']])
 })
 
 test('executeTest prints generic pass message when test has no name', async () => {
@@ -71,7 +71,7 @@ test('executeTest prints generic pass message when test has no name', async () =
   await executeTest(undefined as unknown as Parameters<typeof executeTest>[0], async () => undefined)
 
   expect(consoleInfoSpy).toHaveBeenCalledWith('Test passed')
-  expect(mockRpc.invocations).toEqual([['TestFrameWork.showOverlay', 'pass', 'green', 'test passed in 1.00ms']])
+  expect(mockRpc.invocations).toStrictEqual([['TestFrameWork.showOverlay', 'pass', 'green', 'test passed in 1.00ms']])
 })
 
 test('executeTest prints failures and stores autofix state', async () => {
@@ -101,7 +101,7 @@ test('executeTest prints failures and stores autofix state', async () => {
 
   expect(printTestError).toHaveBeenCalledWith(error)
   expect(AutoFixState.get()).toBe(autoFixError)
-  expect(mockRpc.invocations).toEqual([['TestFrameWork.showOverlay', 'fail', 'red', 'test failed: Error: boom']])
+  expect(mockRpc.invocations).toStrictEqual([['TestFrameWork.showOverlay', 'fail', 'red', 'test failed: Error: boom']])
 })
 
 test('executeTest forwards overlay actions', async () => {
@@ -130,5 +130,5 @@ test('executeTest forwards overlay actions', async () => {
 
   await executeTest('action-test', async () => undefined)
 
-  expect(mockRpc.invocations).toEqual([['TestFrameWork.showOverlay', 'fail', 'red', 'test failed: Error: boom', overlayActions]])
+  expect(mockRpc.invocations).toStrictEqual([['TestFrameWork.showOverlay', 'fail', 'red', 'test failed: Error: boom', overlayActions]])
 })

@@ -26,7 +26,7 @@ test('create wraps cache worker RPC commands and disposes the worker', async () 
   await cacheWorker.removeFile('file')
   await cacheWorker.dispose()
 
-  expect(invoke.mock.calls).toEqual([
+  expect(invoke.mock.calls).toStrictEqual([
     ['Cache.getCacheStorageItem', '/key', 'cache', undefined, undefined],
     ['Cache.setCacheStorageItem', '/key', 'value', 'cache', undefined, undefined, undefined],
     ['Cache.removeCacheStorageItem', '/key', 'cache', undefined, undefined],

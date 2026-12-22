@@ -9,7 +9,7 @@ test('update calls StatusBar.updateStatusBarItems', async () => {
     },
   })
   await StatusBar.update()
-  expect(mockRpc.invocations).toEqual([['StatusBar.updateStatusBarItems']])
+  expect(mockRpc.invocations).toStrictEqual([['StatusBar.updateStatusBarItems']])
 })
 
 test('createItemRight forwards the item', async () => {
@@ -25,7 +25,7 @@ test('createItemRight forwards the item', async () => {
     },
   })
   await StatusBar.createItemRight(item)
-  expect(mockRpc.invocations).toEqual([['StatusBar.itemRightCreate', item]])
+  expect(mockRpc.invocations).toStrictEqual([['StatusBar.itemRightCreate', item]])
 })
 
 test('updateItemRight forwards the item', async () => {
@@ -41,7 +41,7 @@ test('updateItemRight forwards the item', async () => {
     },
   })
   await StatusBar.updateItemRight(item)
-  expect(mockRpc.invocations).toEqual([['StatusBar.itemRightUpdate', item]])
+  expect(mockRpc.invocations).toStrictEqual([['StatusBar.itemRightUpdate', item]])
 })
 
 test('updateItemLeft forwards the item', async () => {
@@ -57,7 +57,7 @@ test('updateItemLeft forwards the item', async () => {
     },
   })
   await StatusBar.updateItemLeft(item)
-  expect(mockRpc.invocations).toEqual([['StatusBar.itemLeftUpdate', item]])
+  expect(mockRpc.invocations).toStrictEqual([['StatusBar.itemLeftUpdate', item]])
 })
 
 test('handleExtensionsChanged invokes StatusBar.handleExtensionsChanged', async () => {
@@ -67,7 +67,7 @@ test('handleExtensionsChanged invokes StatusBar.handleExtensionsChanged', async 
     },
   })
   await StatusBar.handleExtensionsChanged()
-  expect(mockRpc.invocations).toEqual([['StatusBar.handleExtensionsChanged']])
+  expect(mockRpc.invocations).toStrictEqual([['StatusBar.handleExtensionsChanged']])
 })
 
 test('handleContextMenu forwards button and coordinates', async () => {
@@ -77,7 +77,7 @@ test('handleContextMenu forwards button and coordinates', async () => {
     },
   })
   await StatusBar.handleContextMenu(2, 120, 240)
-  expect(mockRpc.invocations).toEqual([['StatusBar.handleContextMenu', 2, 120, 240]])
+  expect(mockRpc.invocations).toStrictEqual([['StatusBar.handleContextMenu', 2, 120, 240]])
 })
 
 test('click invokes the item by name', async () => {
@@ -87,5 +87,5 @@ test('click invokes the item by name', async () => {
     },
   })
   await StatusBar.click('Problems')
-  expect(mockRpc.invocations).toEqual([['StatusBar.handleClick', 'Problems']])
+  expect(mockRpc.invocations).toStrictEqual([['StatusBar.handleClick', 'Problems']])
 })

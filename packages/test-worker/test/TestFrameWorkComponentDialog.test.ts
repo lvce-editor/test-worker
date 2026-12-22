@@ -10,7 +10,7 @@ test('showSaveFilePicker', async () => {
     },
   })
   await Dialog.showSaveFilePicker()
-  expect(mockRpc.invocations).toEqual([['FilePicker.showSaveFilePicker']])
+  expect(mockRpc.invocations).toStrictEqual([['FilePicker.showSaveFilePicker']])
 })
 
 test('mockSaveFilePicker registers and forwards id', async () => {
@@ -20,7 +20,7 @@ test('mockSaveFilePicker registers and forwards id', async () => {
     },
   })
   await Dialog.mockSaveFilePicker(() => 'test.txt')
-  expect(mockRpc.invocations).toEqual([['FilePicker.mockSaveFilePicker', expect.any(Number)]])
+  expect(mockRpc.invocations).toStrictEqual([['FilePicker.mockSaveFilePicker', expect.any(Number)]])
 })
 
 test('executeMock returns value', () => {
@@ -39,7 +39,7 @@ test('mockConfirm registers and forwards id', async () => {
   const id = mockRpc.invocations[0][1] as number
   expect(Dialog.executeMock(id, 'legacy')).toBe(true)
   await dialog.shouldHaveBeenCalledWith('legacy')
-  expect(mockRpc.invocations).toEqual([['ConfirmPrompt.mock', expect.any(Number)]])
+  expect(mockRpc.invocations).toStrictEqual([['ConfirmPrompt.mock', expect.any(Number)]])
 })
 
 test('options record messages and dispose the mock on scope exit', async () => {
@@ -55,7 +55,7 @@ test('options record messages and dispose the mock on scope exit', async () => {
     await dialog.shouldHaveBeenCalledWith('delete?')
     await expect(dialog.shouldHaveBeenCalledWith('other')).rejects.toThrow('delete?')
   }
-  expect(mockRpc.invocations.at(-1)).toEqual(['ConfirmPrompt.mock', 0])
+  expect(mockRpc.invocations.at(-1)).toStrictEqual(['ConfirmPrompt.mock', 0])
   expect(() => Dialog.executeMock(id, 'delete?')).toThrow(TypeError)
 })
 
@@ -68,7 +68,7 @@ test('nested mocks restore the previous mock and dispose only once', async () =>
   const inner = await Dialog.mockConfirm({ mockReturnValue: false })
   await inner[Symbol.asyncDispose]()
   await inner[Symbol.asyncDispose]()
-  expect(mockRpc.invocations.at(-1)).toEqual(['ConfirmPrompt.mock', outerId])
+  expect(mockRpc.invocations.at(-1)).toStrictEqual(['ConfirmPrompt.mock', outerId])
   expect(mockRpc.invocations).toHaveLength(3)
   expect(Dialog.executeMock(outerId, 'outer')).toBe(true)
   await outer.shouldHaveBeenCalledWith('outer')
@@ -83,7 +83,7 @@ test('disposing an older mock leaves the active mock installed', async () => {
   await outer[Symbol.asyncDispose]()
   expect(mockRpc.invocations).toHaveLength(2)
   await inner[Symbol.asyncDispose]()
-  expect(mockRpc.invocations.at(-1)).toEqual(['ConfirmPrompt.mock', 0])
+  expect(mockRpc.invocations.at(-1)).toStrictEqual(['ConfirmPrompt.mock', 0])
 })
 
 test('registration failure removes the callback', async () => {

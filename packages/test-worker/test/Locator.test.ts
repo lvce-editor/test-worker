@@ -28,7 +28,7 @@ test('click', async () => {
   const locator = createLocator(selector, options)
   // eslint-disable-next-line @typescript-eslint/no-deprecated -- Verify backward compatibility of deprecated locator actions.
   await locator.click()
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'TestFrameWork.performAction',
       locator,
@@ -54,7 +54,7 @@ test('hover', async () => {
   const locator = createLocator(selector, options)
   // eslint-disable-next-line @typescript-eslint/no-deprecated -- Verify backward compatibility of deprecated locator actions.
   await locator.hover()
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'TestFrameWork.performAction',
       locator,
@@ -78,7 +78,7 @@ test('type', async () => {
   const locator = createLocator(selector, options)
   // eslint-disable-next-line @typescript-eslint/no-deprecated -- Verify backward compatibility of deprecated locator actions.
   await locator.type('a')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'TestFrameWork.performAction',
       locator,
@@ -114,7 +114,7 @@ test('locator with nth', () => {
   const locator = createLocator(selector, options)
   const subLocator = locator.locator('span') as ReturnType<typeof createLocator>
   expect(subLocator._selector).toBe('button span')
-  expect(subLocator._parsed).toEqual([
+  expect(subLocator._parsed).toStrictEqual([
     {
       selector: 'button',
       type: 1,
@@ -169,7 +169,7 @@ test('dispatchEvent', async () => {
   const locator = createLocator(selector, options)
   // eslint-disable-next-line @typescript-eslint/no-deprecated -- Verify backward compatibility of deprecated locator actions.
   await locator.dispatchEvent('click', '{"bubbles": true}')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'TestFrameWork.performAction',
       locator,

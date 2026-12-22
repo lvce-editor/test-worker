@@ -10,7 +10,7 @@ test('show', async () => {
   })
 
   await About.show()
-  expect(mockRpc.invocations).toEqual([['About.showAbout']])
+  expect(mockRpc.invocations).toStrictEqual([['About.showAbout']])
 })
 
 test('handleClickOk', async () => {
@@ -21,7 +21,7 @@ test('handleClickOk', async () => {
   })
 
   await About.handleClickOk()
-  expect(mockRpc.invocations).toEqual([['About.handleClickOk']])
+  expect(mockRpc.invocations).toStrictEqual([['About.handleClickOk']])
 })
 
 test('handleClickClose', async () => {
@@ -32,7 +32,7 @@ test('handleClickClose', async () => {
   })
 
   await About.handleClickClose()
-  expect(mockRpc.invocations).toEqual([['About.handleClickClose']])
+  expect(mockRpc.invocations).toStrictEqual([['About.handleClickClose']])
 })
 
 test('handleClickCopy', async () => {
@@ -43,7 +43,7 @@ test('handleClickCopy', async () => {
   })
 
   await About.handleClickCopy()
-  expect(mockRpc.invocations).toEqual([['About.handleClickCopy']])
+  expect(mockRpc.invocations).toStrictEqual([['About.handleClickCopy']])
 })
 
 test('focusNext', async () => {
@@ -54,7 +54,7 @@ test('focusNext', async () => {
   })
 
   await About.focusNext()
-  expect(mockRpc.invocations).toEqual([['About.focusNext']])
+  expect(mockRpc.invocations).toStrictEqual([['About.focusNext']])
 })
 
 test('focusPrevious', async () => {
@@ -65,5 +65,5 @@ test('focusPrevious', async () => {
   })
 
   await About.focusPrevious()
-  expect(mockRpc.invocations).toEqual([['About.focusPrevious']])
+  expect(mockRpc.invocations).toStrictEqual([['About.focusPrevious']])
 })

@@ -9,7 +9,7 @@ test('handleClickCategory', async () => {
     },
   })
   await ExtensionDetail.handleClickCategory('cat')
-  expect(mockRpc.invocations).toEqual([['ExtensionDetail.handleClickCategory', 'cat']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionDetail.handleClickCategory', 'cat']])
 })
 
 test('handleClickEnable/Disable/SetColorTheme', async () => {
@@ -27,7 +27,7 @@ test('handleClickEnable/Disable/SetColorTheme', async () => {
   await ExtensionDetail.handleClickEnable()
   await ExtensionDetail.handleClickDisable()
   await ExtensionDetail.handleClickSetColorTheme()
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['ExtensionDetail.handleClickEnable'],
     ['ExtensionDetail.handleClickDisable'],
     ['ExtensionDetail.handleClickSetColorTheme'],
@@ -45,7 +45,7 @@ test('selectFeature and selectTab', async () => {
   })
   await ExtensionDetail.selectFeature('feat')
   await ExtensionDetail.selectTab('tab')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['ExtensionDetail.selectFeature', 'feat'],
     ['ExtensionDetail.selectTab', 'tab'],
   ])
@@ -60,7 +60,7 @@ test('selectDetails/Features/Changelog', async () => {
   await ExtensionDetail.selectDetails()
   await ExtensionDetail.selectFeatures()
   await ExtensionDetail.selectChangelog()
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['ExtensionDetail.selectTab', 'Details'],
     ['ExtensionDetail.selectTab', 'Features'],
     ['ExtensionDetail.selectTab', 'Changelog'],
@@ -74,7 +74,7 @@ test('open opens uri', async () => {
     },
   })
   await ExtensionDetail.open('my.ext')
-  expect(mockRpc.invocations).toEqual([['Main.openUri', 'extension-detail://my.ext']])
+  expect(mockRpc.invocations).toStrictEqual([['Main.openUri', 'extension-detail://my.ext']])
 })
 
 test('openFeature and openThemes/Commands/WebViews/RuntimeStatus/JsonValidation/Settings', async () => {
@@ -90,7 +90,7 @@ test('openFeature and openThemes/Commands/WebViews/RuntimeStatus/JsonValidation/
   await ExtensionDetail.openRuntimeStatus()
   await ExtensionDetail.openJsonValidation()
   await ExtensionDetail.openSettings()
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['ExtensionDetail.handleFeaturesClick', 'FeatureX'],
     ['ExtensionDetail.handleFeaturesClick', 'Theme'],
     ['ExtensionDetail.handleFeaturesClick', 'Commands'],
@@ -108,7 +108,7 @@ test('handleScroll', async () => {
     },
   })
   await ExtensionDetail.handleScroll(123)
-  expect(mockRpc.invocations).toEqual([['ExtensionDetail.handleScroll', 123]])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionDetail.handleScroll', 123]])
 })
 
 test('handleReadmeContextMenu', async () => {
@@ -118,7 +118,7 @@ test('handleReadmeContextMenu', async () => {
     },
   })
   await ExtensionDetail.handleReadmeContextMenu(100, 200, 'nodeName', 'https://example.com')
-  expect(mockRpc.invocations).toEqual([['ExtensionDetail.handleReadmeContextMenu', 100, 200, 'nodeName', 'https://example.com']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionDetail.handleReadmeContextMenu', 100, 200, 'nodeName', 'https://example.com']])
 })
 
 test('copyReadmeLink', async () => {
@@ -128,7 +128,7 @@ test('copyReadmeLink', async () => {
     },
   })
   await ExtensionDetail.copyReadmeLink('https://example.com/link')
-  expect(mockRpc.invocations).toEqual([['ExtensionDetail.copyReadmeLink', 'https://example.com/link']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionDetail.copyReadmeLink', 'https://example.com/link']])
 })
 
 test('focusNextTab and focusPreviousTab', async () => {
@@ -142,7 +142,7 @@ test('focusNextTab and focusPreviousTab', async () => {
   })
   await ExtensionDetail.focusNextTab()
   await ExtensionDetail.focusPreviousTab()
-  expect(mockRpc.invocations).toEqual([['ExtensionDetail.focusNextTab'], ['ExtensionDetail.focusPreviousTab']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionDetail.focusNextTab'], ['ExtensionDetail.focusPreviousTab']])
 })
 
 test('handleClickUninstall', async () => {
@@ -152,7 +152,7 @@ test('handleClickUninstall', async () => {
     },
   })
   await ExtensionDetail.handleClickUninstall()
-  expect(mockRpc.invocations).toEqual([['ExtensionDetail.handleClickUninstall']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionDetail.handleClickUninstall']])
 })
 
 test('handleImageContextMenu', async () => {
@@ -162,7 +162,7 @@ test('handleImageContextMenu', async () => {
     },
   })
   await ExtensionDetail.handleImageContextMenu(100, 200)
-  expect(mockRpc.invocations).toEqual([['ExtensionDetail.handleImageContextMenu', 100, 200]])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionDetail.handleImageContextMenu', 100, 200]])
 })
 
 test('handleMarkdownImageError', async () => {
@@ -172,7 +172,7 @@ test('handleMarkdownImageError', async () => {
     },
   })
   await ExtensionDetail.handleMarkdownImageError('./not-found.png')
-  expect(mockRpc.invocations).toEqual([['ExtensionDetail.handleMarkdownImageError', './not-found.png']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionDetail.handleMarkdownImageError', './not-found.png']])
 })
 
 test('hideSizeLink', async () => {
@@ -182,7 +182,7 @@ test('hideSizeLink', async () => {
     },
   })
   await ExtensionDetail.hideSizeLink()
-  expect(mockRpc.invocations).toEqual([['ExtensionDetail.hideSizeLink']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionDetail.hideSizeLink']])
 })
 
 test('handleTabFocus', async () => {
@@ -192,7 +192,7 @@ test('handleTabFocus', async () => {
     },
   })
   await ExtensionDetail.handleTabFocus('Details')
-  expect(mockRpc.invocations).toEqual([['ExtensionDetail.handleTabFocus', 'Details']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionDetail.handleTabFocus', 'Details']])
 })
 
 test('handleClickSettings', async () => {
@@ -202,7 +202,7 @@ test('handleClickSettings', async () => {
     },
   })
   await ExtensionDetail.handleClickSettings(100, 200)
-  expect(mockRpc.invocations).toEqual([['ExtensionDetail.handleClickSettings', 100, 200]])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionDetail.handleClickSettings', 100, 200]])
 })
 
 test('mockGithubApi', async () => {
@@ -216,11 +216,11 @@ test('mockGithubApi', async () => {
     type: 'success',
   } as const
   await ExtensionDetail.mockGithubApi(options)
-  expect(mockRpc.invocations).toEqual([['ExtensionDetail.mockGithubApi', options]])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionDetail.mockGithubApi', options]])
 })
 
 test('createGithubRelease', () => {
-  expect(ExtensionDetail.createGithubRelease({ name: 'Version 2.0.0' })).toEqual({
+  expect(ExtensionDetail.createGithubRelease({ name: 'Version 2.0.0' })).toStrictEqual({
     body: 'Fixed an important bug.',
     html_url: 'https://github.com/test-owner/test-repository/releases/tag/v1.0.0',
     name: 'Version 2.0.0',
@@ -256,8 +256,8 @@ test('openGithubChangelog', async () => {
 
   await ExtensionDetail.openGithubChangelog('file:///extension', 'test.extension', options)
 
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.addWebExtension', 'file:///extension']])
-  expect(mockRpc.invocations).toEqual([
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([['Extensions.addWebExtension', 'file:///extension']])
+  expect(mockRpc.invocations).toStrictEqual([
     ['ExtensionMeta.addWebExtension', 'file:///extension'],
     ['Main.openUri', 'extension-detail://test.extension'],
     ['ExtensionDetail.mockGithubApi', options],
@@ -272,7 +272,7 @@ test('handleChangelogContextMenu', async () => {
     },
   })
   await ExtensionDetail.handleChangelogContextMenu(17, 23, 'https://example.com')
-  expect(mockRpc.invocations).toEqual([['ExtensionDetail.handleChangelogContextMenu', 17, 23, 'https://example.com']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionDetail.handleChangelogContextMenu', 17, 23, 'https://example.com']])
 })
 
 test('handleAdditionalDetailsContextMenu', async () => {
@@ -282,7 +282,7 @@ test('handleAdditionalDetailsContextMenu', async () => {
     },
   })
   await ExtensionDetail.handleAdditionalDetailsContextMenu(10, 20, 'A', 'https://example.com/repository')
-  expect(mockRpc.invocations).toEqual([['ExtensionDetail.handleAdditionalDetailsContextMenu', 10, 20, 'A', 'https://example.com/repository']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionDetail.handleAdditionalDetailsContextMenu', 10, 20, 'A', 'https://example.com/repository']])
 })
 
 test('copyExtensionId and copyExtensionInfo', async () => {
@@ -296,7 +296,7 @@ test('copyExtensionId and copyExtensionInfo', async () => {
   })
   await ExtensionDetail.copyExtensionId()
   await ExtensionDetail.copyExtensionInfo()
-  expect(mockRpc.invocations).toEqual([['ExtensionDetail.copyExtensionId'], ['ExtensionDetail.copyExtensionInfo']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionDetail.copyExtensionId'], ['ExtensionDetail.copyExtensionInfo']])
 })
 
 test('handleClickScrollToTop and handleIconError', async () => {
@@ -310,7 +310,7 @@ test('handleClickScrollToTop and handleIconError', async () => {
   })
   await ExtensionDetail.handleClickScrollToTop()
   await ExtensionDetail.handleIconError()
-  expect(mockRpc.invocations).toEqual([['ExtensionDetail.handleClickScrollToTop'], ['ExtensionDetail.handleIconError']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionDetail.handleClickScrollToTop'], ['ExtensionDetail.handleIconError']])
 })
 
 test('handleExtensionsChanged', async () => {
@@ -320,7 +320,7 @@ test('handleExtensionsChanged', async () => {
     },
   })
   await ExtensionDetail.handleExtensionsChanged()
-  expect(mockRpc.invocations).toEqual([['ExtensionDetail.handleExtensionsChanged']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionDetail.handleExtensionsChanged']])
 })
 
 test('resetGithubApiMock', async () => {
@@ -330,5 +330,5 @@ test('resetGithubApiMock', async () => {
     },
   })
   await ExtensionDetail.resetGithubApiMock()
-  expect(mockRpc.invocations).toEqual([['ExtensionDetail.resetGithubApiMock']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionDetail.resetGithubApiMock']])
 })

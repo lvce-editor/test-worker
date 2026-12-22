@@ -45,7 +45,7 @@ test('createPortRpc: creates RPC successfully with ready message', async (): Pro
   const result = await CreatePortRpc.createPortRpc(webViewId)
 
   expect(result).toBeDefined()
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['WebView.getWebViewInfo2', webViewId],
     ['WebView.setPort', mockWebViewInfo.uid, expect.any(MessagePort), mockWebViewInfo.origin, 'test'],
   ])
@@ -76,7 +76,7 @@ test('createPortRpc: throws error when first message is not ready', async (): Pr
   })
 
   await expect(CreatePortRpc.createPortRpc(webViewId)).rejects.toThrow('unexpected first message')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['WebView.getWebViewInfo2', webViewId],
     ['WebView.setPort', mockWebViewInfo.uid, expect.any(MessagePort), mockWebViewInfo.origin, 'test'],
   ])
@@ -94,7 +94,7 @@ test.skip('createPortRpc: propagates error from GetWebViewInfo', async (): Promi
   })
 
   await expect(CreatePortRpc.createPortRpc(webViewId)).rejects.toThrow('WebView not found')
-  expect(mockRpc.invocations).toEqual([['WebView.getWebViewInfo2', webViewId]])
+  expect(mockRpc.invocations).toStrictEqual([['WebView.getWebViewInfo2', webViewId]])
 })
 
 test('createPortRpc: propagates error from SetWebViewPort', async (): Promise<void> => {
@@ -118,7 +118,7 @@ test('createPortRpc: propagates error from SetWebViewPort', async (): Promise<vo
   })
 
   await expect(CreatePortRpc.createPortRpc(webViewId)).rejects.toThrow('Failed to set port')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['WebView.getWebViewInfo2', webViewId],
     ['WebView.setPort', mockWebViewInfo.uid, expect.any(MessagePort), mockWebViewInfo.origin, 'test'],
   ])
@@ -150,7 +150,7 @@ test('createPortRpc: uses correct port type', async (): Promise<void> => {
   const result = await CreatePortRpc.createPortRpc(webViewId)
 
   expect(result).toBeDefined()
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['WebView.getWebViewInfo2', webViewId],
     ['WebView.setPort', mockWebViewInfo.uid, expect.any(MessagePort), mockWebViewInfo.origin, 'test'],
   ])
@@ -189,7 +189,7 @@ test('createPortRpc: handles different webViewId values', async (): Promise<void
     const result = await CreatePortRpc.createPortRpc(testCase.webViewId)
 
     expect(result).toBeDefined()
-    expect(mockRpc.invocations).toEqual([
+    expect(mockRpc.invocations).toStrictEqual([
       ['WebView.getWebViewInfo2', testCase.webViewId],
       ['WebView.setPort', testCase.uid, expect.any(MessagePort), testCase.origin, 'test'],
     ])

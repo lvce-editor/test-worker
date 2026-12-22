@@ -40,7 +40,7 @@ test('projectActualOntoExpected keeps only overlapping structure from arrays and
       ],
       [{ id: '', keep: true }],
     ),
-  ).toEqual([{ id: 'a', keep: true }])
+  ).toStrictEqual([{ id: 'a', keep: true }])
 })
 
 test('projectActualOntoExpected skips expected object keys that are missing in actual payloads', () => {
@@ -58,7 +58,7 @@ test('projectActualOntoExpected skips expected object keys that are missing in a
         },
       },
     ),
-  ).toEqual({
+  ).toStrictEqual({
     present: {
       value: 1,
     },

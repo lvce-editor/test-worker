@@ -12,7 +12,7 @@ test('waitForFirstEventEvent resolves with the first message event', async () =>
   const result = await resultPromise
 
   expect(result).toBeInstanceOf(MessageEvent)
-  expect(result.data).toEqual(testData)
+  expect(result.data).toStrictEqual(testData)
 
   // Close ports to prevent leaks
   port1.close()
@@ -30,7 +30,7 @@ test('waitForFirstEventEvent resolves immediately if message is already queued',
   const result = await WaitForReadyEvent.waitForFirstEventEvent(port1)
 
   expect(result).toBeInstanceOf(MessageEvent)
-  expect(result.data).toEqual(testData)
+  expect(result.data).toStrictEqual(testData)
 
   // Close ports to prevent leaks
   port1.close()
@@ -50,7 +50,7 @@ test('waitForFirstEventEvent handles multiple messages by returning only the fir
   const result = await WaitForReadyEvent.waitForFirstEventEvent(port1)
 
   expect(result).toBeInstanceOf(MessageEvent)
-  expect(result.data).toEqual(firstData)
+  expect(result.data).toStrictEqual(firstData)
 
   // Close ports to prevent leaks
   port1.close()
@@ -64,7 +64,7 @@ test('waitForFirstEventEvent works with different data types', async () => {
     const { port1, port2 } = new MessageChannel()
     port2.postMessage(testData)
     const result = await WaitForReadyEvent.waitForFirstEventEvent(port1)
-    expect(result.data).toEqual(testData)
+    expect(result.data).toStrictEqual(testData)
 
     // Close ports to prevent leaks
     port1.close()

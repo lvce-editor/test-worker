@@ -25,7 +25,7 @@ test('loadFileMap - successful load', async () => {
   const result = await loadFileMap('http://localhost:3000/fileMap.json')
 
   expect(mockFetch).toHaveBeenCalledWith('http://localhost:3000/fileMap.json')
-  expect(result).toEqual(mockFileMap)
+  expect(result).toStrictEqual(mockFileMap)
 })
 
 test('loadFileMap - 404 error', async () => {
@@ -76,7 +76,7 @@ test('loadFileMap - empty file map', async () => {
 
   const result = await loadFileMap('http://localhost:3000/fileMap.json')
 
-  expect(result).toEqual({})
+  expect(result).toStrictEqual({})
 })
 
 test('loadFileMap - file map with special characters in paths', async () => {
@@ -96,7 +96,7 @@ test('loadFileMap - file map with special characters in paths', async () => {
 
   const result = await loadFileMap('http://localhost:3000/fileMap.json')
 
-  expect(result).toEqual(fileMapWithSpecialChars)
+  expect(result).toStrictEqual(fileMapWithSpecialChars)
 })
 
 test('loadFileMap - file map with empty content', async () => {
@@ -113,7 +113,7 @@ test('loadFileMap - file map with empty content', async () => {
 
   const result = await loadFileMap('http://localhost:3000/fileMap.json')
 
-  expect(result).toEqual(fileMapWithEmptyContent)
+  expect(result).toStrictEqual(fileMapWithEmptyContent)
 })
 
 test('loadFileMap - different URL formats', async () => {
@@ -216,7 +216,7 @@ test('loadFileMap - accepts numeric keys as strings (JSON behavior)', async () =
 
   const result = await loadFileMap('http://localhost:3000/fileMap.json')
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     '123': 'content',
     'src/file2.ts': 'valid content',
   })

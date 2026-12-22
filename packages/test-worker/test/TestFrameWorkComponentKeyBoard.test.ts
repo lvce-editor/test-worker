@@ -11,7 +11,7 @@ test('press: simple key', async () => {
     },
   })
   await KeyBoard.press('a')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'TestFrameWork.performKeyBoardAction',
       'press',
@@ -36,7 +36,7 @@ test('press: with modifiers Control+Alt+Space', async () => {
     },
   })
   await KeyBoard.press('Control+Alt+Space')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'TestFrameWork.performKeyBoardAction',
       'press',
@@ -59,7 +59,7 @@ test('press: with shift modifier', async () => {
     },
   })
   await KeyBoard.press('Shift+Enter')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'TestFrameWork.performKeyBoardAction',
       'press',
@@ -84,7 +84,7 @@ test('press: times sends the same press invocation sequentially', async () => {
     },
   })
   await KeyBoard.press('ArrowDown', { times: 3 })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'TestFrameWork.performKeyBoardAction',
       'press',
@@ -131,7 +131,7 @@ test('press: times with modifiers', async () => {
     },
   })
   await KeyBoard.press('Shift+ArrowDown', { times: 2 })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'TestFrameWork.performKeyBoardAction',
       'press',

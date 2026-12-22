@@ -28,9 +28,9 @@ test('start selects the visible Quick Pick command and waits through startup', a
     },
   })
   await Promise.all([expect(Devcontainer.start()).resolves.toBeUndefined(), jest.advanceTimersByTimeAsync(200)])
-  expect(_quickPick.invocations[0]).toEqual(['Viewlet.openWidget', 'QuickPick', 'everything'])
-  expect(_quickPick.invocations[1]).toEqual(['QuickPick.setValue', '>Dev Containers: Start Current Workspace'])
-  expect(_quickPick.invocations[2]).toEqual([
+  expect(_quickPick.invocations[0]).toStrictEqual(['Viewlet.openWidget', 'QuickPick', 'everything'])
+  expect(_quickPick.invocations[1]).toStrictEqual(['QuickPick.setValue', '>Dev Containers: Start Current Workspace'])
+  expect(_quickPick.invocations[2]).toStrictEqual([
     'TestFrameWork.checkMultiElementCondition',
     [
       { selector: '.QuickPickItem', type: 1 },
@@ -39,8 +39,8 @@ test('start selects the visible Quick Pick command and waits through startup', a
     ConditionType.ToHaveCount,
     { count: 1 },
   ])
-  expect(_quickPick.invocations[3]).toEqual(['QuickPick.selectItem', 'Dev Containers: Start Current Workspace'])
-  expect(_rpc.invocations).toEqual(Array.from({ length: 3 }, () => ['Extensions.executeCommand', 'devcontainer.getState']))
+  expect(_quickPick.invocations[3]).toStrictEqual(['QuickPick.selectItem', 'Dev Containers: Start Current Workspace'])
+  expect(_rpc.invocations).toStrictEqual(Array.from({ length: 3 }, () => ['Extensions.executeCommand', 'devcontainer.getState']))
 })
 
 test('stop waits for the asynchronous stop command', async () => {
@@ -56,7 +56,7 @@ test('stop waits for the asynchronous stop command', async () => {
     },
   })
   await Promise.all([expect(Devcontainer.stop({ timeout: 500 })).resolves.toBeUndefined(), jest.advanceTimersByTimeAsync(100)])
-  expect(_quickPick.invocations.at(-1)).toEqual(['QuickPick.selectItem', 'Dev Containers: Stop Current Workspace'])
+  expect(_quickPick.invocations.at(-1)).toStrictEqual(['QuickPick.selectItem', 'Dev Containers: Stop Current Workspace'])
 })
 
 test('start reports container failure immediately with CLI diagnostics', async () => {
@@ -113,7 +113,7 @@ test('exec returns stdout and forwards command arguments', async () => {
   })
   await expect(Devcontainer.exec('node', ['--version'])).resolves.toBe('v24.0.0\n')
   await Devcontainer.exec('pwd')
-  expect(_rpc.invocations).toEqual([
+  expect(_rpc.invocations).toStrictEqual([
     ['Extensions.executeCommand', 'devcontainer.exec', 'node', ['--version']],
     ['Extensions.executeCommand', 'devcontainer.exec', 'pwd', []],
   ])
@@ -174,7 +174,7 @@ test('remove cleans up a stopped container and checks removal errors', async () 
     },
   })
   await expect(Devcontainer.remove()).rejects.toThrow('removal failed')
-  expect(_rpc.invocations.at(-1)).toEqual(['Extensions.executeCommand', 'devcontainer.remove'])
+  expect(_rpc.invocations.at(-1)).toStrictEqual(['Extensions.executeCommand', 'devcontainer.remove'])
 })
 
 test.each([undefined, 'container-1'])('remove tolerates absent containers and removes existing ones: %p', async (containerId) => {
@@ -194,7 +194,7 @@ test('failure assertion accepts the expected error', async () => {
     },
   })
   await Devcontainer.shouldFailToExec('cat', ['file.txt'], 'DEVCONTAINER_NOT_RUNNING')
-  expect(_rpc.invocations).toEqual([['Extensions.executeCommand', 'devcontainer.exec', 'cat', ['file.txt']]])
+  expect(_rpc.invocations).toStrictEqual([['Extensions.executeCommand', 'devcontainer.exec', 'cat', ['file.txt']]])
 })
 
 test('waitForStatus returns an error result without throwing', async () => {
@@ -204,7 +204,7 @@ test('waitForStatus returns an error result without throwing', async () => {
       return state
     },
   })
-  await expect(Devcontainer.waitForStatus('running', 500)).resolves.toEqual({ errorResult: state, ok: false })
+  await expect(Devcontainer.waitForStatus('running', 500)).resolves.toStrictEqual({ errorResult: state, ok: false })
 })
 
 test.each(['start', 'stop'] as const)('%s throws a parsed DockerNotInstalledError', async (method) => {
@@ -225,7 +225,7 @@ test('setDockerPath forwards the override and uses it when parsing errors', asyn
   })
   try {
     await Devcontainer.setDockerPath('/missing/docker')
-    expect(_rpc.invocations[0]).toEqual(['Extensions.executeCommand', 'devcontainer.setDockerPath', '/missing/docker'])
+    expect(_rpc.invocations[0]).toStrictEqual(['Extensions.executeCommand', 'devcontainer.setDockerPath', '/missing/docker'])
     await expect(Devcontainer.exec('pwd')).rejects.toMatchObject({ code: 'E_DOCKER_NOT_INSTALLED' })
   } finally {
     await Devcontainer.setDockerPath('docker')

@@ -11,7 +11,7 @@ test('open', async () => {
   })
 
   await QuickPick.open()
-  expect(mockRpc.invocations).toEqual([['Viewlet.openWidget', 'QuickPick', 'everything']])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.openWidget', 'QuickPick', 'everything']])
 })
 
 test('showRecent', async () => {
@@ -22,7 +22,7 @@ test('showRecent', async () => {
   })
 
   await QuickPick.showRecent()
-  expect(mockRpc.invocations).toEqual([['QuickPick.showRecent']])
+  expect(mockRpc.invocations).toStrictEqual([['QuickPick.showRecent']])
 })
 
 test('handleInput', async () => {
@@ -33,7 +33,7 @@ test('handleInput', async () => {
   })
 
   await QuickPick.handleInput('test')
-  expect(mockRpc.invocations).toEqual([['QuickPick.handleInput', 'test', 0]])
+  expect(mockRpc.invocations).toStrictEqual([['QuickPick.handleInput', 'test', 0]])
 })
 
 test('handleClickAt', async () => {
@@ -44,7 +44,7 @@ test('handleClickAt', async () => {
   })
 
   await QuickPick.handleClickAt(100, 200)
-  expect(mockRpc.invocations).toEqual([['QuickPick.handleClickAt', 100, 200]])
+  expect(mockRpc.invocations).toStrictEqual([['QuickPick.handleClickAt', 100, 200]])
 })
 
 test('setValue', async () => {
@@ -55,7 +55,7 @@ test('setValue', async () => {
   })
 
   await QuickPick.setValue('test')
-  expect(mockRpc.invocations).toEqual([['QuickPick.setValue', 'test']])
+  expect(mockRpc.invocations).toStrictEqual([['QuickPick.setValue', 'test']])
 })
 
 test('focusNext', async () => {
@@ -66,7 +66,7 @@ test('focusNext', async () => {
   })
 
   await QuickPick.focusNext()
-  expect(mockRpc.invocations).toEqual([['QuickPick.focusNext']])
+  expect(mockRpc.invocations).toStrictEqual([['QuickPick.focusNext']])
 })
 
 test('focusFirst', async () => {
@@ -77,7 +77,7 @@ test('focusFirst', async () => {
   })
 
   await QuickPick.focusFirst()
-  expect(mockRpc.invocations).toEqual([['QuickPick.focusFirst']])
+  expect(mockRpc.invocations).toStrictEqual([['QuickPick.focusFirst']])
 })
 
 test('focusLast', async () => {
@@ -88,7 +88,7 @@ test('focusLast', async () => {
   })
 
   await QuickPick.focusLast()
-  expect(mockRpc.invocations).toEqual([['QuickPick.focusLast']])
+  expect(mockRpc.invocations).toStrictEqual([['QuickPick.focusLast']])
 })
 
 test('focusIndex', async () => {
@@ -99,7 +99,7 @@ test('focusIndex', async () => {
   })
 
   await QuickPick.focusIndex(1)
-  expect(mockRpc.invocations).toEqual([['QuickPick.focusIndex', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['QuickPick.focusIndex', 1]])
 })
 
 test('focusPrevious', async () => {
@@ -110,7 +110,7 @@ test('focusPrevious', async () => {
   })
 
   await QuickPick.focusPrevious()
-  expect(mockRpc.invocations).toEqual([['QuickPick.focusPrevious']])
+  expect(mockRpc.invocations).toStrictEqual([['QuickPick.focusPrevious']])
 })
 
 test('selectItem', async () => {
@@ -121,7 +121,7 @@ test('selectItem', async () => {
   })
 
   await QuickPick.selectItem('test')
-  expect(mockRpc.invocations).toEqual([['QuickPick.selectItem', 'test']])
+  expect(mockRpc.invocations).toStrictEqual([['QuickPick.selectItem', 'test']])
 })
 
 test('selectItem - waitUntil none', async () => {
@@ -132,7 +132,7 @@ test('selectItem - waitUntil none', async () => {
   })
 
   await QuickPick.selectItem('test', { waitUntil: 'none' })
-  expect(mockRpc.invocations).toEqual([['QuickPick.selectItem', 'test']])
+  expect(mockRpc.invocations).toStrictEqual([['QuickPick.selectItem', 'test']])
 })
 
 test('selectItem - waitUntil quickPick', async () => {
@@ -148,7 +148,7 @@ test('selectItem - waitUntil quickPick', async () => {
   })
 
   await QuickPick.selectItem('test', { waitUntil: 'quickPick' })
-  expect(mockRpc.invocations).toEqual([['QuickPick.waitUntilVisible'], ['QuickPick.selectItem', 'test']])
+  expect(mockRpc.invocations).toStrictEqual([['QuickPick.waitUntilVisible'], ['QuickPick.selectItem', 'test']])
 })
 
 test('selectIndex', async () => {
@@ -159,7 +159,7 @@ test('selectIndex', async () => {
   })
 
   await QuickPick.selectIndex(1)
-  expect(mockRpc.invocations).toEqual([['QuickPick.selectIndex', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['QuickPick.selectIndex', 1]])
 })
 
 test('selectCurrentIndex', async () => {
@@ -170,7 +170,7 @@ test('selectCurrentIndex', async () => {
   })
 
   await QuickPick.selectCurrentIndex()
-  expect(mockRpc.invocations).toEqual([['QuickPick.selectCurrentIndex']])
+  expect(mockRpc.invocations).toStrictEqual([['QuickPick.selectCurrentIndex']])
 })
 
 test('executeCommand', async () => {
@@ -187,7 +187,7 @@ test('executeCommand', async () => {
   })
 
   await QuickPick.executeCommand('test')
-  expect(mockRpc.invocations).toEqual([['QuickPick.showCommands'], ['QuickPick.handleInput', 'test', 0], ['QuickPick.selectItem', 'test']])
+  expect(mockRpc.invocations).toStrictEqual([['QuickPick.showCommands'], ['QuickPick.handleInput', 'test', 0], ['QuickPick.selectItem', 'test']])
 })
 
 test('selectItem2', async () => {
@@ -206,7 +206,7 @@ test('selectItem2', async () => {
     random.mockRestore()
   }
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Test.registerTestCommand', 'testCommand'],
     ['QuickPick.selectItem', 'testLabel'],
   ])

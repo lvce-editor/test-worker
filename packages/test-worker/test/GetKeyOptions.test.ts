@@ -2,7 +2,7 @@ import { test, expect } from '@jest/globals'
 import * as GetKeyOptions from '../src/parts/GetKeyOptions/GetKeyOptions.ts'
 
 test('key with control', () => {
-  expect(GetKeyOptions.getKeyOptions('Control+a')).toEqual({
+  expect(GetKeyOptions.getKeyOptions('Control+a')).toStrictEqual({
     altKey: false,
     ctrlKey: true,
     key: 'a',
@@ -11,7 +11,7 @@ test('key with control', () => {
 })
 
 test('key with alt', () => {
-  expect(GetKeyOptions.getKeyOptions('Alt+a')).toEqual({
+  expect(GetKeyOptions.getKeyOptions('Alt+a')).toStrictEqual({
     altKey: true,
     ctrlKey: false,
     key: 'a',
@@ -20,7 +20,7 @@ test('key with alt', () => {
 })
 
 test('key with space', () => {
-  expect(GetKeyOptions.getKeyOptions('Control+Space')).toEqual({
+  expect(GetKeyOptions.getKeyOptions('Control+Space')).toStrictEqual({
     altKey: false,
     ctrlKey: true,
     key: ' ',
@@ -29,7 +29,7 @@ test('key with space', () => {
 })
 
 test('key with shift', () => {
-  expect(GetKeyOptions.getKeyOptions('Shift+Enter')).toEqual({
+  expect(GetKeyOptions.getKeyOptions('Shift+Enter')).toStrictEqual({
     altKey: false,
     ctrlKey: false,
     key: 'Enter',
@@ -38,7 +38,7 @@ test('key with shift', () => {
 })
 
 test('normal key', () => {
-  expect(GetKeyOptions.getKeyOptions('a')).toEqual({
+  expect(GetKeyOptions.getKeyOptions('a')).toStrictEqual({
     altKey: false,
     ctrlKey: false,
     key: 'a',

@@ -19,7 +19,7 @@ test('getEditorKey returns last key from multiple editors', async () => {
   expect(result).toBe(3)
 
   // Verify the RPC was called
-  expect(mockRpc.invocations).toEqual([['Editor.getKeys']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getKeys']])
 })
 
 test('getEditorKey handles single editor', async () => {
@@ -34,7 +34,7 @@ test('getEditorKey handles single editor', async () => {
   expect(result).toBe(42)
 
   // Verify the RPC was called
-  expect(mockRpc.invocations).toEqual([['Editor.getKeys']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getKeys']])
 })
 
 test('getEditorKey throws error when no editors found', async () => {
@@ -47,7 +47,7 @@ test('getEditorKey throws error when no editors found', async () => {
   await expect(GetEditorKey.getEditorKey()).rejects.toThrow('no editor found')
 
   // Verify the RPC was called
-  expect(mockRpc.invocations).toEqual([['Editor.getKeys']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getKeys']])
 })
 
 test('getEditorKey handles numeric string conversion', async () => {
@@ -62,5 +62,5 @@ test('getEditorKey handles numeric string conversion', async () => {
   expect(result).toBe(456)
 
   // Verify the RPC was called
-  expect(mockRpc.invocations).toEqual([['Editor.getKeys']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getKeys']])
 })

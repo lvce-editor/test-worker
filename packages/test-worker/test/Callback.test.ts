@@ -36,7 +36,7 @@ test('registerCallbackCommand returns promise object', async () => {
   expect(typeof result.promise.then).toBe('function')
 
   // Verify the RPC was called
-  expect(mockRpc.invocations).toEqual([['Test.registerTestCommand', commandId]])
+  expect(mockRpc.invocations).toStrictEqual([['Test.registerTestCommand', commandId]])
 })
 
 test('registerCallbackCommand works with different command IDs', async () => {
@@ -54,6 +54,6 @@ test('registerCallbackCommand works with different command IDs', async () => {
     expect(result.promise).toBeDefined()
 
     // Verify the RPC was called
-    expect(mockRpc.invocations).toEqual([['Test.registerTestCommand', commandId]])
+    expect(mockRpc.invocations).toStrictEqual([['Test.registerTestCommand', commandId]])
   }
 })

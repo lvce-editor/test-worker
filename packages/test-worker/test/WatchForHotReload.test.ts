@@ -10,7 +10,7 @@ test('watchForHotReload returns early when platform is not Remote', async () => 
 
   await WatchForHotReload.watchForHotReload(PlatformType.Web, href)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('watchForHotReload returns early when href does not start with /remote', async () => {
@@ -20,7 +20,7 @@ test('watchForHotReload returns early when href does not start with /remote', as
 
   await WatchForHotReload.watchForHotReload(PlatformType.Remote, href)
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('watchForHotReload calls RendererWorker.invoke when conditions are met', async () => {
@@ -37,7 +37,7 @@ test('watchForHotReload calls RendererWorker.invoke when conditions are met', as
 
   await WatchForHotReload.watchForHotReload(PlatformType.Remote, href)
 
-  expect(mockRpc.invocations).toEqual([['FileWatcher.watchFile', RpcId.TestWorker, 'FileWatcher.handleEvent', expectedFileUrl]])
+  expect(mockRpc.invocations).toStrictEqual([['FileWatcher.watchFile', RpcId.TestWorker, 'FileWatcher.handleEvent', expectedFileUrl]])
 })
 
 test('watchForHotReload handles different remote hrefs', async () => {
@@ -57,6 +57,6 @@ test('watchForHotReload handles different remote hrefs', async () => {
 
     await WatchForHotReload.watchForHotReload(PlatformType.Remote, href)
 
-    expect(mockRpc.invocations).toEqual([['FileWatcher.watchFile', RpcId.TestWorker, 'FileWatcher.handleEvent', expectedFileUrl]])
+    expect(mockRpc.invocations).toStrictEqual([['FileWatcher.watchFile', RpcId.TestWorker, 'FileWatcher.handleEvent', expectedFileUrl]])
   }
 })

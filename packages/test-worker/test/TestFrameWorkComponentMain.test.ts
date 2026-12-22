@@ -38,7 +38,7 @@ test('openUri', async () => {
 
   await Main.openUri('file:///test.txt')
 
-  expect(mockRpc.invocations).toEqual([['Main.openUri', 'file:///test.txt']])
+  expect(mockRpc.invocations).toStrictEqual([['Main.openUri', 'file:///test.txt']])
 })
 
 test('openUris', async () => {
@@ -50,7 +50,7 @@ test('openUris', async () => {
 
   await Main.openUris(['file:///test-1.txt', 'file:///test-2.txt'])
 
-  expect(mockRpc.invocations).toEqual([['Main.openUris', ['file:///test-1.txt', 'file:///test-2.txt']]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.openUris', ['file:///test-1.txt', 'file:///test-2.txt']]])
 })
 
 test('openInput', async () => {
@@ -69,7 +69,7 @@ test('openInput', async () => {
     preview: false,
   })
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Main.openInput',
       {
@@ -100,7 +100,7 @@ test('openInput forwards diff editor input', async () => {
     focus: false,
   })
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Main.openInput',
       {
@@ -132,7 +132,7 @@ test('openInput forwards webview input', async () => {
     preview: false,
   })
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Main.openInput',
       {
@@ -157,8 +157,8 @@ test('saveState', async () => {
 
   const result = await Main.saveState(42)
 
-  expect(result).toEqual({ restored: true })
-  expect(mockRpc.invocations).toEqual([['Main.saveState', 42]])
+  expect(result).toStrictEqual({ restored: true })
+  expect(mockRpc.invocations).toStrictEqual([['Main.saveState', 42]])
 })
 
 test('splitRight', async () => {
@@ -170,7 +170,7 @@ test('splitRight', async () => {
 
   await Main.splitRight()
 
-  expect(mockRpc.invocations).toEqual([['Main.splitRight']])
+  expect(mockRpc.invocations).toStrictEqual([['Main.splitRight']])
 })
 
 test('splitDown', async () => {
@@ -182,7 +182,7 @@ test('splitDown', async () => {
 
   await Main.splitDown()
 
-  expect(mockRpc.invocations).toEqual([['Main.splitDown']])
+  expect(mockRpc.invocations).toStrictEqual([['Main.splitDown']])
 })
 
 test('handleClickTogglePreview', async () => {
@@ -194,7 +194,7 @@ test('handleClickTogglePreview', async () => {
 
   await Main.handleClickTogglePreview()
 
-  expect(mockRpc.invocations).toEqual([['Main.handleClickTogglePreview']])
+  expect(mockRpc.invocations).toStrictEqual([['Main.handleClickTogglePreview']])
 })
 
 test('openKeyBindings', async () => {
@@ -206,7 +206,7 @@ test('openKeyBindings', async () => {
 
   await Main.openKeyBindings()
 
-  expect(mockRpc.invocations).toEqual([['Main.openKeyBindings']])
+  expect(mockRpc.invocations).toStrictEqual([['Main.openKeyBindings']])
 })
 
 test('handleClickAction', async () => {
@@ -218,7 +218,7 @@ test('handleClickAction', async () => {
 
   await Main.handleClickAction('close-all', 'group-1')
 
-  expect(mockRpc.invocations).toEqual([['Main.handleClickAction', 'close-all', 'group-1']])
+  expect(mockRpc.invocations).toStrictEqual([['Main.handleClickAction', 'close-all', 'group-1']])
 })
 
 test('closeAllEditors', async () => {
@@ -230,7 +230,7 @@ test('closeAllEditors', async () => {
 
   await Main.closeAllEditors()
 
-  expect(mockRpc.invocations).toEqual([['Main.closeAllEditors']])
+  expect(mockRpc.invocations).toStrictEqual([['Main.closeAllEditors']])
 })
 
 test('closeTabsLeft/Right and others', async () => {
@@ -270,7 +270,7 @@ test('closeTabsLeft/Right and others', async () => {
   await Main.focusPrevious()
   await Main.focusLast()
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Main.closeTabsLeft'],
     ['Main.closeTabsRight'],
     ['Main.closeOthers'],
@@ -291,7 +291,7 @@ test('save', async () => {
 
   await Main.save()
 
-  expect(mockRpc.invocations).toEqual([['Main.save']])
+  expect(mockRpc.invocations).toStrictEqual([['Main.save']])
 })
 
 test('saveAll', async () => {
@@ -303,7 +303,7 @@ test('saveAll', async () => {
 
   await Main.saveAll()
 
-  expect(mockRpc.invocations).toEqual([['Main.saveAll']])
+  expect(mockRpc.invocations).toStrictEqual([['Main.saveAll']])
 })
 
 test('handleTabContextMenu', async () => {
@@ -315,7 +315,7 @@ test('handleTabContextMenu', async () => {
 
   await Main.handleTabContextMenu(0, 100, 200)
 
-  expect(mockRpc.invocations).toEqual([['Main.handleTabContextMenu', 0, 100, 200]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.handleTabContextMenu', 0, 100, 200]])
 })
 
 test('handleModifiedStatusChange', async () => {
@@ -327,7 +327,7 @@ test('handleModifiedStatusChange', async () => {
 
   await Main.handleModifiedStatusChange('file:///test.txt', true)
 
-  expect(mockRpc.invocations).toEqual([['Main.handleModifiedStatusChange', 'file:///test.txt', true]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.handleModifiedStatusChange', 'file:///test.txt', true]])
 })
 
 test('selectTab', async () => {
@@ -339,7 +339,7 @@ test('selectTab', async () => {
 
   await Main.selectTab(0, 1)
 
-  expect(mockRpc.invocations).toEqual([['Main.selectTab', 0, 1]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.selectTab', 0, 1]])
 })
 
 test('copyPath', async () => {
@@ -351,7 +351,7 @@ test('copyPath', async () => {
 
   await Main.copyPath()
 
-  expect(mockRpc.invocations).toEqual([['Main.copyPath']])
+  expect(mockRpc.invocations).toStrictEqual([['Main.copyPath']])
 })
 
 test('copyRelativePath', async () => {
@@ -363,7 +363,7 @@ test('copyRelativePath', async () => {
 
   await Main.copyRelativePath()
 
-  expect(mockRpc.invocations).toEqual([['Main.copyRelativePath']])
+  expect(mockRpc.invocations).toStrictEqual([['Main.copyRelativePath']])
 })
 
 test('shouldHaveLayout', async () => {
@@ -387,7 +387,7 @@ test('shouldHaveLayout', async () => {
     ],
   })
 
-  expect(mockRpc.invocations).toEqual([['Main.saveState', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.saveState', 2]])
 })
 
 test('shouldHaveLayout - custom uid', async () => {
@@ -404,7 +404,7 @@ test('shouldHaveLayout - custom uid', async () => {
     7,
   )
 
-  expect(mockRpc.invocations).toEqual([['Main.saveState', 7]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.saveState', 7]])
 })
 
 test('shouldHaveLayout - throws when layout does not match', async () => {
@@ -423,7 +423,7 @@ test('shouldHaveLayout - throws when layout does not match', async () => {
     'expected main layout to match {"activeGroupIndex":0,"direction":"vertical"} but was {"activeGroupId":2,"direction":1,"groups":[{"activeTabId":1,"id":1,"tabs":[{"id":1,"title":"left.txt","uri":"file:///workspace/left.txt"}]},{"activeTabId":2,"focused":true,"id":2,"tabs":[{"id":2,"title":"right.txt","uri":"file:///workspace/right.txt"}]}]}',
   )
 
-  expect(mockRpc.invocations).toEqual([['Main.saveState', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.saveState', 2]])
 })
 
 test('shouldHaveLayout - ignores undefined expected properties', async () => {
@@ -446,7 +446,7 @@ test('shouldHaveLayout - ignores undefined expected properties', async () => {
     ],
   })
 
-  expect(mockRpc.invocations).toEqual([['Main.saveState', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.saveState', 2]])
 })
 
 test('shouldHaveLayout - supports regular expression expectations', async () => {
@@ -467,7 +467,7 @@ test('shouldHaveLayout - supports regular expression expectations', async () => 
     ],
   })
 
-  expect(mockRpc.invocations).toEqual([['Main.saveState', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.saveState', 2]])
 })
 
 test('shouldHaveLayout - throws when layout is missing', async () => {
@@ -479,7 +479,7 @@ test('shouldHaveLayout - throws when layout is missing', async () => {
 
   await expect(Main.shouldHaveLayout({ direction: 'horizontal' })).rejects.toThrow('expected main layout to exist but state was {}')
 
-  expect(mockRpc.invocations).toEqual([['Main.saveState', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.saveState', 2]])
 })
 
 test('shouldHaveLayout - throws when array item does not match regex expectation', async () => {
@@ -504,7 +504,7 @@ test('shouldHaveLayout - throws when array item does not match regex expectation
     'expected main layout to match {"groups":[{"tabs":[{"title":"/^RIGHT\\\\.TXT$/"}]},{"tabs":[{"title":"right.txt"}]}]} but was {"activeGroupId":2,"direction":1,"groups":[{"activeTabId":1,"id":1,"tabs":[{"id":1,"title":"left.txt","uri":"file:///workspace/left.txt"}]},{"activeTabId":2,"focused":true,"id":2,"tabs":[{"id":2,"title":"right.txt","uri":"file:///workspace/right.txt"}]}]}',
   )
 
-  expect(mockRpc.invocations).toEqual([['Main.saveState', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.saveState', 2]])
 })
 
 test('shouldHaveLayout - throws when expected nested object is missing', async () => {
@@ -535,7 +535,7 @@ test('shouldHaveLayout - throws when expected nested object is missing', async (
     'expected main layout to match {"groups":[{"tabs":[{"title":"left.txt"}]},{"tabs":[{"title":"right.txt"}]}]} but was {"activeGroupId":2,"direction":1,"groups":[1,2]}',
   )
 
-  expect(mockRpc.invocations).toEqual([['Main.saveState', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.saveState', 2]])
 })
 
 test('shouldHaveLayout - throws when array length does not match', async () => {
@@ -557,7 +557,7 @@ test('shouldHaveLayout - throws when array length does not match', async () => {
     'expected main layout to match {"groups":[{"tabs":[{"title":"left.txt"}]}]} but was {"activeGroupId":2,"direction":1,"groups":[{"activeTabId":1,"id":1,"tabs":[{"id":1,"title":"left.txt","uri":"file:///workspace/left.txt"}]},{"activeTabId":2,"focused":true,"id":2,"tabs":[{"id":2,"title":"right.txt","uri":"file:///workspace/right.txt"}]}]}',
   )
 
-  expect(mockRpc.invocations).toEqual([['Main.saveState', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.saveState', 2]])
 })
 
 test('shouldHaveLayout - throws when activeGroupIndex is out of range', async () => {
@@ -576,7 +576,7 @@ test('shouldHaveLayout - throws when activeGroupIndex is out of range', async ()
     'expected main layout to match {"activeGroupIndex":5,"direction":"horizontal"} but was {"activeGroupId":2,"direction":1,"groups":[{"activeTabId":1,"id":1,"tabs":[{"id":1,"title":"left.txt","uri":"file:///workspace/left.txt"}]},{"activeTabId":2,"focused":true,"id":2,"tabs":[{"id":2,"title":"right.txt","uri":"file:///workspace/right.txt"}]}]}',
   )
 
-  expect(mockRpc.invocations).toEqual([['Main.saveState', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.saveState', 2]])
 })
 
 test('shouldHaveLayout - throws when groups are missing for activeGroupIndex', async () => {
@@ -598,7 +598,7 @@ test('shouldHaveLayout - throws when groups are missing for activeGroupIndex', a
     }),
   ).rejects.toThrow('expected main layout to match {"activeGroupIndex":0,"direction":"horizontal"} but was {"activeGroupId":2,"direction":1}')
 
-  expect(mockRpc.invocations).toEqual([['Main.saveState', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.saveState', 2]])
 })
 
 test('handleClickCloseTab', async () => {
@@ -610,7 +610,7 @@ test('handleClickCloseTab', async () => {
 
   await Main.handleClickCloseTab('2', '5')
 
-  expect(mockRpc.invocations).toEqual([['Main.handleClickCloseTab', '2', '5']])
+  expect(mockRpc.invocations).toStrictEqual([['Main.handleClickCloseTab', '2', '5']])
 })
 
 test('handleDrop waits for the drop command to finish', async () => {
@@ -630,7 +630,7 @@ test('handleDrop waits for the drop command to finish', async () => {
 
   await started.promise
   expect(completed).toBe(false)
-  expect(mockRpc.invocations).toEqual([['Main.handleDrop', 42]])
+  expect(mockRpc.invocations).toStrictEqual([['Main.handleDrop', 42]])
   dropped.resolve()
   await action
   expect(completed).toBe(true)

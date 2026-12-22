@@ -17,7 +17,7 @@ test('open', async () => {
 
   await MarkdownPreview.open('memfs:///workspace/test.md')
 
-  expect(mainAreaRpc.invocations).toEqual([
+  expect(mainAreaRpc.invocations).toStrictEqual([
     [
       'Main.openInput',
       {
@@ -31,7 +31,7 @@ test('open', async () => {
       },
     ],
   ])
-  expect(rendererRpc.invocations).toEqual([
+  expect(rendererRpc.invocations).toStrictEqual([
     ['TestFrameWork.checkSingleElementCondition', [{ selector: '.WebViewIframe', type: 1 }], ConditionType.ToBeVisible, {}],
     [
       'TestFrameWork.checkSingleElementCondition',
@@ -56,5 +56,5 @@ test('open propagates main area failures before checking the webview', async () 
 
   await expect(MarkdownPreview.open('memfs:///workspace/test.md')).rejects.toThrow('Failed to open markdown preview')
   expect(mainAreaRpc.invocations).toHaveLength(1)
-  expect(rendererRpc.invocations).toEqual([])
+  expect(rendererRpc.invocations).toStrictEqual([])
 })

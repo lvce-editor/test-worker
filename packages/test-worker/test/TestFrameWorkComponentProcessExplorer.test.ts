@@ -92,7 +92,7 @@ test('command helpers', async () => {
   await ProcessExplorer.killProcess(5)
   await ProcessExplorer.debugProcess(6)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Developer.openProcessExplorer'],
     ['ProcessExplorer.setUpdateInterval', -1],
     ['ProcessExplorer.refresh'],
@@ -134,7 +134,7 @@ test('optional row index commands omit index when undefined', async () => {
   await ProcessExplorer.killProcess()
   await ProcessExplorer.debugProcess()
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['ProcessExplorer.handleDoubleClick'],
     ['ProcessExplorer.handleContextMenu'],
     ['ProcessExplorer.killProcess'],
@@ -196,7 +196,7 @@ test('shouldBeOpen checks root and table visibility', async () => {
 
   await ProcessExplorer.shouldBeOpen()
 
-  expect(normalizeConditionInvocations(mockRpc.invocations)).toEqual([
+  expect(normalizeConditionInvocations(mockRpc.invocations)).toStrictEqual([
     ['TestFrameWork.checkSingleElementCondition', '.ProcessExplorer', ConditionType.ToBeVisible, {}],
     ['TestFrameWork.checkSingleElementCondition', '.ProcessExplorerTable', ConditionType.ToBeVisible, {}],
   ])
@@ -214,7 +214,7 @@ test('shouldBeHealthy checks table visibility and hidden error', async () => {
 
   await ProcessExplorer.shouldBeHealthy()
 
-  expect(normalizeConditionInvocations(mockRpc.invocations)).toEqual([
+  expect(normalizeConditionInvocations(mockRpc.invocations)).toStrictEqual([
     ['TestFrameWork.checkSingleElementCondition', '.ProcessExplorerTable', ConditionType.ToBeVisible, {}],
     ['TestFrameWork.checkMultiElementCondition', '.ProcessExplorerError', ConditionType.ToBeHidden, {}],
   ])
@@ -229,7 +229,7 @@ test('shouldHaveHeaders checks header text', async () => {
 
   await ProcessExplorer.shouldHaveHeaders()
 
-  expect(normalizeConditionInvocations(mockRpc.invocations)).toEqual([
+  expect(normalizeConditionInvocations(mockRpc.invocations)).toStrictEqual([
     ['TestFrameWork.checkSingleElementCondition', '.ProcessExplorer .ProcessExplorerHeaderCell', ConditionType.ToHaveText, { text: 'Name' }],
     ['TestFrameWork.checkSingleElementCondition', '.ProcessExplorer .ProcessExplorerHeaderCell', ConditionType.ToHaveText, { text: 'PID' }],
     ['TestFrameWork.checkSingleElementCondition', '.ProcessExplorer .ProcessExplorerHeaderCell', ConditionType.ToHaveText, { text: 'Memory' }],
@@ -248,7 +248,7 @@ test('row assertion helpers check expected row locators', async () => {
   await ProcessExplorer.shouldHaveCollapsedRow()
   await ProcessExplorer.shouldHaveExpandedRow()
 
-  expect(normalizeConditionInvocations(mockRpc.invocations)).toEqual([
+  expect(normalizeConditionInvocations(mockRpc.invocations)).toStrictEqual([
     ['TestFrameWork.checkSingleElementCondition', '.ProcessExplorerRow', ConditionType.ToBeVisible, {}],
     ['TestFrameWork.checkSingleElementCondition', '.ProcessExplorerRow .ProcessExplorerNameCell', ConditionType.ToBeVisible, {}],
     ['TestFrameWork.checkSingleElementCondition', '.ProcessExplorerRow .ProcessExplorerCell', ConditionType.ToBeVisible, {}],

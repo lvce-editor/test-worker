@@ -12,7 +12,7 @@ test('init', async () => {
   })
 
   await Git.init()
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.init', {}]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.init', {}]])
 })
 
 test('init with options', async () => {
@@ -27,7 +27,7 @@ test('init with options', async () => {
     initialBranch: 'main',
     uri: '/workspace/remote.git',
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Extensions.executeCommand', 'git.init', { bare: true, initialBranch: 'main', uri: '/workspace/remote.git' }],
   ])
 })
@@ -40,7 +40,9 @@ test('clone', async () => {
   })
 
   await Git.clone('https://github.com/lvce-editor/test-worker.git', '/workspace')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.clone', 'https://github.com/lvce-editor/test-worker.git', '/workspace']])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['Extensions.executeCommand', 'git.clone', 'https://github.com/lvce-editor/test-worker.git', '/workspace'],
+  ])
 })
 
 test('add', async () => {
@@ -51,7 +53,7 @@ test('add', async () => {
   })
 
   await Git.add('.')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.add', '.']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.add', '.']])
 })
 
 test('addAll', async () => {
@@ -62,7 +64,7 @@ test('addAll', async () => {
   })
 
   await Git.addAll()
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.add', '.']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.add', '.']])
 })
 
 test('stage', async () => {
@@ -73,7 +75,7 @@ test('stage', async () => {
   })
 
   await Git.stage('file.txt')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.stage', 'file.txt']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.stage', 'file.txt']])
 })
 
 test('unstage', async () => {
@@ -84,7 +86,7 @@ test('unstage', async () => {
   })
 
   await Git.unstage('file.txt')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.unstage', 'file.txt']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.unstage', 'file.txt']])
 })
 
 test('commit', async () => {
@@ -95,7 +97,7 @@ test('commit', async () => {
   })
 
   await Git.commit('feat: initial commit')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.commit', 'feat: initial commit']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.commit', 'feat: initial commit']])
 })
 
 test('commitStaged', async () => {
@@ -106,7 +108,7 @@ test('commitStaged', async () => {
   })
 
   await Git.commitStaged('feat: staged only commit')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.commitStaged', 'feat: staged only commit']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.commitStaged', 'feat: staged only commit']])
 })
 
 test('push', async () => {
@@ -117,7 +119,7 @@ test('push', async () => {
   })
 
   await gitPush('origin', 'main')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.push', { setUpstream: ['origin', 'main'] }]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.push', { setUpstream: ['origin', 'main'] }]])
 })
 
 test('push with options', async () => {
@@ -128,7 +130,7 @@ test('push with options', async () => {
   })
 
   await gitPush({ setUpstream: ['origin', 'main'] })
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.push', { setUpstream: ['origin', 'main'] }]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.push', { setUpstream: ['origin', 'main'] }]])
 })
 
 test('pull', async () => {
@@ -139,7 +141,7 @@ test('pull', async () => {
   })
 
   await Git.pull('origin', 'main')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.pull', 'origin', 'main']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.pull', 'origin', 'main']])
 })
 
 test('fetch', async () => {
@@ -150,7 +152,7 @@ test('fetch', async () => {
   })
 
   await Git.fetch('origin')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.fetch', 'origin']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.fetch', 'origin']])
 })
 
 test('fetchAll', async () => {
@@ -161,7 +163,7 @@ test('fetchAll', async () => {
   })
 
   await Git.fetchAll()
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.fetchAll']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.fetchAll']])
 })
 
 test('fetchPrune', async () => {
@@ -172,7 +174,7 @@ test('fetchPrune', async () => {
   })
 
   await Git.fetchPrune()
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.fetchPrune']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.fetchPrune']])
 })
 
 test('stash', async () => {
@@ -183,7 +185,7 @@ test('stash', async () => {
   })
 
   await Git.stash()
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.stash']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.stash']])
 })
 
 test('stash with message', async () => {
@@ -194,7 +196,7 @@ test('stash with message', async () => {
   })
 
   await Git.stash('wip: save local changes')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.stash', 'wip: save local changes']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.stash', 'wip: save local changes']])
 })
 
 test('unstash', async () => {
@@ -205,7 +207,7 @@ test('unstash', async () => {
   })
 
   await Git.unstash()
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.unstash']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.unstash']])
 })
 
 test('applyStash', async () => {
@@ -216,7 +218,7 @@ test('applyStash', async () => {
   })
 
   await Git.applyStash()
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.applyStash']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.applyStash']])
 })
 
 test('checkout', async () => {
@@ -227,7 +229,7 @@ test('checkout', async () => {
   })
 
   await Git.checkout('feature/test')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.checkout', 'feature/test']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.checkout', 'feature/test']])
 })
 
 test('branch', async () => {
@@ -238,7 +240,7 @@ test('branch', async () => {
   })
 
   await Git.branch('feature/test')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.branch', 'feature/test']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.branch', 'feature/test']])
 })
 
 test('deleteBranch', async () => {
@@ -249,7 +251,7 @@ test('deleteBranch', async () => {
   })
 
   await Git.deleteBranch('feature/test')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.deleteBranch', 'feature/test']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.deleteBranch', 'feature/test']])
 })
 
 test('renameBranch', async () => {
@@ -260,7 +262,7 @@ test('renameBranch', async () => {
   })
 
   await Git.renameBranch('feature/renamed')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.renameBranch', 'feature/renamed']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.renameBranch', 'feature/renamed']])
 })
 
 test('cherryPick', async () => {
@@ -271,7 +273,7 @@ test('cherryPick', async () => {
   })
 
   await Git.cherryPick('abc123')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.cherryPick', 'abc123']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.cherryPick', 'abc123']])
 })
 
 test('merge', async () => {
@@ -282,7 +284,7 @@ test('merge', async () => {
   })
 
   await Git.merge('origin/main')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.merge', 'origin/main']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.merge', 'origin/main']])
 })
 
 test('rebase', async () => {
@@ -293,7 +295,7 @@ test('rebase', async () => {
   })
 
   await Git.rebase('origin/main')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.rebase', 'origin/main']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.rebase', 'origin/main']])
 })
 
 test('createTag', async () => {
@@ -304,7 +306,7 @@ test('createTag', async () => {
   })
 
   await Git.createTag('v1.0.0')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.createTag', 'v1.0.0']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.createTag', 'v1.0.0']])
 })
 
 test('deleteTag', async () => {
@@ -315,7 +317,7 @@ test('deleteTag', async () => {
   })
 
   await Git.deleteTag('v1.0.0')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.deleteTag', 'v1.0.0']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.deleteTag', 'v1.0.0']])
 })
 
 test('undoLastCommit', async () => {
@@ -326,7 +328,7 @@ test('undoLastCommit', async () => {
   })
 
   await Git.undoLastCommit()
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.undoLastCommit']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.undoLastCommit']])
 })
 
 test('cleanAll', async () => {
@@ -337,7 +339,7 @@ test('cleanAll', async () => {
   })
 
   await Git.cleanAll()
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.cleanAll']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.cleanAll']])
 })
 
 test('createWorktree', async () => {
@@ -348,7 +350,7 @@ test('createWorktree', async () => {
   })
 
   await Git.createWorktree('/workspace-feature', 'feature/test')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.createWorktree', '/workspace-feature', 'feature/test']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.createWorktree', '/workspace-feature', 'feature/test']])
 })
 
 test('deleteWorktree', async () => {
@@ -359,7 +361,7 @@ test('deleteWorktree', async () => {
   })
 
   await Git.deleteWorktree('/workspace-feature')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.deleteWorktree', '/workspace-feature']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.deleteWorktree', '/workspace-feature']])
 })
 
 test('status', async () => {
@@ -372,7 +374,7 @@ test('status', async () => {
 
   const result = await Git.status()
   expect(result).toBe(gitStatus)
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.status']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.status']])
 })
 
 test('addRemote', async () => {
@@ -383,7 +385,9 @@ test('addRemote', async () => {
   })
 
   await Git.addRemote('origin', 'https://github.com/lvce-editor/test-worker.git')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.addRemote', 'origin', 'https://github.com/lvce-editor/test-worker.git']])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['Extensions.executeCommand', 'git.addRemote', 'origin', 'https://github.com/lvce-editor/test-worker.git'],
+  ])
 })
 
 test('setOrigin', async () => {
@@ -394,7 +398,9 @@ test('setOrigin', async () => {
   })
 
   await Git.setOrigin('https://github.com/lvce-editor/test-worker.git')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.addRemote', 'origin', 'https://github.com/lvce-editor/test-worker.git']])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['Extensions.executeCommand', 'git.addRemote', 'origin', 'https://github.com/lvce-editor/test-worker.git'],
+  ])
 })
 
 test('setUpstream', async () => {
@@ -405,7 +411,9 @@ test('setUpstream', async () => {
   })
 
   await Git.setUpstream('https://github.com/lvce-editor/lvce-editor.git')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.addRemote', 'upstream', 'https://github.com/lvce-editor/lvce-editor.git']])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['Extensions.executeCommand', 'git.addRemote', 'upstream', 'https://github.com/lvce-editor/lvce-editor.git'],
+  ])
 })
 test('removeRemote', async () => {
   using mockRpc = ExtensionManagementWorker.registerMockRpc({
@@ -415,7 +423,7 @@ test('removeRemote', async () => {
   })
 
   await Git.removeRemote('origin')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.removeRemote', 'origin']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.removeRemote', 'origin']])
 })
 test('removeOrigin', async () => {
   using mockRpc = ExtensionManagementWorker.registerMockRpc({
@@ -425,7 +433,7 @@ test('removeOrigin', async () => {
   })
 
   await Git.removeOrigin()
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.removeRemote', 'origin']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.removeRemote', 'origin']])
 })
 
 test('removeUpstream', async () => {
@@ -436,7 +444,7 @@ test('removeUpstream', async () => {
   })
 
   await Git.removeUpstream()
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.removeRemote', 'upstream']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.removeRemote', 'upstream']])
 })
 test('setConfig', async () => {
   using mockRpc = ExtensionManagementWorker.registerMockRpc({
@@ -446,7 +454,7 @@ test('setConfig', async () => {
   })
 
   await Git.setConfig('user.name', 'Lvce Editor')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.setConfig', 'user.name', 'Lvce Editor']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.setConfig', 'user.name', 'Lvce Editor']])
 })
 
 test('config', async () => {
@@ -460,7 +468,7 @@ test('config', async () => {
     'user.email': 'user@example.com',
     'user.name': 'Lvce Editor',
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Extensions.executeCommand', 'git.setConfig', 'user.email', 'user@example.com'],
     ['Extensions.executeCommand', 'git.setConfig', 'user.name', 'Lvce Editor'],
   ])
@@ -474,7 +482,7 @@ test('shouldHaveCommit throws when commits is not an array', async () => {
   })
 
   await expect(Git.shouldHaveCommit('feat: initial commit')).rejects.toThrow(new TypeError('Expected commits to be an array, but got undefined'))
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.getCommits']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.getCommits']])
 })
 
 test('shouldHaveCommit throws when commit count does not match', async () => {
@@ -485,7 +493,7 @@ test('shouldHaveCommit throws when commit count does not match', async () => {
   })
 
   await expect(Git.shouldHaveCommit('feat: initial commit')).rejects.toThrow(new Error('Expected 1 commit, but got 0'))
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.getCommits']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.getCommits']])
 })
 
 test('shouldHaveCommit throws when commit hash is missing', async () => {
@@ -501,7 +509,7 @@ test('shouldHaveCommit throws when commit hash is missing', async () => {
   })
 
   await expect(Git.shouldHaveCommit('feat: initial commit')).rejects.toThrow(new Error('Expected commit hash to be defined'))
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.getCommits']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.getCommits']])
 })
 
 test('shouldHaveCommit throws when commit message does not match', async () => {
@@ -519,7 +527,7 @@ test('shouldHaveCommit throws when commit message does not match', async () => {
   await expect(Git.shouldHaveCommit('feat: initial commit')).rejects.toThrow(
     new Error('Expected commit message to be "feat: initial commit", but got "feat: unexpected commit"'),
   )
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.getCommits']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.getCommits']])
 })
 
 test('shouldHaveCommit succeeds when commit matches', async () => {
@@ -535,7 +543,7 @@ test('shouldHaveCommit succeeds when commit matches', async () => {
   })
 
   await expect(Git.shouldHaveCommit('feat: initial commit')).resolves.toBeUndefined()
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.getCommits']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.getCommits']])
 })
 
 test('shouldHaveInvocations succeeds when invocations match', async () => {
@@ -547,7 +555,7 @@ test('shouldHaveInvocations succeeds when invocations match', async () => {
   })
 
   await expect(Git.shouldHaveInvocations(invocations)).resolves.toBeUndefined()
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.getInvocations']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.getInvocations']])
 })
 
 test('shouldHaveInvocations rejects when invocations do not match', async () => {
@@ -560,7 +568,7 @@ test('shouldHaveInvocations rejects when invocations do not match', async () => 
   await expect(Git.shouldHaveInvocations([{ command: ['git', 'status'], cwd: 'file:///workspace' }])).rejects.toThrow(
     new Error('expected git invocation {"command":["git","status"],"cwd":"file:///workspace"} in []'),
   )
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.getInvocations']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.getInvocations']])
 })
 
 test('push without arguments uses default options', async () => {
@@ -568,7 +576,7 @@ test('push without arguments uses default options', async () => {
     'Extensions.executeCommand'() {},
   })
   await gitPush()
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.push', {}]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.push', {}]])
 })
 
 test('push with only a remote uses an empty upstream branch', async () => {
@@ -576,5 +584,5 @@ test('push with only a remote uses an empty upstream branch', async () => {
     'Extensions.executeCommand'() {},
   })
   await gitPush('origin')
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'git.push', { setUpstream: ['origin', ''] }]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'git.push', { setUpstream: ['origin', ''] }]])
 })

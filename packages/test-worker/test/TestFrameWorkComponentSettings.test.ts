@@ -12,7 +12,7 @@ test('update', async () => {
   const testSettings = { 'editor.fontSize': 14, 'editor.tabSize': 2 }
   await Settings.update(testSettings)
 
-  expect(mockRpc.invocations).toEqual([['Preferences.update', testSettings]])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.update', testSettings]])
 })
 
 test('enableDiagnostics', async () => {
@@ -24,7 +24,7 @@ test('enableDiagnostics', async () => {
 
   await Settings.enableDiagnostics()
 
-  expect(mockRpc.invocations).toEqual([['Preferences.update', { 'editor.diagnostics': true }]])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.update', { 'editor.diagnostics': true }]])
 })
 
 test('disableDiagnostics', async () => {
@@ -36,5 +36,5 @@ test('disableDiagnostics', async () => {
 
   await Settings.disableDiagnostics()
 
-  expect(mockRpc.invocations).toEqual([['Preferences.update', { 'editor.diagnostics': false }]])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.update', { 'editor.diagnostics': false }]])
 })

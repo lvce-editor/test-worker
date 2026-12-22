@@ -84,7 +84,7 @@ test('tryAutoFixWith returns early when there is no latest test item', async () 
   await tryAutoFixWith()
 
   restoreLocation()
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('tryAutoFixWith returns early for unsupported url scheme', async () => {
@@ -103,7 +103,7 @@ test('tryAutoFixWith returns early for unsupported url scheme', async () => {
   await tryAutoFixWith()
 
   restoreLocation()
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('tryAutoFixWith replaces shouldHavePayload and reruns test', async () => {
@@ -145,7 +145,7 @@ export const test = async ({ ChatDebug }) => {
   restoreLocation()
   expect(writtenUri).toBe(fileUrl)
   expect(writtenContent).toContain('await ChatDebug.shouldHavePayload({\n  actual: true\n})')
-  expect(TestInfoCache.last()).toEqual({
+  expect(TestInfoCache.last()).toStrictEqual({
     assetDir: 'memfs://assets',
     inProgress: false,
     platform: PlatformType.Remote,
@@ -153,8 +153,8 @@ export const test = async ({ ChatDebug }) => {
   })
   expect(AutoFixState.get()).toBeUndefined()
   expect(executeMock).toHaveBeenCalledTimes(1)
-  expect(executeMock.mock.calls[0]).toEqual([`${fileUrl}?time=999`, PlatformType.Remote, 'memfs://assets'])
-  expect(mockRpc.invocations).toEqual([
+  expect(executeMock.mock.calls[0]).toStrictEqual([`${fileUrl}?time=999`, PlatformType.Remote, 'memfs://assets'])
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.readFile', fileUrl],
     ['FileSystem.writeFile', fileUrl, writtenContent],
   ])
@@ -200,8 +200,8 @@ export const test = async ({ ChatDebug }) => {
   expect(writtenContent).toContain("input: 'def'")
   expect(writtenContent).not.toContain('ignored')
   expect(TestInfoCache.last().url).toBe(fileUrl)
-  expect(executeMock.mock.calls[0]).toEqual([`${fileUrl}?time=321`, PlatformType.Remote, 'memfs://assets'])
-  expect(mockRpc.invocations).toEqual([
+  expect(executeMock.mock.calls[0]).toStrictEqual([`${fileUrl}?time=321`, PlatformType.Remote, 'memfs://assets'])
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.readFile', fileUrl],
     ['FileSystem.writeFile', fileUrl, writtenContent],
   ])
@@ -286,8 +286,8 @@ export const test = async ({ ChatDebug }) => {
   expect(writtenContent).toBe(expectedContent)
   expect(executeMock).toHaveBeenCalledTimes(1)
   const expectedUrlPattern = new RegExp(`^${fileUrl.replaceAll(escapeRegex, '\\$&')}\\?time=\\d+$`)
-  expect(executeMock.mock.calls[0]).toEqual([expect.stringMatching(expectedUrlPattern), PlatformType.Remote, 'memfs://assets'])
-  expect(mockRpc.invocations).toEqual([
+  expect(executeMock.mock.calls[0]).toStrictEqual([expect.stringMatching(expectedUrlPattern), PlatformType.Remote, 'memfs://assets'])
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.readFile', fileUrl],
     ['FileSystem.writeFile', fileUrl, writtenContent],
   ])
@@ -401,8 +401,8 @@ export const test = async ({ ChatDebug }) => {
   expect(writtenContent).toContain("call_id: 'call_actual'")
   expect(executeMock).toHaveBeenCalledTimes(1)
   const expectedUrlPattern = new RegExp(`^${fileUrl.replaceAll(escapeRegex, '\\$&')}\\?time=\\d+$`)
-  expect(executeMock.mock.calls[0]).toEqual([expect.stringMatching(expectedUrlPattern), PlatformType.Remote, 'memfs://assets'])
-  expect(mockRpc.invocations).toEqual([
+  expect(executeMock.mock.calls[0]).toStrictEqual([expect.stringMatching(expectedUrlPattern), PlatformType.Remote, 'memfs://assets'])
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.readFile', fileUrl],
     ['FileSystem.writeFile', fileUrl, writtenContent],
   ])
@@ -423,7 +423,7 @@ test.each(['running test', 'no error', 'missing actual payload'])('tryAutoFixWit
 
   await tryAutoFixWith()
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(executeMock).not.toHaveBeenCalled()
   expect(AutoFixState.get()).toBe(originalError)
 })
@@ -441,7 +441,7 @@ test.each(['export const test = () => {}', 'await ChatDebug.shouldHavePayload(tr
     const originalError = AutoFixState.get()
     try {
       await tryAutoFixWith()
-      expect(mockRpc.invocations).toEqual([['FileSystem.readFile', fileUrl]])
+      expect(mockRpc.invocations).toStrictEqual([['FileSystem.readFile', fileUrl]])
       expect(executeMock).not.toHaveBeenCalled()
       expect(AutoFixState.get()).toBe(originalError)
     } finally {

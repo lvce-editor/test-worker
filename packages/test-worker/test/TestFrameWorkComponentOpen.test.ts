@@ -11,7 +11,7 @@ test('enableMemoryOpener', async () => {
     },
   })
   await Open.enableMemoryOpener()
-  expect(mockRpc.invocations).toEqual([['Open.enableMemoryOpener']])
+  expect(mockRpc.invocations).toStrictEqual([['Open.enableMemoryOpener']])
 })
 
 test('disableMemoryOpener', async () => {
@@ -21,7 +21,7 @@ test('disableMemoryOpener', async () => {
     },
   })
   await Open.disableMemoryOpener()
-  expect(mockRpc.invocations).toEqual([['Open.disableMemoryOpener']])
+  expect(mockRpc.invocations).toStrictEqual([['Open.disableMemoryOpener']])
 })
 
 test('shouldHaveUrl - string success', async () => {
@@ -31,7 +31,7 @@ test('shouldHaveUrl - string success', async () => {
     },
   })
   await Open.shouldHaveUrl('https://example.com')
-  expect(mockRpc.invocations).toEqual([['Open.readOpenedUrl']])
+  expect(mockRpc.invocations).toStrictEqual([['Open.readOpenedUrl']])
 })
 
 test('shouldHaveUrl - string error', async () => {
@@ -43,7 +43,7 @@ test('shouldHaveUrl - string error', async () => {
   await expect(Open.shouldHaveUrl('https://example.com')).rejects.toThrow(
     'expected opened url to be "https://example.com" but was "https://wrong.example.com"',
   )
-  expect(mockRpc.invocations).toEqual([['Open.readOpenedUrl']])
+  expect(mockRpc.invocations).toStrictEqual([['Open.readOpenedUrl']])
 })
 
 test('shouldHaveUrl - regex success', async () => {
@@ -53,7 +53,7 @@ test('shouldHaveUrl - regex success', async () => {
     },
   })
   await Open.shouldHaveUrl(openedUrlRegex)
-  expect(mockRpc.invocations).toEqual([['Open.readOpenedUrl']])
+  expect(mockRpc.invocations).toStrictEqual([['Open.readOpenedUrl']])
 })
 
 test('shouldHaveUrl - regex error', async () => {
@@ -65,5 +65,5 @@ test('shouldHaveUrl - regex error', async () => {
   await expect(Open.shouldHaveUrl(openedUrlRegex)).rejects.toThrow(
     'expected opened url to be "/https:\\/\\/example\\.com\\/path\\/\\d+/" but was "https://example.com/path/no-number"',
   )
-  expect(mockRpc.invocations).toEqual([['Open.readOpenedUrl']])
+  expect(mockRpc.invocations).toStrictEqual([['Open.readOpenedUrl']])
 })

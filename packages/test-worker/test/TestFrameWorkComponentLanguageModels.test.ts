@@ -11,7 +11,7 @@ test('open', async () => {
 
   await LanguageModels.open()
 
-  expect(mockRpc.invocations).toEqual([['Main.openUri', 'language-models:///1']])
+  expect(mockRpc.invocations).toStrictEqual([['Main.openUri', 'language-models:///1']])
 })
 
 test('handleFilterInput', async () => {
@@ -23,7 +23,7 @@ test('handleFilterInput', async () => {
 
   await LanguageModels.handleFilterInput('test')
 
-  expect(mockRpc.invocations).toEqual([['LanguageModels.handleFilterInput', 'test']])
+  expect(mockRpc.invocations).toStrictEqual([['LanguageModels.handleFilterInput', 'test']])
 })
 
 test('clearFilterInput', async () => {
@@ -35,7 +35,7 @@ test('clearFilterInput', async () => {
 
   await LanguageModels.clearFilterInput()
 
-  expect(mockRpc.invocations).toEqual([['LanguageModels.clearFilterInput']])
+  expect(mockRpc.invocations).toStrictEqual([['LanguageModels.clearFilterInput']])
 })
 
 test('addModel', async () => {
@@ -47,7 +47,7 @@ test('addModel', async () => {
 
   await LanguageModels.addModel()
 
-  expect(mockRpc.invocations).toEqual([['LanguageModels.addModel']])
+  expect(mockRpc.invocations).toStrictEqual([['LanguageModels.addModel']])
 })
 
 test('removeModel', async () => {
@@ -59,5 +59,5 @@ test('removeModel', async () => {
 
   await LanguageModels.removeModel('1')
 
-  expect(mockRpc.invocations).toEqual([['LanguageModels.removeModel', '1']])
+  expect(mockRpc.invocations).toStrictEqual([['LanguageModels.removeModel', '1']])
 })

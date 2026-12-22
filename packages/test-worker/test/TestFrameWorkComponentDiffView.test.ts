@@ -13,7 +13,7 @@ test('open', async () => {
 
   await DiffView.open('file:///left.txt', 'file:///right.txt')
 
-  expect(mockRpc.invocations).toEqual([['Main.openUri', 'diff://file:///left.txt<->file:///right.txt']])
+  expect(mockRpc.invocations).toStrictEqual([['Main.openUri', 'diff://file:///left.txt<->file:///right.txt']])
 })
 
 test('shouldHaveContentLeft', async () => {
@@ -25,7 +25,7 @@ test('shouldHaveContentLeft', async () => {
 
   await DiffView.shouldHaveContentLeft('left content')
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'TestFrameWork.checkSingleElementCondition',
       createLocator('.DiffEditorContentLeft')._parsed,
@@ -44,7 +44,7 @@ test('shouldHaveContentRight', async () => {
 
   await DiffView.shouldHaveContentRight('right content')
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'TestFrameWork.checkSingleElementCondition',
       createLocator('.DiffEditorContentRight')._parsed,
@@ -63,7 +63,7 @@ test('setDiffMode', async () => {
 
   await DiffView.setDiffMode('inline')
 
-  expect(mockRpc.invocations).toEqual([['DiffView.setDiffMode', 'inline']])
+  expect(mockRpc.invocations).toStrictEqual([['DiffView.setDiffMode', 'inline']])
 })
 
 test('toggleDiffMode', async () => {
@@ -75,7 +75,7 @@ test('toggleDiffMode', async () => {
 
   await DiffView.toggleDiffMode()
 
-  expect(mockRpc.invocations).toEqual([['DiffView.toggleDiffMode']])
+  expect(mockRpc.invocations).toStrictEqual([['DiffView.toggleDiffMode']])
 })
 
 test('setLayout', async () => {
@@ -87,7 +87,7 @@ test('setLayout', async () => {
 
   await DiffView.setLayout('vertical')
 
-  expect(mockRpc.invocations).toEqual([['DiffView.setLayout', 'vertical']])
+  expect(mockRpc.invocations).toStrictEqual([['DiffView.setLayout', 'vertical']])
 })
 
 test('setFontFamily', async () => {
@@ -99,7 +99,7 @@ test('setFontFamily', async () => {
 
   await DiffView.setFontFamily('monospace')
 
-  expect(mockRpc.invocations).toEqual([['DiffView.setFontFamily', 'monospace']])
+  expect(mockRpc.invocations).toStrictEqual([['DiffView.setFontFamily', 'monospace']])
 })
 
 test('setWordWrap', async () => {
@@ -111,7 +111,7 @@ test('setWordWrap', async () => {
 
   await DiffView.setWordWrap(true)
 
-  expect(mockRpc.invocations).toEqual([['DiffView.setWordWrap', true]])
+  expect(mockRpc.invocations).toStrictEqual([['DiffView.setWordWrap', true]])
 })
 
 test('toggleWhitespace', async () => {
@@ -123,7 +123,7 @@ test('toggleWhitespace', async () => {
 
   await DiffView.toggleWhitespace()
 
-  expect(mockRpc.invocations).toEqual([['DiffView.toggleWhitespace']])
+  expect(mockRpc.invocations).toStrictEqual([['DiffView.toggleWhitespace']])
 })
 
 test('handleWheel', async () => {
@@ -135,7 +135,7 @@ test('handleWheel', async () => {
 
   await DiffView.handleWheel(0, 100_000)
 
-  expect(mockRpc.invocations).toEqual([['DiffView.handleWheel', 0, 100_000]])
+  expect(mockRpc.invocations).toStrictEqual([['DiffView.handleWheel', 0, 100_000]])
 })
 
 test('handleResize', async () => {
@@ -147,7 +147,7 @@ test('handleResize', async () => {
 
   await DiffView.handleResize(420, 180)
 
-  expect(mockRpc.invocations).toEqual([['DiffView.handleResize', 420, 180]])
+  expect(mockRpc.invocations).toStrictEqual([['DiffView.handleResize', 420, 180]])
 })
 
 test('handleWorkspaceChange', async () => {
@@ -159,7 +159,7 @@ test('handleWorkspaceChange', async () => {
 
   await DiffView.handleWorkspaceChange()
 
-  expect(mockRpc.invocations).toEqual([['DiffView.handleWorkspaceChange']])
+  expect(mockRpc.invocations).toStrictEqual([['DiffView.handleWorkspaceChange']])
 })
 
 test('handleClickAt', async () => {
@@ -171,7 +171,7 @@ test('handleClickAt', async () => {
 
   await DiffView.handleClickAt(5, 6, 'target')
 
-  expect(mockRpc.invocations).toEqual([['DiffView.handleClickAt', 5, 6, 'target']])
+  expect(mockRpc.invocations).toStrictEqual([['DiffView.handleClickAt', 5, 6, 'target']])
 })
 
 test('handleSashPointerDown', async () => {
@@ -183,7 +183,7 @@ test('handleSashPointerDown', async () => {
 
   await DiffView.handleSashPointerDown(170, 0)
 
-  expect(mockRpc.invocations).toEqual([['DiffView.handleSashPointerDown', 170, 0]])
+  expect(mockRpc.invocations).toStrictEqual([['DiffView.handleSashPointerDown', 170, 0]])
 })
 
 test('handleSashPointerMove', async () => {
@@ -195,7 +195,7 @@ test('handleSashPointerMove', async () => {
 
   await DiffView.handleSashPointerMove(230, 0)
 
-  expect(mockRpc.invocations).toEqual([['DiffView.handleSashPointerMove', 230, 0]])
+  expect(mockRpc.invocations).toStrictEqual([['DiffView.handleSashPointerMove', 230, 0]])
 })
 
 test('handleSashPointerUp', async () => {
@@ -207,7 +207,7 @@ test('handleSashPointerUp', async () => {
 
   await DiffView.handleSashPointerUp(230, 0)
 
-  expect(mockRpc.invocations).toEqual([['DiffView.handleSashPointerUp', 230, 0]])
+  expect(mockRpc.invocations).toStrictEqual([['DiffView.handleSashPointerUp', 230, 0]])
 })
 
 test('handleScrollBarPointerDown', async () => {
@@ -219,7 +219,7 @@ test('handleScrollBarPointerDown', async () => {
 
   await DiffView.handleScrollBarPointerDown(20)
 
-  expect(mockRpc.invocations).toEqual([['DiffView.handleScrollBarPointerDown', 20]])
+  expect(mockRpc.invocations).toStrictEqual([['DiffView.handleScrollBarPointerDown', 20]])
 })
 
 test('handleScrollBarPointerMove', async () => {
@@ -231,7 +231,7 @@ test('handleScrollBarPointerMove', async () => {
 
   await DiffView.handleScrollBarPointerMove(400)
 
-  expect(mockRpc.invocations).toEqual([['DiffView.handleScrollBarPointerMove', 400]])
+  expect(mockRpc.invocations).toStrictEqual([['DiffView.handleScrollBarPointerMove', 400]])
 })
 
 test('handleScrollBarPointerUp', async () => {
@@ -243,7 +243,7 @@ test('handleScrollBarPointerUp', async () => {
 
   await DiffView.handleScrollBarPointerUp(400)
 
-  expect(mockRpc.invocations).toEqual([['DiffView.handleScrollBarPointerUp', 400]])
+  expect(mockRpc.invocations).toStrictEqual([['DiffView.handleScrollBarPointerUp', 400]])
 })
 
 test('setCursorPosition', async () => {
@@ -255,7 +255,7 @@ test('setCursorPosition', async () => {
 
   await DiffView.setCursorPosition(12, 4)
 
-  expect(mockRpc.invocations).toEqual([['DiffView.setCursorPosition', 12, 4]])
+  expect(mockRpc.invocations).toStrictEqual([['DiffView.setCursorPosition', 12, 4]])
 })
 
 test('handleInput', async () => {
@@ -267,5 +267,5 @@ test('handleInput', async () => {
 
   await DiffView.handleInput('hello')
 
-  expect(mockRpc.invocations).toEqual([['DiffView.handleInput', 'hello']])
+  expect(mockRpc.invocations).toStrictEqual([['DiffView.handleInput', 'hello']])
 })

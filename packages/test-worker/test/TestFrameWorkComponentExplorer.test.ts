@@ -11,7 +11,7 @@ test('handlePointerDown', async () => {
 
   await Explorer.handlePointerDown(0, 10, 20)
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handlePointerDown', 0, 10, 20]])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handlePointerDown', 0, 10, 20]])
 })
 
 test('handleResize', async () => {
@@ -25,7 +25,7 @@ test('handleResize', async () => {
 
   await Explorer.handleResize(dimensions)
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handleResize', dimensions]])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handleResize', dimensions]])
 })
 
 test('handleResize with coordinates', async () => {
@@ -39,7 +39,7 @@ test('handleResize with coordinates', async () => {
 
   await Explorer.handleResize(dimensions)
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handleResize', dimensions]])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handleResize', dimensions]])
 })
 
 test('openContextMenu', async () => {
@@ -51,7 +51,7 @@ test('openContextMenu', async () => {
 
   await Explorer.openContextMenu(5)
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handleContextMenuKeyboard', 5]])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handleContextMenuKeyboard', 5]])
 })
 
 test('handleDragLeave', async () => {
@@ -63,7 +63,7 @@ test('handleDragLeave', async () => {
 
   await Explorer.handleDragLeave()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handleDragLeave']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handleDragLeave']])
 })
 
 test('handleBlur', async () => {
@@ -75,7 +75,7 @@ test('handleBlur', async () => {
 
   await Explorer.handleBlur()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handleBlur']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handleBlur']])
 })
 
 test('handleEscape', async () => {
@@ -87,7 +87,7 @@ test('handleEscape', async () => {
 
   await Explorer.handleEscape()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handleEscape']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handleEscape']])
 })
 
 test('handleDropIndex', async () => {
@@ -110,7 +110,7 @@ test('handleDropIndex', async () => {
 
   await Explorer.handleDropIndex(fileHandles, paths, 2)
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handleDropIndex', fileHandles, paths, 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handleDropIndex', fileHandles, paths, 2]])
 })
 
 test('handleInputBlur', async () => {
@@ -122,7 +122,7 @@ test('handleInputBlur', async () => {
 
   await Explorer.handleInputBlur()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handleInputBlur']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handleInputBlur']])
 })
 
 test('focus', async () => {
@@ -134,7 +134,7 @@ test('focus', async () => {
 
   await Explorer.focus()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.focusIndex', -1]])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.focusIndex', -1]])
 })
 
 test('setDeltaY', async () => {
@@ -146,7 +146,7 @@ test('setDeltaY', async () => {
 
   await Explorer.setDeltaY(42)
 
-  expect(mockRpc.invocations).toEqual([['Explorer.setDeltaY', 42]])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.setDeltaY', 42]])
 })
 
 test('focusNext', async () => {
@@ -158,7 +158,7 @@ test('focusNext', async () => {
 
   await Explorer.focusNext()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.focusNext']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.focusNext']])
 })
 
 test('focusNone', async () => {
@@ -170,7 +170,7 @@ test('focusNone', async () => {
 
   await Explorer.focusNone()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.focusNone']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.focusNone']])
 })
 
 test('focusPrevious', async () => {
@@ -182,7 +182,7 @@ test('focusPrevious', async () => {
 
   await Explorer.focusPrevious()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.focusPrevious']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.focusPrevious']])
 })
 
 test('selectUp', async () => {
@@ -194,7 +194,7 @@ test('selectUp', async () => {
 
   await Explorer.selectUp()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.selectUp']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.selectUp']])
 })
 
 test('handleDragOverIndex', async () => {
@@ -206,7 +206,7 @@ test('handleDragOverIndex', async () => {
 
   await Explorer.handleDragOverIndex(3)
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handleDragOverIndex', 3]])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handleDragOverIndex', 3]])
 })
 
 test('selectDown', async () => {
@@ -218,7 +218,7 @@ test('selectDown', async () => {
 
   await Explorer.selectDown()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.selectDown']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.selectDown']])
 })
 
 test('refresh', async () => {
@@ -230,7 +230,7 @@ test('refresh', async () => {
 
   await Explorer.refresh()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.refresh']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.refresh']])
 })
 
 test('focusIndex', async () => {
@@ -242,7 +242,7 @@ test('focusIndex', async () => {
 
   await Explorer.focusIndex(7)
 
-  expect(mockRpc.invocations).toEqual([['Explorer.focusIndex', 7]])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.focusIndex', 7]])
 })
 
 test('clickCurrent', async () => {
@@ -254,7 +254,7 @@ test('clickCurrent', async () => {
 
   await Explorer.clickCurrent()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handleClickCurrent']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handleClickCurrent']])
 })
 
 test('handleArrowLeft', async () => {
@@ -266,7 +266,7 @@ test('handleArrowLeft', async () => {
 
   await Explorer.handleArrowLeft()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handleArrowLeft']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handleArrowLeft']])
 })
 
 test('handleArrowRight', async () => {
@@ -278,7 +278,7 @@ test('handleArrowRight', async () => {
 
   await Explorer.handleArrowRight()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handleArrowRight']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handleArrowRight']])
 })
 
 test('focusLast', async () => {
@@ -290,7 +290,7 @@ test('focusLast', async () => {
 
   await Explorer.focusLast()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.focusLast']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.focusLast']])
 })
 
 test('focusFirst', async () => {
@@ -302,7 +302,7 @@ test('focusFirst', async () => {
 
   await Explorer.focusFirst()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.focusFirst']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.focusFirst']])
 })
 
 test('removeDirent', async () => {
@@ -314,7 +314,7 @@ test('removeDirent', async () => {
 
   await Explorer.removeDirent()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.removeDirent']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.removeDirent']])
 })
 
 test('expandRecursively', async () => {
@@ -326,7 +326,7 @@ test('expandRecursively', async () => {
 
   await Explorer.expandRecursively()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.expandRecursively']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.expandRecursively']])
 })
 
 test('newFile', async () => {
@@ -338,7 +338,7 @@ test('newFile', async () => {
 
   await Explorer.newFile()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.newFile']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.newFile']])
 })
 
 test('newFolder', async () => {
@@ -350,7 +350,7 @@ test('newFolder', async () => {
 
   await Explorer.newFolder()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.newFolder']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.newFolder']])
 })
 
 test('copyPath', async () => {
@@ -362,7 +362,7 @@ test('copyPath', async () => {
 
   await Explorer.copyPath()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.copyPath']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.copyPath']])
 })
 
 test('copyRelativePath', async () => {
@@ -374,7 +374,7 @@ test('copyRelativePath', async () => {
 
   await Explorer.copyRelativePath()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.copyRelativePath']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.copyRelativePath']])
 })
 
 test('handleClick', async () => {
@@ -386,7 +386,7 @@ test('handleClick', async () => {
 
   await Explorer.handleClick(4)
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handleClick', 4]])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handleClick', 4]])
 })
 
 test('handleClickAt', async () => {
@@ -398,7 +398,7 @@ test('handleClickAt', async () => {
 
   await Explorer.handleClickAt(true, 1, false, true, 100, 200)
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handleClickAt', true, 1, false, true, 100, 200]])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handleClickAt', true, 1, false, true, 100, 200]])
 })
 
 test('handleClickOpenFolder', async () => {
@@ -410,7 +410,7 @@ test('handleClickOpenFolder', async () => {
 
   await Explorer.handleClickOpenFolder()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handleClickOpenFolder']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handleClickOpenFolder']])
 })
 
 test('handleDoubleClick', async () => {
@@ -422,7 +422,7 @@ test('handleDoubleClick', async () => {
 
   await Explorer.handleDoubleClick(100, 200)
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handleDoubleClick', 100, 200]])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handleDoubleClick', 100, 200]])
 })
 
 test('handleDrop', async () => {
@@ -434,7 +434,7 @@ test('handleDrop', async () => {
 
   await Explorer.handleDrop(150, 250, 42)
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handleDrop', 150, 250, 42]])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handleDrop', 150, 250, 42]])
 })
 
 test('handleKeyDown', async () => {
@@ -446,7 +446,7 @@ test('handleKeyDown', async () => {
 
   await Explorer.handleKeyDown(false, 'a')
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handleKeyDown', false, 'a']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handleKeyDown', false, 'a']])
 })
 
 test('rename', async () => {
@@ -458,7 +458,7 @@ test('rename', async () => {
 
   await Explorer.rename()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.renameDirent']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.renameDirent']])
 })
 
 test('selectAll', async () => {
@@ -470,7 +470,7 @@ test('selectAll', async () => {
 
   await Explorer.selectAll()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.selectAll']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.selectAll']])
 })
 
 test('renameDirent', async () => {
@@ -482,7 +482,7 @@ test('renameDirent', async () => {
 
   await Explorer.renameDirent()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.renameDirent']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.renameDirent']])
 })
 
 test('cancelEdit', async () => {
@@ -494,7 +494,7 @@ test('cancelEdit', async () => {
 
   await Explorer.cancelEdit()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.cancelEdit']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.cancelEdit']])
 })
 
 test('acceptEdit', async () => {
@@ -506,7 +506,7 @@ test('acceptEdit', async () => {
 
   await Explorer.acceptEdit()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.acceptEdit']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.acceptEdit']])
 })
 
 test('updateEditingValue', async () => {
@@ -518,7 +518,7 @@ test('updateEditingValue', async () => {
 
   await Explorer.updateEditingValue('new-file-name')
 
-  expect(mockRpc.invocations).toEqual([['Explorer.updateEditingValue', 'new-file-name']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.updateEditingValue', 'new-file-name']])
 })
 
 test('expandAll', async () => {
@@ -530,7 +530,7 @@ test('expandAll', async () => {
 
   await Explorer.expandAll()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.expandAll']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.expandAll']])
 })
 
 test('collapseAll', async () => {
@@ -542,7 +542,7 @@ test('collapseAll', async () => {
 
   await Explorer.collapseAll()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.collapseAll']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.collapseAll']])
 })
 
 test('handleDragOver', async () => {
@@ -554,7 +554,7 @@ test('handleDragOver', async () => {
 
   await Explorer.handleDragOver(120, 180)
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handleDragOver', 120, 180]])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handleDragOver', 120, 180]])
 })
 
 test('handleCut', async () => {
@@ -566,7 +566,7 @@ test('handleCut', async () => {
 
   await Explorer.handleCut()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handleCut']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handleCut']])
 })
 
 test('handleCopy', async () => {
@@ -578,7 +578,7 @@ test('handleCopy', async () => {
 
   await Explorer.handleCopy()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handleCopy']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handleCopy']])
 })
 
 test('handlePaste', async () => {
@@ -590,7 +590,7 @@ test('handlePaste', async () => {
 
   await Explorer.handlePaste()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.handlePaste']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handlePaste']])
 })
 
 test('selectIndices', async () => {
@@ -603,7 +603,7 @@ test('selectIndices', async () => {
   const indices = [0, 2, 4, 6]
   await Explorer.selectIndices(indices)
 
-  expect(mockRpc.invocations).toEqual([['Explorer.selectIndices', indices]])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.selectIndices', indices]])
 })
 
 test('toggleIndividualSelection', async () => {
@@ -615,7 +615,7 @@ test('toggleIndividualSelection', async () => {
 
   await Explorer.toggleIndividualSelection(8)
 
-  expect(mockRpc.invocations).toEqual([['Explorer.toggleIndividualSelection', 8]])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.toggleIndividualSelection', 8]])
 })
 
 test('restoreState', async () => {
@@ -634,7 +634,7 @@ test('restoreState', async () => {
 
   await Explorer.restoreState(savedState)
 
-  expect(mockRpc.invocations).toEqual([['Explorer.restoreState', savedState]])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.restoreState', savedState]])
 })
 
 test('restoreState without saved state', async () => {
@@ -646,7 +646,7 @@ test('restoreState without saved state', async () => {
 
   await Explorer.restoreState()
 
-  expect(mockRpc.invocations).toEqual([['Explorer.restoreState']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.restoreState']])
 })
 
 test('reveal', async () => {
@@ -658,7 +658,7 @@ test('reveal', async () => {
 
   await Explorer.reveal('/tmp/file.txt')
 
-  expect(mockRpc.invocations).toEqual([['Explorer.reveal', '/tmp/file.txt']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.reveal', '/tmp/file.txt']])
 })
 
 test('saveState', async () => {
@@ -678,5 +678,5 @@ test('saveState', async () => {
   const result = await Explorer.saveState()
 
   expect(result).toBe(savedState)
-  expect(mockRpc.invocations).toEqual([['Explorer.saveState']])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.saveState']])
 })

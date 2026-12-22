@@ -11,7 +11,7 @@ test('load', async () => {
 
   await Audio.load('https://example.com/sound.opus')
 
-  expect(mockRpc.invocations).toEqual([['Audio.load', 'https://example.com/sound.opus']])
+  expect(mockRpc.invocations).toStrictEqual([['Audio.load', 'https://example.com/sound.opus']])
 })
 
 test('play', async () => {
@@ -23,7 +23,7 @@ test('play', async () => {
 
   await Audio.play('https://example.com/sound.mp3')
 
-  expect(mockRpc.invocations).toEqual([['Audio.play', 'https://example.com/sound.mp3']])
+  expect(mockRpc.invocations).toStrictEqual([['Audio.play', 'https://example.com/sound.mp3']])
 })
 
 test('pause', async () => {
@@ -35,5 +35,5 @@ test('pause', async () => {
 
   await Audio.pause()
 
-  expect(mockRpc.invocations).toEqual([['Audio.pause']])
+  expect(mockRpc.invocations).toStrictEqual([['Audio.pause']])
 })

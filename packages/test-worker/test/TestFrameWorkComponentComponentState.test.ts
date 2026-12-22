@@ -11,7 +11,7 @@ test('getComponents', async () => {
   })
 
   await expect(ComponentState.getComponents()).resolves.toBe(components)
-  expect(mockRpc.invocations).toEqual([['ComponentState.getComponents']])
+  expect(mockRpc.invocations).toStrictEqual([['ComponentState.getComponents']])
 })
 
 test('getState', async () => {
@@ -23,7 +23,7 @@ test('getState', async () => {
   })
 
   await expect(ComponentState.getState(7)).resolves.toBe(state)
-  expect(mockRpc.invocations).toEqual([['ComponentState.getState', 7]])
+  expect(mockRpc.invocations).toStrictEqual([['ComponentState.getState', 7]])
 })
 
 test('setState', async () => {
@@ -35,7 +35,7 @@ test('setState', async () => {
   })
 
   await ComponentState.setState(7, state)
-  expect(mockRpc.invocations).toEqual([['ComponentState.setState', 7, state]])
+  expect(mockRpc.invocations).toStrictEqual([['ComponentState.setState', 7, state]])
 })
 
 test('getComponent returns the matching live component', async () => {
@@ -47,7 +47,7 @@ test('getComponent returns the matching live component', async () => {
   })
 
   await expect(ComponentState.getComponent('Explorer')).resolves.toBe(components[0])
-  expect(mockRpc.invocations).toEqual([['ComponentState.getComponents']])
+  expect(mockRpc.invocations).toStrictEqual([['ComponentState.getComponents']])
 })
 
 test('getComponent reports a missing component', async () => {
@@ -58,7 +58,7 @@ test('getComponent reports a missing component', async () => {
   })
 
   await expect(ComponentState.getComponent('Explorer')).rejects.toThrow('Expected component Explorer to exist but found []')
-  expect(mockRpc.invocations).toEqual([['ComponentState.getComponents']])
+  expect(mockRpc.invocations).toStrictEqual([['ComponentState.getComponents']])
 })
 
 test('handlePointerDown waits for the view command to finish rendering', async () => {
@@ -81,7 +81,7 @@ test('handlePointerDown waits for the view command to finish rendering', async (
 
   await started.promise
   expect(completed).toBe(false)
-  expect(mockRpc.invocations).toEqual([['ComponentState.getComponents'], ['Viewlet.executeViewletCommand', 9, 'handlePointerDown', 0, '0.25']])
+  expect(mockRpc.invocations).toStrictEqual([['ComponentState.getComponents'], ['Viewlet.executeViewletCommand', 9, 'handlePointerDown', 0, '0.25']])
   rendered.resolve()
   await action
   expect(completed).toBe(true)

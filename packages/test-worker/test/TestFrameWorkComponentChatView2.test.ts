@@ -11,7 +11,7 @@ test('show opens ChatView2 through its extension command', async () => {
 
   await ChatView2.show()
 
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'chat2.show']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'chat2.show']])
 })
 
 test('submit forwards the ChatView2 extension command', async () => {
@@ -23,7 +23,7 @@ test('submit forwards the ChatView2 extension command', async () => {
 
   await ChatView2.submit()
 
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'chat2.submit']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'chat2.submit']])
 })
 
 test('typeComposer types into the ChatView2 composer', async () => {
@@ -35,7 +35,7 @@ test('typeComposer types into the ChatView2 composer', async () => {
 
   await ChatView2.typeComposer('Inspect the workspace')
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TestFrameWork.performAction', expect.objectContaining({ _selector: 'textarea[name="composer"]' }), 'type', { text: 'Inspect the workspace' }],
   ])
 })
@@ -49,7 +49,7 @@ test('expandActivity clicks the ChatView2 activity toggle', async () => {
 
   await ChatView2.expandActivity()
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'TestFrameWork.performAction',
       expect.objectContaining({ _selector: 'button[name="toggle-activity"]' }),
@@ -68,5 +68,5 @@ test('show propagates asynchronous extension command failures', async () => {
   })
 
   await expect(ChatView2.show()).rejects.toThrow(error)
-  expect(mockRpc.invocations).toEqual([['Extensions.executeCommand', 'chat2.show']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'chat2.show']])
 })

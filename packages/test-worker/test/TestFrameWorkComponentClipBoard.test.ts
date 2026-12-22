@@ -26,7 +26,7 @@ test('readNativeFiles', async () => {
     },
   })
   await ClipBoard.readNativeFiles()
-  expect(mockRpc.invocations).toEqual([['ClipBoard.readNativeFiles']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.readNativeFiles']])
 })
 
 test('writeNativeFiles', async () => {
@@ -46,7 +46,7 @@ test('writeNativeFiles', async () => {
   })
   const uris = ['file:///a', 'file:///b']
   await ClipBoard.writeNativeFiles(uris)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeNativeFiles', uris]])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeNativeFiles', uris]])
 })
 
 test('enableMemoryClipBoard', async () => {
@@ -65,7 +65,7 @@ test('enableMemoryClipBoard', async () => {
     },
   })
   await ClipBoard.enableMemoryClipBoard()
-  expect(mockRpc.invocations).toEqual([['ClipBoard.enableMemoryClipBoard']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.enableMemoryClipBoard']])
   expect(MemoryClipBoardState.isEnabled()).toBe(true)
 })
 
@@ -86,7 +86,7 @@ test('disableMemoryClipBoard', async () => {
   })
   MemoryClipBoardState.setEnabled(true)
   await ClipBoard.disableMemoryClipBoard()
-  expect(mockRpc.invocations).toEqual([['ClipBoard.disableMemoryClipBoard']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.disableMemoryClipBoard']])
   expect(MemoryClipBoardState.isEnabled()).toBe(false)
 })
 
@@ -103,7 +103,7 @@ test.each([
     },
   })
   await ClipBoard.shouldHaveText(expected)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.readMemoryText']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.readMemoryText']])
 })
 
 test('shouldHaveText - wrong', async () => {
@@ -113,7 +113,7 @@ test('shouldHaveText - wrong', async () => {
     },
   })
   await expect(ClipBoard.shouldHaveText('hello')).rejects.toThrow('expected clipboard to have text "hello" but was "world"')
-  expect(mockRpc.invocations).toEqual([['ClipBoard.readMemoryText']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.readMemoryText']])
 })
 
 test('shouldHaveImage - correct', async () => {
@@ -130,7 +130,7 @@ test('shouldHaveImage - correct', async () => {
 
   await ClipBoard.shouldHaveImage(expectedUri)
 
-  expect(mockRpc.invocations).toEqual([['ClipBoard.readMemoryImage'], ['FileSystem.getBlob', expectedUri]])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.readMemoryImage'], ['FileSystem.getBlob', expectedUri]])
 })
 
 test('shouldHaveImage - no image', async () => {
@@ -160,7 +160,7 @@ test('shouldHaveImage - no image', async () => {
     jest.useRealTimers()
   }
   expect(mockRpc.invocations).toHaveLength(100)
-  expect(mockRpc.invocations).toEqual(Array.from({ length: 100 }, () => ['ClipBoard.readMemoryImage']))
+  expect(mockRpc.invocations).toStrictEqual(Array.from({ length: 100 }, () => ['ClipBoard.readMemoryImage']))
 })
 
 test('shouldHaveImage - waits for image', async () => {
@@ -186,7 +186,7 @@ test('shouldHaveImage - waits for image', async () => {
     jest.useRealTimers()
   }
 
-  expect(mockRpc.invocations).toEqual([['ClipBoard.readMemoryImage'], ['ClipBoard.readMemoryImage'], ['FileSystem.getBlob', expectedUri]])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.readMemoryImage'], ['ClipBoard.readMemoryImage'], ['FileSystem.getBlob', expectedUri]])
 })
 
 test('shouldHaveImage - expected image cannot be read', async () => {
@@ -202,7 +202,7 @@ test('shouldHaveImage - expected image cannot be read', async () => {
   })
 
   await expect(ClipBoard.shouldHaveImage(expectedUri)).rejects.toThrow(`expected image "${expectedUri}" could not be read`)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.readMemoryImage'], ['FileSystem.getBlob', expectedUri]])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.readMemoryImage'], ['FileSystem.getBlob', expectedUri]])
 })
 
 test('shouldHaveImage - different contents', async () => {
@@ -219,7 +219,7 @@ test('shouldHaveImage - different contents', async () => {
   await expect(ClipBoard.shouldHaveImage(expectedUri)).rejects.toThrow(
     `expected clipboard image to match "${expectedUri}" but contents differed at byte 1 (expected 3 bytes, got 3)`,
   )
-  expect(mockRpc.invocations).toEqual([['ClipBoard.readMemoryImage'], ['FileSystem.getBlob', expectedUri]])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.readMemoryImage'], ['FileSystem.getBlob', expectedUri]])
 })
 
 test('shouldHaveImage - different sizes', async () => {
@@ -236,7 +236,7 @@ test('shouldHaveImage - different sizes', async () => {
   await expect(ClipBoard.shouldHaveImage(expectedUri)).rejects.toThrow(
     `expected clipboard image to match "${expectedUri}" but contents differed at byte 2 (expected 3 bytes, got 2)`,
   )
-  expect(mockRpc.invocations).toEqual([['ClipBoard.readMemoryImage'], ['FileSystem.getBlob', expectedUri]])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.readMemoryImage'], ['FileSystem.getBlob', expectedUri]])
 })
 
 test('shouldHaveText - regex error', async () => {
@@ -246,7 +246,7 @@ test('shouldHaveText - regex error', async () => {
     },
   })
   await expect(ClipBoard.shouldHaveText(helloNumberRegex)).rejects.toThrow('expected clipboard to have text "/Hello\\D+\\d+/" but was "Hello World"')
-  expect(mockRpc.invocations).toEqual([['ClipBoard.readMemoryText']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.readMemoryText']])
 })
 
 test('writeText', async () => {
@@ -257,5 +257,5 @@ test('writeText', async () => {
   })
   const text = 'test content'
   await ClipBoard.writeText(text)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', text]])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', text]])
 })

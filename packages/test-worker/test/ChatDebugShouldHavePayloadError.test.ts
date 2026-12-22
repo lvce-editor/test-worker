@@ -9,6 +9,6 @@ test('ChatDebugShouldHavePayloadError falls back to default message when cause m
   expect(error.message).toBe('ChatDebug.shouldHavePayload assertion failed')
   expect(error.name).toBe('ChatDebugShouldHavePayloadError')
   expect(error.code).toBe('chat-debug.should-have-payload')
-  expect(error.expectedPayload).toEqual({ expected: true })
-  expect(error.actualPayload).toEqual({ actual: true })
+  expect(error.expectedPayload).toStrictEqual({ expected: true })
+  expect(error.actualPayload).toStrictEqual({ actual: true })
 })

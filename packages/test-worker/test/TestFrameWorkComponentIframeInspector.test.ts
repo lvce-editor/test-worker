@@ -9,7 +9,7 @@ test('selectIndex', async () => {
     },
   })
   await IframeInspector.selectIndex(2)
-  expect(mockRpc.invocations).toEqual([['IframeInspector.selectIndex', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['IframeInspector.selectIndex', 2]])
 })
 
 test('focus navigation methods', async () => {
@@ -31,7 +31,7 @@ test('focus navigation methods', async () => {
   await IframeInspector.focusPrevious()
   await IframeInspector.focusFirst()
   await IframeInspector.focusLast()
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['IframeInspector.focusNext'],
     ['IframeInspector.focusPrevious'],
     ['IframeInspector.focusFirst'],

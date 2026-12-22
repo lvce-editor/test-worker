@@ -21,7 +21,7 @@ test('printTestError prints prepared error', async () => {
   const error = new Error('boom')
   await PrintTestError.printTestError(error)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Errors.prepare',
       error,
@@ -50,7 +50,7 @@ test('printTestError falls back to original error when preparing fails', async (
   const error = new Error('boom')
   await PrintTestError.printTestError(error)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Errors.prepare',
       error,

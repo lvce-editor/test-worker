@@ -3,7 +3,7 @@ import { CssParsingError } from '../src/parts/CssParsingError/CssParsingError.ts
 import { parseCssSelector } from '../src/parts/ParseCssSelector/ParseCssSelector.ts'
 
 test('parseCssSelector: parses text selector', () => {
-  expect(parseCssSelector('text=Save')).toEqual([
+  expect(parseCssSelector('text=Save')).toStrictEqual([
     {
       text: 'Save',
       type: 2,
@@ -12,7 +12,7 @@ test('parseCssSelector: parses text selector', () => {
 })
 
 test('parseCssSelector: parses css selector by class', () => {
-  expect(parseCssSelector('.button')).toEqual([
+  expect(parseCssSelector('.button')).toStrictEqual([
     {
       selector: '.button',
       type: 1,
@@ -21,7 +21,7 @@ test('parseCssSelector: parses css selector by class', () => {
 })
 
 test('parseCssSelector: parses css selector by html element', () => {
-  expect(parseCssSelector('button')).toEqual([
+  expect(parseCssSelector('button')).toStrictEqual([
     {
       selector: 'button',
       type: 1,
@@ -30,7 +30,7 @@ test('parseCssSelector: parses css selector by html element', () => {
 })
 
 test('parseCssSelector: parses chained css selector', () => {
-  expect(parseCssSelector('button:nth-of-type(3) span')).toEqual([
+  expect(parseCssSelector('button:nth-of-type(3) span')).toStrictEqual([
     {
       selector: 'button:nth-of-type(3) span',
       type: 1,
@@ -39,7 +39,7 @@ test('parseCssSelector: parses chained css selector', () => {
 })
 
 test('parseCssSelector: parses attribute selector', () => {
-  expect(parseCssSelector('[aria-label="Save"]')).toEqual([
+  expect(parseCssSelector('[aria-label="Save"]')).toStrictEqual([
     {
       selector: '[aria-label="Save"]',
       type: 1,
@@ -48,7 +48,7 @@ test('parseCssSelector: parses attribute selector', () => {
 })
 
 test('parseCssSelector: parses pseudo selector', () => {
-  expect(parseCssSelector(':root')).toEqual([
+  expect(parseCssSelector(':root')).toStrictEqual([
     {
       selector: ':root',
       type: 1,
@@ -57,7 +57,7 @@ test('parseCssSelector: parses pseudo selector', () => {
 })
 
 test('parseCssSelector: parses css selector with text filter', () => {
-  expect(parseCssSelector('.button text=Save')).toEqual([
+  expect(parseCssSelector('.button text=Save')).toStrictEqual([
     {
       selector: '.button',
       type: 1,

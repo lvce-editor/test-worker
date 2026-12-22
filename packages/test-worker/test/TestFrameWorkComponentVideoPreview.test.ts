@@ -18,7 +18,7 @@ test('waitForMediaPreviewReady resolves when media is ready', async () => {
   const media = createLocator('.VideoElement')
   await VideoPreview.waitForMediaPreviewReady(media)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TestFrameWork.checkSingleElementCondition', media._parsed, ConditionType.ToHaveJSProperty, { key: 'readyState', value: 4 }],
   ])
 })
@@ -40,19 +40,19 @@ test('waitForMediaPreviewReady retries until media is ready', async () => {
   await Promise.all([VideoPreview.waitForMediaPreviewReady(media), jest.advanceTimersByTimeAsync(100)])
 
   expect(mockRpc.invocations).toHaveLength(3)
-  expect(mockRpc.invocations[0]).toEqual([
+  expect(mockRpc.invocations[0]).toStrictEqual([
     'TestFrameWork.checkSingleElementCondition',
     media._parsed,
     ConditionType.ToHaveJSProperty,
     { key: 'readyState', value: 4 },
   ])
-  expect(mockRpc.invocations[1]).toEqual([
+  expect(mockRpc.invocations[1]).toStrictEqual([
     'TestFrameWork.checkConditionError',
     ConditionType.ToHaveJSProperty,
     media._parsed,
     { key: 'readyState', value: 4 },
   ])
-  expect(mockRpc.invocations[2]).toEqual([
+  expect(mockRpc.invocations[2]).toStrictEqual([
     'TestFrameWork.checkSingleElementCondition',
     media._parsed,
     ConditionType.ToHaveJSProperty,

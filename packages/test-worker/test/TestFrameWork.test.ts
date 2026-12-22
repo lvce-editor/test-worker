@@ -15,7 +15,7 @@ test('registers named pending test', async () => {
 
   const pendingTests = TestState.getTests()
   expect(pendingTests).toHaveLength(1)
-  expect(pendingTests[0]).toEqual({
+  expect(pendingTests[0]).toStrictEqual({
     fn: pendingTestFn,
     name: 'sample',
   })
@@ -31,5 +31,5 @@ test('skipTest shows skip overlay', async () => {
 
   await TestFrameWork.skipTest('case-1')
 
-  expect(mockRpc.invocations).toEqual([['TestFrameWork.showOverlay', 'skip', 'yellow', 'test skipped case-1']])
+  expect(mockRpc.invocations).toStrictEqual([['TestFrameWork.showOverlay', 'skip', 'yellow', 'test skipped case-1']])
 })

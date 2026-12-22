@@ -2,7 +2,7 @@ import { expect, test } from '@jest/globals'
 import { findShouldHavePayloadMatches } from '../src/parts/TryAutoFixFindShouldHavePayloadMatches/TryAutoFixFindShouldHavePayloadMatches.ts'
 
 test('findShouldHavePayloadMatches returns an empty array when there are no matches', () => {
-  expect(findShouldHavePayloadMatches('await ChatDebug.shouldBeVisible()')).toEqual([])
+  expect(findShouldHavePayloadMatches('await ChatDebug.shouldBeVisible()')).toStrictEqual([])
 })
 
 test('findShouldHavePayloadMatches returns argument and source range for a match', () => {
@@ -10,7 +10,7 @@ test('findShouldHavePayloadMatches returns argument and source range for a match
 
   const matches = findShouldHavePayloadMatches(value)
 
-  expect(matches).toEqual([
+  expect(matches).toStrictEqual([
     {
       argument: '{ value: true }',
       index: value.indexOf('shouldHavePayload('),
@@ -27,7 +27,7 @@ await ChatDebug.shouldHavePayload({ id: 'second' })
 
   const matches = findShouldHavePayloadMatches(value)
 
-  expect(matches.map((match) => match.argument)).toEqual(["{ id: 'first' }", "{ id: 'second' }"])
+  expect(matches.map((match) => match.argument)).toStrictEqual(["{ id: 'first' }", "{ id: 'second' }"])
 })
 
 test('findShouldHavePayloadMatches stops when a match has no closing parenthesis', () => {
@@ -38,7 +38,7 @@ await ChatDebug.shouldHavePayload({ id: 'second' })
 
   const matches = findShouldHavePayloadMatches(value)
 
-  expect(matches).toEqual([])
+  expect(matches).toStrictEqual([])
 })
 
 test('findShouldHavePayloadMatches ignores closing parentheses inside strings', () => {
@@ -46,7 +46,7 @@ test('findShouldHavePayloadMatches ignores closing parentheses inside strings', 
 
   const matches = findShouldHavePayloadMatches(value)
 
-  expect(matches).toEqual([
+  expect(matches).toStrictEqual([
     {
       argument: "{ text: 'value ) still open' }",
       index: value.indexOf('shouldHavePayload('),

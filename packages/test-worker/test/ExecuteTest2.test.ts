@@ -141,7 +141,7 @@ test('executeTest2 with globals passed to test function', async () => {
 
   expect(result.name).toBe('globals-test')
   expect(result.error).toBeUndefined()
-  expect(receivedGlobals).toEqual(globals)
+  expect(receivedGlobals).toStrictEqual(globals)
   expect(result.type).toBe(TestType.Pass)
 })
 
@@ -155,7 +155,7 @@ test('executeTest2 adds autofix action for chat debug shouldHavePayload failures
   const result = await ExecuteTest2.executeTest2('autofix-test', testFunction, globals, timestampGenerator8)
 
   expect(result.type).toBe(TestType.Fail)
-  expect(result.autoFixError).toEqual({
+  expect(result.autoFixError).toStrictEqual({
     actualPayload: {
       actual: true,
     },
@@ -164,7 +164,7 @@ test('executeTest2 adds autofix action for chat debug shouldHavePayload failures
       expected: true,
     },
   })
-  expect(result.overlayActions).toEqual([
+  expect(result.overlayActions).toStrictEqual([
     {
       command: 'Test.tryAutoFix',
       id: 'chat-debug-should-have-payload-autofix',
@@ -185,7 +185,7 @@ test('executeTest2 disables the memory clipboard after a successful test', async
   const result = await ExecuteTest2.executeTest2('memory-clipboard-test', enableMemoryClipBoard, {}, timestampGenerator1)
 
   expect(result.type).toBe(TestType.Pass)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.enableMemoryClipBoard'], ['ClipBoard.disableMemoryClipBoard']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.enableMemoryClipBoard'], ['ClipBoard.disableMemoryClipBoard']])
 })
 
 test('executeTest2 disables the memory clipboard after a failing test', async () => {
@@ -207,7 +207,7 @@ test('executeTest2 disables the memory clipboard after a failing test', async ()
 
   expect(result.error).toBe(testError)
   expect(result.type).toBe(TestType.Fail)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.enableMemoryClipBoard'], ['ClipBoard.disableMemoryClipBoard']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.enableMemoryClipBoard'], ['ClipBoard.disableMemoryClipBoard']])
 })
 
 test('executeTest2 does not disable the memory clipboard twice', async () => {
@@ -222,5 +222,5 @@ test('executeTest2 does not disable the memory clipboard twice', async () => {
   const result = await ExecuteTest2.executeTest2('manual-memory-clipboard-cleanup-test', enableAndDisableMemoryClipBoard, {}, timestampGenerator1)
 
   expect(result.type).toBe(TestType.Pass)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.enableMemoryClipBoard'], ['ClipBoard.disableMemoryClipBoard']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.enableMemoryClipBoard'], ['ClipBoard.disableMemoryClipBoard']])
 })

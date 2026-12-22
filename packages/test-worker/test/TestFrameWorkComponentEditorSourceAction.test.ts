@@ -9,7 +9,7 @@ test('selectIndex', async () => {
     },
   })
   await EditorSourceAction.selectIndex(3)
-  expect(mockRpc.invocations).toEqual([['EditorSourceAction.selectIndex', 3]])
+  expect(mockRpc.invocations).toStrictEqual([['EditorSourceAction.selectIndex', 3]])
 })
 
 test('selectItem', async () => {
@@ -19,7 +19,7 @@ test('selectItem', async () => {
     },
   })
   await EditorSourceAction.selectItem('Organize Imports')
-  expect(mockRpc.invocations).toEqual([['EditorSourceAction.selectItem', 'Organize Imports']])
+  expect(mockRpc.invocations).toStrictEqual([['EditorSourceAction.selectItem', 'Organize Imports']])
 })
 
 test('selectItem propagates errors', async () => {
@@ -29,7 +29,7 @@ test('selectItem propagates errors', async () => {
     },
   })
   await expect(EditorSourceAction.selectItem('Organize Imports')).rejects.toThrow('source action failed')
-  expect(mockRpc.invocations).toEqual([['EditorSourceAction.selectItem', 'Organize Imports']])
+  expect(mockRpc.invocations).toStrictEqual([['EditorSourceAction.selectItem', 'Organize Imports']])
 })
 
 test('selectCurrentIndex', async () => {
@@ -39,5 +39,5 @@ test('selectCurrentIndex', async () => {
     },
   })
   await EditorSourceAction.selectCurrentIndex()
-  expect(mockRpc.invocations).toEqual([['EditorSourceAction.selectCurrentIndex']])
+  expect(mockRpc.invocations).toStrictEqual([['EditorSourceAction.selectCurrentIndex']])
 })

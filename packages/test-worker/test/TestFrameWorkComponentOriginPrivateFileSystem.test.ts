@@ -45,7 +45,7 @@ test('create returns root and disposes only entries created through it', async (
     await opfs.getDirectoryHandle('existing-folder')
     await opfs[Symbol.asyncDispose]()
     await opfs[Symbol.asyncDispose]()
-    expect(new Set(removed)).toEqual(new Set(['created-folder', 'created.txt']))
+    expect(new Set(removed)).toStrictEqual(new Set(['created-folder', 'created.txt']))
   })
 })
 

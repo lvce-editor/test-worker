@@ -17,7 +17,7 @@ test('locatorInvoke: with WebViewState', async () => {
 
   const result = await LocatorInvoke.locatorInvoke(locator, 'TestFrameWork.performAction', locator, 'click', 1)
   expect(result).toBe('ok')
-  expect(mockRpc.invocations).toEqual([['TestFrameWork.performAction', locator, 'click', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['TestFrameWork.performAction', locator, 'click', 1]])
 })
 
 test('locatorInvoke: with RendererWorker', async () => {
@@ -30,7 +30,7 @@ test('locatorInvoke: with RendererWorker', async () => {
 
   const result = await LocatorInvoke.locatorInvoke(locator, 'TestFrameWork.performAction', locator, 'hover', 2)
   expect(result).toBe('ok')
-  expect(mockRpc.invocations).toEqual([['TestFrameWork.performAction', locator, 'hover', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['TestFrameWork.performAction', locator, 'hover', 2]])
 })
 
 test('locatorInvoke: asserts', async () => {

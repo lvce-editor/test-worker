@@ -10,7 +10,7 @@ test('close', async () => {
   })
 
   await Panel.close()
-  expect(mockRpc.invocations).toEqual([['Panel.handleClickClose']])
+  expect(mockRpc.invocations).toStrictEqual([['Panel.handleClickClose']])
 })
 
 test('hide', async () => {
@@ -21,7 +21,7 @@ test('hide', async () => {
   })
 
   await Panel.hide()
-  expect(mockRpc.invocations).toEqual([['Layout.hidePanel']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.hidePanel']])
 })
 
 test('open', async () => {
@@ -32,7 +32,7 @@ test('open', async () => {
   })
 
   await Panel.open('test-panel')
-  expect(mockRpc.invocations).toEqual([['Layout.showPanel', 'test-panel']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.showPanel', 'test-panel']])
 })
 
 test('openProblems', async () => {
@@ -46,7 +46,7 @@ test('openProblems', async () => {
   })
 
   await Panel.openProblems()
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Layout.showPanel', 'Problems'],
     ['Panel.selectIndex', 0],
   ])
@@ -60,7 +60,7 @@ test('select', async () => {
   })
 
   await Panel.select('Output')
-  expect(mockRpc.invocations).toEqual([['Panel.selectName', 'Output']])
+  expect(mockRpc.invocations).toStrictEqual([['Panel.selectName', 'Output']])
 })
 
 test('selectIndex', async () => {
@@ -71,7 +71,7 @@ test('selectIndex', async () => {
   })
 
   await Panel.selectIndex(2)
-  expect(mockRpc.invocations).toEqual([['Panel.selectIndex', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Panel.selectIndex', 2]])
 })
 
 test('selectIndexRaw', async () => {
@@ -82,7 +82,7 @@ test('selectIndexRaw', async () => {
   })
 
   await Panel.selectIndexRaw('2')
-  expect(mockRpc.invocations).toEqual([['Panel.selectIndexRaw', '2']])
+  expect(mockRpc.invocations).toStrictEqual([['Panel.selectIndexRaw', '2']])
 })
 
 test('toggleView', async () => {
@@ -93,7 +93,7 @@ test('toggleView', async () => {
   })
 
   await Panel.toggleView('Output')
-  expect(mockRpc.invocations).toEqual([['Panel.toggleView', 'Output']])
+  expect(mockRpc.invocations).toStrictEqual([['Panel.toggleView', 'Output']])
 })
 
 test('maximize', async () => {
@@ -104,7 +104,7 @@ test('maximize', async () => {
   })
 
   await Panel.maximize()
-  expect(mockRpc.invocations).toEqual([['Layout.maximizePanel']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.maximizePanel']])
 })
 
 test('unmaximize', async () => {
@@ -115,5 +115,5 @@ test('unmaximize', async () => {
   })
 
   await Panel.unmaximize()
-  expect(mockRpc.invocations).toEqual([['Layout.unmaximizePanel']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.unmaximizePanel']])
 })
