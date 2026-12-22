@@ -12,7 +12,7 @@ test('setCursor', async () => {
   })
 
   await Editor.setCursor(1, 2)
-  expect(mockRpc.invocations).toEqual([['Editor.cursorSet', 1, 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.cursorSet', 1, 2]])
 })
 
 test('handleFocus', async () => {
@@ -23,7 +23,7 @@ test('handleFocus', async () => {
   })
 
   await Editor.handleFocus()
-  expect(mockRpc.invocations).toEqual([['Editor.handleFocus']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.handleFocus']])
 })
 
 test('handleBlur', async () => {
@@ -34,7 +34,7 @@ test('handleBlur', async () => {
   })
 
   await Editor.handleBlur()
-  expect(mockRpc.invocations).toEqual([['Editor.handleBlur']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.handleBlur']])
 })
 
 test('cancelSelection', async () => {
@@ -45,7 +45,7 @@ test('cancelSelection', async () => {
   })
 
   await Editor.cancelSelection()
-  expect(mockRpc.invocations).toEqual([['Editor.cancelSelection']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.cancelSelection']])
 })
 
 test('openCompletion', async () => {
@@ -56,7 +56,7 @@ test('openCompletion', async () => {
   })
 
   await Editor.openCompletion()
-  expect(mockRpc.invocations).toEqual([['Editor.openCompletion']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.openCompletion']])
 })
 
 test('closeCompletion', async () => {
@@ -67,7 +67,7 @@ test('closeCompletion', async () => {
   })
 
   await Editor.closeCompletion()
-  expect(mockRpc.invocations).toEqual([['EditorCompletion.close']])
+  expect(mockRpc.invocations).toStrictEqual([['EditorCompletion.close']])
 })
 
 test('openEditorContextMenu', async () => {
@@ -78,7 +78,7 @@ test('openEditorContextMenu', async () => {
   })
 
   await Editor.openEditorContextMenu()
-  expect(mockRpc.invocations).toEqual([['Editor.handleContextMenu', 0, 0]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.handleContextMenu', 0, 0]])
 })
 
 test('invokeTabCompletion', async () => {
@@ -89,7 +89,7 @@ test('invokeTabCompletion', async () => {
   })
 
   await Editor.invokeTabCompletion()
-  expect(mockRpc.invocations).toEqual([['Editor.tabCompletion']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.tabCompletion']])
 })
 
 test('invokeBraceCompletion', async () => {
@@ -100,7 +100,7 @@ test('invokeBraceCompletion', async () => {
   })
 
   await Editor.invokeBraceCompletion('text')
-  expect(mockRpc.invocations).toEqual([['Editor.braceCompletion', 'text']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.braceCompletion', 'text']])
 })
 
 test('cursorCharacterRight', async () => {
@@ -111,7 +111,7 @@ test('cursorCharacterRight', async () => {
   })
 
   await Editor.cursorCharacterRight()
-  expect(mockRpc.invocations).toEqual([['Editor.cursorCharacterRight']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.cursorCharacterRight']])
 })
 
 test('cursorCharacterLeft', async () => {
@@ -122,7 +122,7 @@ test('cursorCharacterLeft', async () => {
   })
 
   await Editor.cursorCharacterLeft()
-  expect(mockRpc.invocations).toEqual([['Editor.cursorCharacterLeft']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.cursorCharacterLeft']])
 })
 
 test('copyLineDown', async () => {
@@ -133,7 +133,7 @@ test('copyLineDown', async () => {
   })
 
   await Editor.copyLineDown()
-  expect(mockRpc.invocations).toEqual([['Editor.copyLineDown']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.copyLineDown']])
 })
 
 test('cursorDown', async () => {
@@ -144,7 +144,7 @@ test('cursorDown', async () => {
   })
 
   await Editor.cursorDown()
-  expect(mockRpc.invocations).toEqual([['Editor.cursorDown']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.cursorDown']])
 })
 
 test('selectDown', async () => {
@@ -155,7 +155,7 @@ test('selectDown', async () => {
   })
 
   await Editor.selectDown()
-  expect(mockRpc.invocations).toEqual([['Editor.selectDown']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.selectDown']])
 })
 
 test('selectLine', async () => {
@@ -166,7 +166,7 @@ test('selectLine', async () => {
   })
 
   await Editor.selectLine()
-  expect(mockRpc.invocations).toEqual([['Editor.selectLine']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.selectLine']])
 })
 
 test('selectAllLeft', async () => {
@@ -177,7 +177,7 @@ test('selectAllLeft', async () => {
   })
 
   await Editor.selectAllLeft()
-  expect(mockRpc.invocations).toEqual([['Editor.selectAllLeft']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.selectAllLeft']])
 })
 
 test('selectionGrow', async () => {
@@ -188,7 +188,7 @@ test('selectionGrow', async () => {
   })
 
   await Editor.selectionGrow()
-  expect(mockRpc.invocations).toEqual([['Editor.selectionGrow']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.selectionGrow']])
 })
 
 test('selectionShrink', async () => {
@@ -199,7 +199,7 @@ test('selectionShrink', async () => {
   })
 
   await Editor.selectionShrink()
-  expect(mockRpc.invocations).toEqual([['Editor.selectionShrink']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.selectionShrink']])
 })
 
 test('selectAllRight', async () => {
@@ -210,7 +210,7 @@ test('selectAllRight', async () => {
   })
 
   await Editor.selectAllRight()
-  expect(mockRpc.invocations).toEqual([['Editor.selectAllRight']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.selectAllRight']])
 })
 
 test('selectAllOccurrences', async () => {
@@ -221,7 +221,7 @@ test('selectAllOccurrences', async () => {
   })
 
   await Editor.selectAllOccurrences()
-  expect(mockRpc.invocations).toEqual([['Editor.selectAllOccurrences']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.selectAllOccurrences']])
 })
 
 test('selectUp', async () => {
@@ -232,7 +232,7 @@ test('selectUp', async () => {
   })
 
   await Editor.selectUp()
-  expect(mockRpc.invocations).toEqual([['Editor.selectUp']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.selectUp']])
 })
 
 test('cursorUp', async () => {
@@ -243,7 +243,7 @@ test('cursorUp', async () => {
   })
 
   await Editor.cursorUp()
-  expect(mockRpc.invocations).toEqual([['Editor.cursorUp']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.cursorUp']])
 })
 
 test('cursorWordLeft', async () => {
@@ -254,7 +254,7 @@ test('cursorWordLeft', async () => {
   })
 
   await Editor.cursorWordLeft()
-  expect(mockRpc.invocations).toEqual([['Editor.cursorWordLeft']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.cursorWordLeft']])
 })
 
 test('selectWordLeft', async () => {
@@ -265,7 +265,7 @@ test('selectWordLeft', async () => {
   })
 
   await Editor.selectWordLeft()
-  expect(mockRpc.invocations).toEqual([['Editor.selectWordLeft']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.selectWordLeft']])
 })
 
 test('selectWordRight', async () => {
@@ -276,7 +276,7 @@ test('selectWordRight', async () => {
   })
 
   await Editor.selectWordRight()
-  expect(mockRpc.invocations).toEqual([['Editor.selectWordRight']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.selectWordRight']])
 })
 
 test('setText', async () => {
@@ -287,7 +287,7 @@ test('setText', async () => {
   })
 
   await Editor.setText('text')
-  expect(mockRpc.invocations).toEqual([['Editor.setText', 'text']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.setText', 'text']])
 })
 
 test('setJsonAsText', async () => {
@@ -298,7 +298,7 @@ test('setJsonAsText', async () => {
   })
 
   await Editor.setJsonAsText({ count: 2, enabled: true })
-  expect(mockRpc.invocations).toEqual([['Editor.setText', '{\n  "count": 2,\n  "enabled": true\n}\n']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.setText', '{\n  "count": 2,\n  "enabled": true\n}\n']])
 })
 
 test('setJsonAsText rejects values that cannot be serialized', async () => {
@@ -313,7 +313,7 @@ test('deleteAll', async () => {
   })
 
   await Editor.deleteAll()
-  expect(mockRpc.invocations).toEqual([['Editor.deleteAll']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.deleteAll']])
 })
 
 test('selectCharacterLeft', async () => {
@@ -324,7 +324,7 @@ test('selectCharacterLeft', async () => {
   })
 
   await Editor.selectCharacterLeft()
-  expect(mockRpc.invocations).toEqual([['Editor.selectCharacterLeft']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.selectCharacterLeft']])
 })
 
 test('selectCharacterRight', async () => {
@@ -335,7 +335,7 @@ test('selectCharacterRight', async () => {
   })
 
   await Editor.selectCharacterRight()
-  expect(mockRpc.invocations).toEqual([['Editor.selectCharacterRight']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.selectCharacterRight']])
 })
 
 test('deleteCharacterLeft', async () => {
@@ -346,7 +346,7 @@ test('deleteCharacterLeft', async () => {
   })
 
   await Editor.deleteCharacterLeft()
-  expect(mockRpc.invocations).toEqual([['Editor.deleteCharacterLeft']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.deleteCharacterLeft']])
 })
 
 test('deleteWordPartRight', async () => {
@@ -357,7 +357,7 @@ test('deleteWordPartRight', async () => {
   })
 
   await Editor.deleteWordPartRight()
-  expect(mockRpc.invocations).toEqual([['Editor.deleteWordPartRight']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.deleteWordPartRight']])
 })
 
 test('deleteWordRight', async () => {
@@ -368,7 +368,7 @@ test('deleteWordRight', async () => {
   })
 
   await Editor.deleteWordRight()
-  expect(mockRpc.invocations).toEqual([['Editor.deleteWordRight']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.deleteWordRight']])
 })
 
 test('deleteWordPartLeft', async () => {
@@ -379,7 +379,7 @@ test('deleteWordPartLeft', async () => {
   })
 
   await Editor.deleteWordPartLeft()
-  expect(mockRpc.invocations).toEqual([['Editor.deleteWordPartLeft']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.deleteWordPartLeft']])
 })
 
 test('deleteWordLeft', async () => {
@@ -390,7 +390,7 @@ test('deleteWordLeft', async () => {
   })
 
   await Editor.deleteWordLeft()
-  expect(mockRpc.invocations).toEqual([['Editor.deleteWordLeft']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.deleteWordLeft']])
 })
 
 test('deleteHorizontalRight', async () => {
@@ -401,7 +401,7 @@ test('deleteHorizontalRight', async () => {
   })
 
   await Editor.deleteHorizontalRight()
-  expect(mockRpc.invocations).toEqual([['Editor.deleteHorizontalRight']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.deleteHorizontalRight']])
 })
 
 test('deleteCharacterRight', async () => {
@@ -412,7 +412,7 @@ test('deleteCharacterRight', async () => {
   })
 
   await Editor.deleteCharacterRight()
-  expect(mockRpc.invocations).toEqual([['Editor.deleteCharacterRight']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.deleteCharacterRight']])
 })
 
 test('cursorWordRight', async () => {
@@ -423,7 +423,7 @@ test('cursorWordRight', async () => {
   })
 
   await Editor.cursorWordRight()
-  expect(mockRpc.invocations).toEqual([['Editor.cursorWordRight']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.cursorWordRight']])
 })
 
 test('goToDefinition', async () => {
@@ -434,7 +434,7 @@ test('goToDefinition', async () => {
   })
 
   await Editor.goToDefinition()
-  expect(mockRpc.invocations).toEqual([['Editor.goToDefinition']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.goToDefinition']])
 })
 
 test('openHover', async () => {
@@ -445,7 +445,7 @@ test('openHover', async () => {
   })
 
   await Editor.openHover()
-  expect(mockRpc.invocations).toEqual([['Editor.showHover2']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.showHover2']])
 })
 
 test('goToTypeDefinition', async () => {
@@ -456,7 +456,7 @@ test('goToTypeDefinition', async () => {
   })
 
   await Editor.goToTypeDefinition()
-  expect(mockRpc.invocations).toEqual([['Editor.goToTypeDefinition']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.goToTypeDefinition']])
 })
 
 test('type', async () => {
@@ -467,7 +467,7 @@ test('type', async () => {
   })
 
   await Editor.type('text')
-  expect(mockRpc.invocations).toEqual([['Editor.type', 'text']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.type', 'text']])
 })
 
 test('findAllReferences', async () => {
@@ -478,7 +478,7 @@ test('findAllReferences', async () => {
   })
 
   await Editor.findAllReferences()
-  expect(mockRpc.invocations).toEqual([['SideBar.show', 'References', true]])
+  expect(mockRpc.invocations).toStrictEqual([['SideBar.show', 'References', true]])
 })
 
 test('findAllImplementations', async () => {
@@ -489,7 +489,7 @@ test('findAllImplementations', async () => {
   })
 
   await Editor.findAllImplementations()
-  expect(mockRpc.invocations).toEqual([['SideBar.show', 'Implementations', true]])
+  expect(mockRpc.invocations).toStrictEqual([['SideBar.show', 'Implementations', true]])
 })
 
 test('setSelections', async () => {
@@ -500,7 +500,7 @@ test('setSelections', async () => {
   })
 
   await Editor.setSelections([])
-  expect(mockRpc.invocations).toEqual([['Editor.setSelections', []]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.setSelections', []]])
 })
 
 test('selectNextOccurrence', async () => {
@@ -511,7 +511,7 @@ test('selectNextOccurrence', async () => {
   })
 
   await Editor.selectNextOccurrence()
-  expect(mockRpc.invocations).toEqual([['Editor.selectNextOccurrence']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.selectNextOccurrence']])
 })
 
 test('selectPreviousOccurrence', async () => {
@@ -522,7 +522,7 @@ test('selectPreviousOccurrence', async () => {
   })
 
   await Editor.selectPreviousOccurrence()
-  expect(mockRpc.invocations).toEqual([['Editor.selectPreviousOccurrence']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.selectPreviousOccurrence']])
 })
 
 test('openFindWidget', async () => {
@@ -533,7 +533,7 @@ test('openFindWidget', async () => {
   })
 
   await Editor.openFindWidget()
-  expect(mockRpc.invocations).toEqual([['Editor.openFind']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.openFind']])
 })
 
 test('setDeltaY', async () => {
@@ -544,7 +544,7 @@ test('setDeltaY', async () => {
   })
 
   await Editor.setDeltaY(10)
-  expect(mockRpc.invocations).toEqual([['Editor.setDeltaY', 10]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.setDeltaY', 10]])
 })
 
 test('format', async () => {
@@ -555,7 +555,7 @@ test('format', async () => {
   })
 
   await Editor.format()
-  expect(mockRpc.invocations).toEqual([['Editor.format']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.format']])
 })
 
 test('indentMore', async () => {
@@ -566,7 +566,7 @@ test('indentMore', async () => {
   })
 
   await Editor.indentMore()
-  expect(mockRpc.invocations).toEqual([['Editor.indentMore']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.indentMore']])
 })
 
 test('indentLess', async () => {
@@ -577,7 +577,7 @@ test('indentLess', async () => {
   })
 
   await Editor.indentLess()
-  expect(mockRpc.invocations).toEqual([['Editor.indentLess']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.indentLess']])
 })
 
 test('moveLineDown', async () => {
@@ -588,7 +588,7 @@ test('moveLineDown', async () => {
   })
 
   await Editor.moveLineDown()
-  expect(mockRpc.invocations).toEqual([['Editor.moveLineDown']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.moveLineDown']])
 })
 
 test('pasteText', async () => {
@@ -599,7 +599,7 @@ test('pasteText', async () => {
   })
 
   await Editor.pasteText('hello')
-  expect(mockRpc.invocations).toEqual([['Editor.pasteText', 'hello']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.pasteText', 'hello']])
 })
 
 test('sortLinesAscending', async () => {
@@ -610,7 +610,7 @@ test('sortLinesAscending', async () => {
   })
 
   await Editor.sortLinesAscending()
-  expect(mockRpc.invocations).toEqual([['Editor.sortLinesAscending']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.sortLinesAscending']])
 })
 
 test('typeWithAutoClosing', async () => {
@@ -621,7 +621,7 @@ test('typeWithAutoClosing', async () => {
   })
 
   await Editor.typeWithAutoClosing('(')
-  expect(mockRpc.invocations).toEqual([['Editor.typeWithAutoClosing', '(']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.typeWithAutoClosing', '(']])
 })
 
 test('handleTab', async () => {
@@ -632,7 +632,7 @@ test('handleTab', async () => {
   })
 
   await Editor.handleTab()
-  expect(mockRpc.invocations).toEqual([['Editor.handleTab']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.handleTab']])
 })
 
 test('unIndent', async () => {
@@ -643,7 +643,7 @@ test('unIndent', async () => {
   })
 
   await Editor.unIndent()
-  expect(mockRpc.invocations).toEqual([['Editor.unIndent']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.unIndent']])
 })
 
 test('insertLineBreak', async () => {
@@ -654,7 +654,7 @@ test('insertLineBreak', async () => {
   })
 
   await Editor.insertLineBreak()
-  expect(mockRpc.invocations).toEqual([['Editor.insertLineBreak']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.insertLineBreak']])
 })
 
 test('openSourceActions', async () => {
@@ -665,7 +665,7 @@ test('openSourceActions', async () => {
   })
 
   await Editor.openSourceActions()
-  expect(mockRpc.invocations).toEqual([['Editor.showSourceActions2']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.showSourceActions2']])
 })
 
 test('sourceActionsSelectCurrent', async () => {
@@ -676,7 +676,7 @@ test('sourceActionsSelectCurrent', async () => {
   })
 
   await Editor.sourceActionsSelectCurrent()
-  expect(mockRpc.invocations).toEqual([['EditorSourceActions.selectCurrent']])
+  expect(mockRpc.invocations).toStrictEqual([['EditorSourceActions.selectCurrent']])
 })
 
 test('openCompletionDetails', async () => {
@@ -687,7 +687,7 @@ test('openCompletionDetails', async () => {
   })
 
   await Editor.openCompletionDetails()
-  expect(mockRpc.invocations).toEqual([['EditorCompletion.openDetails']])
+  expect(mockRpc.invocations).toStrictEqual([['EditorCompletion.openDetails']])
 })
 
 test('closeCompletionDetails', async () => {
@@ -698,7 +698,7 @@ test('closeCompletionDetails', async () => {
   })
 
   await Editor.closeCompletionDetails()
-  expect(mockRpc.invocations).toEqual([['EditorCompletion.closeDetails']])
+  expect(mockRpc.invocations).toStrictEqual([['EditorCompletion.closeDetails']])
 })
 
 test('toggleCompletionDetails', async () => {
@@ -709,7 +709,7 @@ test('toggleCompletionDetails', async () => {
   })
 
   await Editor.toggleCompletionDetails()
-  expect(mockRpc.invocations).toEqual([['EditorCompletion.toggleDetails']])
+  expect(mockRpc.invocations).toStrictEqual([['EditorCompletion.toggleDetails']])
 })
 
 test('organizeImports', async () => {
@@ -720,7 +720,7 @@ test('organizeImports', async () => {
   })
 
   await Editor.organizeImports()
-  expect(mockRpc.invocations).toEqual([['Editor.organizeImports']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.organizeImports']])
 })
 
 test('addAllMissingImports', async () => {
@@ -731,7 +731,7 @@ test('addAllMissingImports', async () => {
   })
 
   await Editor.addAllMissingImports()
-  expect(mockRpc.invocations).toEqual([['Editor.addAllMissingImports']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.addAllMissingImports']])
 })
 
 test('sortImports', async () => {
@@ -742,7 +742,7 @@ test('sortImports', async () => {
   })
 
   await Editor.sortImports()
-  expect(mockRpc.invocations).toEqual([['Editor.sortImports']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.sortImports']])
 })
 
 test('toggleLineComment', async () => {
@@ -753,7 +753,7 @@ test('toggleLineComment', async () => {
   })
 
   await Editor.toggleLineComment()
-  expect(mockRpc.invocations).toEqual([['Editor.toggleLineComment']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.toggleLineComment']])
 })
 
 test('toggleBlockComment', async () => {
@@ -764,7 +764,7 @@ test('toggleBlockComment', async () => {
   })
 
   await Editor.toggleBlockComment()
-  expect(mockRpc.invocations).toEqual([['Editor.toggleBlockComment']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.toggleBlockComment']])
 })
 
 test('selectAll', async () => {
@@ -775,7 +775,7 @@ test('selectAll', async () => {
   })
 
   await Editor.selectAll()
-  expect(mockRpc.invocations).toEqual([['Editor.toggleBlockComment']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.toggleBlockComment']])
 })
 
 test('openColorPicker', async () => {
@@ -786,7 +786,7 @@ test('openColorPicker', async () => {
   })
 
   await Editor.openColorPicker()
-  expect(mockRpc.invocations).toEqual([['Editor.openColorPicker']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.openColorPicker']])
 })
 
 test('openFind', async () => {
@@ -797,7 +797,7 @@ test('openFind', async () => {
   })
 
   await Editor.openFind()
-  expect(mockRpc.invocations).toEqual([['Editor.openFind2']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.openFind2']])
 })
 
 test('deleteAllLeft', async () => {
@@ -808,7 +808,7 @@ test('deleteAllLeft', async () => {
   })
 
   await Editor.deleteAllLeft()
-  expect(mockRpc.invocations).toEqual([['Editor.deleteAllLeft']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.deleteAllLeft']])
 })
 
 test('deleteAllRight', async () => {
@@ -819,7 +819,7 @@ test('deleteAllRight', async () => {
   })
 
   await Editor.deleteAllRight()
-  expect(mockRpc.invocations).toEqual([['Editor.deleteAllRight']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.deleteAllRight']])
 })
 
 test('cursorWordPartLeft', async () => {
@@ -830,7 +830,7 @@ test('cursorWordPartLeft', async () => {
   })
 
   await Editor.cursorWordPartLeft()
-  expect(mockRpc.invocations).toEqual([['Editor.cursorWordPartLeft']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.cursorWordPartLeft']])
 })
 
 test('cursorWordPartRight', async () => {
@@ -841,7 +841,7 @@ test('cursorWordPartRight', async () => {
   })
 
   await Editor.cursorWordPartRight()
-  expect(mockRpc.invocations).toEqual([['Editor.cursorWordPartRight']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.cursorWordPartRight']])
 })
 
 test('cursorEnd', async () => {
@@ -852,7 +852,7 @@ test('cursorEnd', async () => {
   })
 
   await Editor.cursorEnd()
-  expect(mockRpc.invocations).toEqual([['Editor.cursorEnd']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.cursorEnd']])
 })
 
 test('cursorHome', async () => {
@@ -863,7 +863,7 @@ test('cursorHome', async () => {
   })
 
   await Editor.cursorHome()
-  expect(mockRpc.invocations).toEqual([['Editor.cursorHome']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.cursorHome']])
 })
 
 test('copyLineUp', async () => {
@@ -874,7 +874,7 @@ test('copyLineUp', async () => {
   })
 
   await Editor.copyLineUp()
-  expect(mockRpc.invocations).toEqual([['Editor.copyLineUp']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.copyLineUp']])
 })
 
 test('copy', async () => {
@@ -885,7 +885,7 @@ test('copy', async () => {
   })
 
   await Editor.copy()
-  expect(mockRpc.invocations).toEqual([['Editor.copy']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.copy']])
 })
 
 test('closeColorPicker', async () => {
@@ -896,7 +896,7 @@ test('closeColorPicker', async () => {
   })
 
   await Editor.closeColorPicker()
-  expect(mockRpc.invocations).toEqual([['Editor.closeColorPicker']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.closeColorPicker']])
 })
 
 test('openContextMenu', async () => {
@@ -907,7 +907,7 @@ test('openContextMenu', async () => {
   })
 
   await Editor.openContextMenu()
-  expect(mockRpc.invocations).toEqual([['Editor.contextMenu', 0, 0, 0]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.contextMenu', 0, 0, 0]])
 })
 
 test('getText', async () => {
@@ -918,7 +918,7 @@ test('getText', async () => {
   })
 
   const text = await Editor.getText()
-  expect(mockRpc.invocations).toEqual([['Editor.getText']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getText']])
   expect(text).toBe('test text')
 })
 
@@ -929,8 +929,8 @@ test('getTextAsJson', async () => {
     },
   })
 
-  await expect(Editor.getTextAsJson<{ count: number; enabled: boolean }>()).resolves.toEqual({ count: 2, enabled: true })
-  expect(mockRpc.invocations).toEqual([['Editor.getText']])
+  await expect(Editor.getTextAsJson<{ count: number; enabled: boolean }>()).resolves.toStrictEqual({ count: 2, enabled: true })
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getText']])
 })
 
 test('getTextAsJson rejects invalid JSON', async () => {
@@ -941,7 +941,7 @@ test('getTextAsJson rejects invalid JSON', async () => {
   })
 
   await expect(Editor.getTextAsJson()).rejects.toThrow(SyntaxError)
-  expect(mockRpc.invocations).toEqual([['Editor.getText']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getText']])
 })
 
 test('getTextAsJson propagates editor errors', async () => {
@@ -952,7 +952,7 @@ test('getTextAsJson propagates editor errors', async () => {
   })
 
   await expect(Editor.getTextAsJson()).rejects.toThrow('editor unavailable')
-  expect(mockRpc.invocations).toEqual([['Editor.getText']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getText']])
 })
 
 test('getText - falls back to the editor registry when the direct editor is unavailable', async () => {
@@ -980,8 +980,8 @@ test('getText - falls back to the editor registry when the direct editor is unav
   try {
     const text = await Editor.getText()
     expect(text).toBe('fallback text')
-    expect(rendererRpc.invocations).toEqual([['Editor.getText']])
-    expect(editorRpc.invocations).toEqual([['Editor.getKeys'], ['Editor.getText', 1]])
+    expect(rendererRpc.invocations).toStrictEqual([['Editor.getText']])
+    expect(editorRpc.invocations).toStrictEqual([['Editor.getKeys'], ['Editor.getText', 1]])
   } finally {
     RendererProcess.state.rpc = undefined
   }
@@ -1008,8 +1008,8 @@ test('getText reads the active editor without falling back to a closing editor k
 
   try {
     await expect(Editor.getText()).resolves.toBe('active editor content')
-    expect(mainAreaRpc.invocations).toEqual([['MainArea.getActiveEditorUid', 7]])
-    expect(editorRpc.invocations).toEqual([['Editor.getText', 42]])
+    expect(mainAreaRpc.invocations).toStrictEqual([['MainArea.getActiveEditorUid', 7]])
+    expect(editorRpc.invocations).toStrictEqual([['Editor.getText', 42]])
   } finally {
     RendererProcess.state.rpc = undefined
   }
@@ -1023,7 +1023,7 @@ test('rename', async () => {
   })
 
   await Editor.rename()
-  expect(mockRpc.invocations).toEqual([['Editor.rename']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.rename']])
 })
 
 test('showHover', async () => {
@@ -1034,7 +1034,7 @@ test('showHover', async () => {
   })
 
   await Editor.showHover()
-  expect(mockRpc.invocations).toEqual([['Editor.showHover2']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.showHover2']])
 })
 
 test('openRename', async () => {
@@ -1045,7 +1045,7 @@ test('openRename', async () => {
   })
 
   await Editor.openRename()
-  expect(mockRpc.invocations).toEqual([['Editor.openRename']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.openRename']])
 })
 
 test('growSelection', async () => {
@@ -1056,7 +1056,7 @@ test('growSelection', async () => {
   })
 
   await Editor.growSelection()
-  expect(mockRpc.invocations).toEqual([['Editor.selectionGrow']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.selectionGrow']])
 })
 
 test('shrinkSelection', async () => {
@@ -1067,7 +1067,7 @@ test('shrinkSelection', async () => {
   })
 
   await Editor.shrinkSelection()
-  expect(mockRpc.invocations).toEqual([['Editor.selectionShrink']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.selectionShrink']])
 })
 
 test('executeTabCompletion', async () => {
@@ -1078,7 +1078,7 @@ test('executeTabCompletion', async () => {
   })
 
   await Editor.executeTabCompletion()
-  expect(mockRpc.invocations).toEqual([['Editor.tabCompletion']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.tabCompletion']])
 })
 
 test('rename2', async () => {
@@ -1095,7 +1095,7 @@ test('rename2', async () => {
   })
 
   await Editor.rename2('newName')
-  expect(mockRpc.invocations).toEqual([['Editor.openRename'], ['EditorRename.handleInput', 'newName', 2], ['EditorRename.accept']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.openRename'], ['EditorRename.handleInput', 'newName', 2], ['EditorRename.accept']])
 })
 
 test('getSelections', async () => {
@@ -1109,8 +1109,8 @@ test('getSelections', async () => {
   })
 
   const selections = await Editor.getSelections()
-  expect(mockRpc.invocations).toEqual([['Editor.getKeys'], ['Editor.getSelections', 1]])
-  expect(selections).toEqual(new Uint32Array([0, 5, 10, 15]))
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getKeys'], ['Editor.getSelections', 1]])
+  expect(selections).toStrictEqual(new Uint32Array([0, 5, 10, 15]))
 })
 
 test('shouldHaveText - success case', async () => {
@@ -1121,7 +1121,7 @@ test('shouldHaveText - success case', async () => {
   })
 
   await Editor.shouldHaveText('expected text')
-  expect(mockRpc.invocations).toEqual([['Editor.getText']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getText']])
 })
 
 test('shouldHaveText - retries while the active editor is changing', async () => {
@@ -1138,7 +1138,7 @@ test('shouldHaveText - retries while the active editor is changing', async () =>
     const assertion = Editor.shouldHaveText('expected text')
     await jest.advanceTimersByTimeAsync(50)
     await assertion
-    expect(mockRpc.invocations).toEqual([['Editor.getText'], ['Editor.getText']])
+    expect(mockRpc.invocations).toStrictEqual([['Editor.getText'], ['Editor.getText']])
   } finally {
     jest.useRealTimers()
   }
@@ -1192,9 +1192,9 @@ test('shouldHaveText - reads from the active main area editor', async () => {
 
   try {
     await Editor.shouldHaveText('expected text')
-    expect(rendererProcessRpc.invocations).toEqual([['DirectView.getUid', 'MainArea']])
-    expect(mainAreaRpc.invocations).toEqual([['MainArea.getActiveEditorUid', 7]])
-    expect(editorRpc.invocations).toEqual([['Editor.getText', 42]])
+    expect(rendererProcessRpc.invocations).toStrictEqual([['DirectView.getUid', 'MainArea']])
+    expect(mainAreaRpc.invocations).toStrictEqual([['MainArea.getActiveEditorUid', 7]])
+    expect(editorRpc.invocations).toStrictEqual([['Editor.getText', 42]])
   } finally {
     RendererProcess.state.rpc = undefined
     await MainAreaWorker.dispose()
@@ -1209,7 +1209,7 @@ test('shouldHaveUri - reads the active editor URI', async () => {
   })
 
   await Editor.shouldHaveUri('file:///expected.ts')
-  expect(mockRpc.invocations).toEqual([['GetActiveEditor.getActiveUri']])
+  expect(mockRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveUri']])
 })
 
 test('shouldHaveUri - retries while navigation changes the active editor', async () => {
@@ -1226,7 +1226,7 @@ test('shouldHaveUri - retries while navigation changes the active editor', async
     const assertion = Editor.shouldHaveUri('file:///expected.ts')
     await jest.advanceTimersByTimeAsync(50)
     await assertion
-    expect(mockRpc.invocations).toEqual([['GetActiveEditor.getActiveUri'], ['GetActiveEditor.getActiveUri']])
+    expect(mockRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveUri'], ['GetActiveEditor.getActiveUri']])
   } finally {
     jest.useRealTimers()
   }
@@ -1259,7 +1259,7 @@ test('shouldContainText - success case', async () => {
   })
 
   await Editor.shouldContainText('expected text')
-  expect(mockRpc.invocations).toEqual([['Editor.getText']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getText']])
 })
 
 test('shouldContainText - retries while the active editor is changing', async () => {
@@ -1276,7 +1276,7 @@ test('shouldContainText - retries while the active editor is changing', async ()
     const assertion = Editor.shouldContainText('expected text')
     await jest.advanceTimersByTimeAsync(50)
     await assertion
-    expect(mockRpc.invocations).toEqual([['Editor.getText'], ['Editor.getText']])
+    expect(mockRpc.invocations).toStrictEqual([['Editor.getText'], ['Editor.getText']])
   } finally {
     jest.useRealTimers()
   }
@@ -1330,9 +1330,9 @@ test('shouldContainText - reads from the active main area editor', async () => {
 
   try {
     await Editor.shouldContainText('expected text')
-    expect(rendererProcessRpc.invocations).toEqual([['DirectView.getUid', 'MainArea']])
-    expect(mainAreaRpc.invocations).toEqual([['MainArea.getActiveEditorUid', 7]])
-    expect(editorRpc.invocations).toEqual([['Editor.getText', 42]])
+    expect(rendererProcessRpc.invocations).toStrictEqual([['DirectView.getUid', 'MainArea']])
+    expect(mainAreaRpc.invocations).toStrictEqual([['MainArea.getActiveEditorUid', 7]])
+    expect(editorRpc.invocations).toStrictEqual([['Editor.getText', 42]])
   } finally {
     RendererProcess.state.rpc = undefined
     await MainAreaWorker.dispose()
@@ -1351,7 +1351,7 @@ test('shouldHaveTokens - success case', async () => {
   })
 
   await Editor.shouldHaveTokens(expectedTokens)
-  expect(mockRpc.invocations).toEqual([['Editor.getKeys'], ['Editor.getTokens', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getKeys'], ['Editor.getTokens', 1]])
 })
 
 test('shouldHaveTokens - throws error when row count does not match', async () => {
@@ -1365,7 +1365,7 @@ test('shouldHaveTokens - throws error when row count does not match', async () =
   })
 
   await expect(Editor.shouldHaveTokens([])).rejects.toThrow('Expected editor to have tokens [] but was [["keyword","const"]]')
-  expect(mockRpc.invocations).toEqual([['Editor.getKeys'], ['Editor.getTokens', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getKeys'], ['Editor.getTokens', 1]])
 })
 
 test('shouldHaveTokens - throws error when row length does not match', async () => {
@@ -1379,7 +1379,7 @@ test('shouldHaveTokens - throws error when row length does not match', async () 
   })
 
   await expect(Editor.shouldHaveTokens([['keyword']])).rejects.toThrow('Expected editor to have tokens [["keyword"]] but was [["keyword","const"]]')
-  expect(mockRpc.invocations).toEqual([['Editor.getKeys'], ['Editor.getTokens', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getKeys'], ['Editor.getTokens', 1]])
 })
 
 test('shouldHaveTokens - throws error when token value does not match', async () => {
@@ -1395,7 +1395,7 @@ test('shouldHaveTokens - throws error when token value does not match', async ()
   await expect(Editor.shouldHaveTokens([['keyword', 'let']])).rejects.toThrow(
     'Expected editor to have tokens [["keyword","let"]] but was [["keyword","const"]]',
   )
-  expect(mockRpc.invocations).toEqual([['Editor.getKeys'], ['Editor.getTokens', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getKeys'], ['Editor.getTokens', 1]])
 })
 
 test('shouldHaveSelections - success case', async () => {
@@ -1410,7 +1410,7 @@ test('shouldHaveSelections - success case', async () => {
 
   const expectedSelections = new Uint32Array([0, 5, 10, 15])
   await Editor.shouldHaveSelections(expectedSelections)
-  expect(mockRpc.invocations).toEqual([['Editor.getKeys'], ['Editor.getSelections', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getKeys'], ['Editor.getSelections', 1]])
 })
 
 test('shouldHaveSelections - throws error when selections do not match', async () => {
@@ -1425,7 +1425,7 @@ test('shouldHaveSelections - throws error when selections do not match', async (
 
   const expectedSelections = new Uint32Array([1, 6, 11, 16])
   await expect(Editor.shouldHaveSelections(expectedSelections)).rejects.toThrow('Expected editor to have selections')
-  expect(mockRpc.invocations).toEqual([['Editor.getKeys'], ['Editor.getSelections', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getKeys'], ['Editor.getSelections', 1]])
 })
 
 test('undo', async () => {
@@ -1436,7 +1436,7 @@ test('undo', async () => {
   })
 
   await Editor.undo()
-  expect(mockRpc.invocations).toEqual([['Editor.undo']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.undo']])
 })
 
 test('redo', async () => {
@@ -1447,7 +1447,7 @@ test('redo', async () => {
   })
 
   await Editor.redo()
-  expect(mockRpc.invocations).toEqual([['Editor.redo']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.redo']])
 })
 
 test('shouldHaveDiagnostics - success case', async () => {
@@ -1472,7 +1472,7 @@ test('shouldHaveDiagnostics - success case', async () => {
   })
 
   await Editor.shouldHaveDiagnostics(expectedDiagnostics)
-  expect(mockRpc.invocations).toEqual([['Editor.getKeys'], ['Editor.getDiagnostics', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getKeys'], ['Editor.getDiagnostics', 1]])
 })
 
 test('shouldHaveDiagnostics - throws error when diagnostics do not match', async () => {
@@ -1508,7 +1508,7 @@ test('shouldHaveDiagnostics - throws error when diagnostics do not match', async
   })
 
   await expect(Editor.shouldHaveDiagnostics(expectedDiagnostics)).rejects.toThrow('Expected editor to have diagnostics')
-  expect(mockRpc.invocations).toEqual([['Editor.getKeys'], ['Editor.getDiagnostics', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.getKeys'], ['Editor.getDiagnostics', 1]])
 })
 
 test('shouldHaveDiagnosticProviderResult - success case', async () => {
@@ -1542,12 +1542,12 @@ test('shouldHaveDiagnosticProviderResult - success case', async () => {
   })
 
   await Editor.shouldHaveDiagnosticProviderResult(expectedDiagnostics)
-  expect(editorRpc.invocations).toEqual([
+  expect(editorRpc.invocations).toStrictEqual([
     ['Editor.getLanguageId', 1],
     ['Editor.getText', 1],
     ['Editor.getUri', 1],
   ])
-  expect(extensionManagementRpc.invocations).toEqual([
+  expect(extensionManagementRpc.invocations).toStrictEqual([
     ['Extensions.executeDiagnosticProvider', { documentId: 1, languageId: 'javascript', text: 'const value = 1', uri: 'file:///test.js' }],
   ])
 })
@@ -1583,12 +1583,12 @@ test('shouldHaveDiagnosticProviderResult - custom editor id', async () => {
   })
 
   await Editor.shouldHaveDiagnosticProviderResult(expectedDiagnostics, 2)
-  expect(editorRpc.invocations).toEqual([
+  expect(editorRpc.invocations).toStrictEqual([
     ['Editor.getLanguageId', 2],
     ['Editor.getText', 2],
     ['Editor.getUri', 2],
   ])
-  expect(extensionManagementRpc.invocations).toEqual([
+  expect(extensionManagementRpc.invocations).toStrictEqual([
     ['Extensions.executeDiagnosticProvider', { documentId: 2, languageId: 'javascript', text: 'const value = 1', uri: 'file:///test.js' }],
   ])
 })
@@ -1635,12 +1635,12 @@ test('shouldHaveDiagnosticProviderResult - throws error when diagnostics do not 
   })
 
   await expect(Editor.shouldHaveDiagnosticProviderResult(expectedDiagnostics)).rejects.toThrow('Expected diagnostic provider result')
-  expect(editorRpc.invocations).toEqual([
+  expect(editorRpc.invocations).toStrictEqual([
     ['Editor.getLanguageId', 1],
     ['Editor.getText', 1],
     ['Editor.getUri', 1],
   ])
-  expect(extensionManagementRpc.invocations).toEqual([
+  expect(extensionManagementRpc.invocations).toStrictEqual([
     ['Extensions.executeDiagnosticProvider', { documentId: 1, languageId: 'javascript', text: 'const value = 1', uri: 'file:///test.js' }],
   ])
 })
@@ -1653,7 +1653,7 @@ test('enableCompletionsOnType', async () => {
   })
 
   await Editor.enableCompletionsOnType()
-  expect(mockRpc.invocations).toEqual([['Preferences.update', { 'editor.completionsOnType': true }]])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.update', { 'editor.completionsOnType': true }]])
 })
 
 test('disableCompletionsOnType', async () => {
@@ -1664,7 +1664,7 @@ test('disableCompletionsOnType', async () => {
   })
 
   await Editor.disableCompletionsOnType()
-  expect(mockRpc.invocations).toEqual([['Preferences.update', { 'editor.completionsOnType': false }]])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.update', { 'editor.completionsOnType': false }]])
 })
 
 test('enableDiagnostics', async () => {
@@ -1675,7 +1675,7 @@ test('enableDiagnostics', async () => {
   })
 
   await Editor.enableDiagnostics()
-  expect(mockRpc.invocations).toEqual([['Preferences.update', { 'editor.diagnostics': true }]])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.update', { 'editor.diagnostics': true }]])
 })
 
 test('disableDiagnostics', async () => {
@@ -1686,7 +1686,7 @@ test('disableDiagnostics', async () => {
   })
 
   await Editor.disableDiagnostics()
-  expect(mockRpc.invocations).toEqual([['Preferences.update', { 'editor.diagnostics': false }]])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.update', { 'editor.diagnostics': false }]])
 })
 
 // Note: getSelections, shouldHaveSelections, undo, and redo functions use EditorWorker

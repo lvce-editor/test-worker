@@ -17,8 +17,8 @@ test('enableExtension enables WSL and refreshes the Activity Bar', async () => {
 
   await Wsl.enableExtension()
 
-  expect(_extension.invocations).toEqual([['Extensions.enableWorkspace', 'lvce.wsl']])
-  expect(_renderer.invocations).toEqual([['ActivityBar.handleExtensionsChanged']])
+  expect(_extension.invocations).toStrictEqual([['Extensions.enableWorkspace', 'lvce.wsl']])
+  expect(_renderer.invocations).toStrictEqual([['ActivityBar.handleExtensionsChanged']])
 })
 
 test('connect confirms the command is visible before selecting it', async () => {
@@ -31,7 +31,7 @@ test('connect confirms the command is visible before selecting it', async () => 
 
   await Wsl.connect()
 
-  expect(_renderer.invocations).toEqual([
+  expect(_renderer.invocations).toStrictEqual([
     ['Viewlet.openWidget', 'QuickPick', 'everything'],
     ['QuickPick.setValue', '>WSL: Connect to WSL'],
     [

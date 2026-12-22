@@ -9,7 +9,7 @@ test('clear', async () => {
     },
   })
   await RecentlyOpened.clear()
-  expect(mockRpc.invocations).toEqual([['RecentlyOpened.clearRecentlyOpened']])
+  expect(mockRpc.invocations).toStrictEqual([['RecentlyOpened.clearRecentlyOpened']])
 })
 
 test('add', async () => {
@@ -19,7 +19,7 @@ test('add', async () => {
     },
   })
   await RecentlyOpened.add('remote-ssh://example/project')
-  expect(mockRpc.invocations).toEqual([['RecentlyOpened.addToRecentlyOpened', 'remote-ssh://example/project']])
+  expect(mockRpc.invocations).toStrictEqual([['RecentlyOpened.addToRecentlyOpened', 'remote-ssh://example/project']])
 })
 
 test('get', async () => {
@@ -28,8 +28,8 @@ test('get', async () => {
       return ['file:///project']
     },
   })
-  await expect(RecentlyOpened.get()).resolves.toEqual(['file:///project'])
-  expect(mockRpc.invocations).toEqual([['RecentlyOpened.getRecentlyOpened']])
+  await expect(RecentlyOpened.get()).resolves.toStrictEqual(['file:///project'])
+  expect(mockRpc.invocations).toStrictEqual([['RecentlyOpened.getRecentlyOpened']])
 })
 
 test('remove', async () => {
@@ -39,5 +39,5 @@ test('remove', async () => {
     },
   })
   await RecentlyOpened.remove('file:///project')
-  expect(mockRpc.invocations).toEqual([['RecentlyOpened.removeRecentlyOpened', 'file:///project']])
+  expect(mockRpc.invocations).toStrictEqual([['RecentlyOpened.removeRecentlyOpened', 'file:///project']])
 })

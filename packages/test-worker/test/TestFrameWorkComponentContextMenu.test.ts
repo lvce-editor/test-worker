@@ -10,7 +10,7 @@ test('show2', async () => {
   })
 
   await ContextMenu.show2(1, 2, 3, 4, { menuId: 2 })
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 1, 2, 3, 4, { menuId: 2 }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', 1, 2, 3, 4, { menuId: 2 }]])
 })
 
 test('selectIndex', async () => {
@@ -20,7 +20,7 @@ test('selectIndex', async () => {
     },
   })
   await ContextMenu.selectIndex(0, 2)
-  expect(mockRpc.invocations).toEqual([['Menu.selectIndex', 0, 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Menu.selectIndex', 0, 2]])
 })
 
 test('selectItem', async () => {
@@ -31,5 +31,5 @@ test('selectItem', async () => {
   })
 
   await ContextMenu.selectItem('test item')
-  expect(mockRpc.invocations).toEqual([['Menu.selectItem', 'test item']])
+  expect(mockRpc.invocations).toStrictEqual([['Menu.selectItem', 'test item']])
 })

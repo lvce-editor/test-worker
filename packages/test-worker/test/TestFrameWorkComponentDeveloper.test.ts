@@ -9,7 +9,7 @@ test('openIframeInspector', async () => {
     },
   })
   await Developer.openIframeInspector()
-  expect(mockRpc.invocations).toEqual([['Developer.openIframeInspector']])
+  expect(mockRpc.invocations).toStrictEqual([['Developer.openIframeInspector']])
 })
 
 test('openCacheFolder', async () => {
@@ -19,7 +19,7 @@ test('openCacheFolder', async () => {
     },
   })
   await Developer.openCacheFolder()
-  expect(mockRpc.invocations).toEqual([['Developer.openCacheFolder']])
+  expect(mockRpc.invocations).toStrictEqual([['Developer.openCacheFolder']])
 })
 
 test('openConfigFolder', async () => {
@@ -29,7 +29,7 @@ test('openConfigFolder', async () => {
     },
   })
   await Developer.openConfigFolder()
-  expect(mockRpc.invocations).toEqual([['Developer.openConfigFolder']])
+  expect(mockRpc.invocations).toStrictEqual([['Developer.openConfigFolder']])
 })
 
 test('openComponentState', async () => {
@@ -39,7 +39,7 @@ test('openComponentState', async () => {
     },
   })
   await Developer.openComponentState()
-  expect(mockRpc.invocations).toEqual([['Developer.openComponentState']])
+  expect(mockRpc.invocations).toStrictEqual([['Developer.openComponentState']])
 })
 
 test('openLogsFolder', async () => {
@@ -49,7 +49,7 @@ test('openLogsFolder', async () => {
     },
   })
   await Developer.openLogsFolder()
-  expect(mockRpc.invocations).toEqual([['Developer.openLogsFolder']])
+  expect(mockRpc.invocations).toStrictEqual([['Developer.openLogsFolder']])
 })
 
 test('openProcessExplorer', async () => {
@@ -59,7 +59,7 @@ test('openProcessExplorer', async () => {
     },
   })
   await Developer.openProcessExplorer()
-  expect(mockRpc.invocations).toEqual([['Developer.openProcessExplorer']])
+  expect(mockRpc.invocations).toStrictEqual([['Developer.openProcessExplorer']])
 })
 
 test('reloadColorTheme and reloadIconTheme and toggleDeveloperTools', async () => {
@@ -77,5 +77,5 @@ test('reloadColorTheme and reloadIconTheme and toggleDeveloperTools', async () =
   await Developer.reloadColorTheme()
   await Developer.reloadIconTheme()
   await Developer.toggleDeveloperTools()
-  expect(mockRpc.invocations).toEqual([['Developer.reloadColorTheme'], ['Developer.reloadIconTheme'], ['Developer.toggleDeveloperTools']])
+  expect(mockRpc.invocations).toStrictEqual([['Developer.reloadColorTheme'], ['Developer.reloadIconTheme'], ['Developer.toggleDeveloperTools']])
 })

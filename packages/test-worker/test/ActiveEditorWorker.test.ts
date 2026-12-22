@@ -23,8 +23,8 @@ test('invokes a command for the active editor directly', async () => {
 
   await ActiveEditorWorker.invoke('Editor.type', 'abc')
 
-  expect(rendererProcessRpc.invocations).toEqual([['DirectView.getFocusedUid', 'Editor']])
-  expect(editorRpc.invocations).toEqual([['Editor.executeViewletCommand', 42, 'Editor.type', 'abc']])
+  expect(rendererProcessRpc.invocations).toStrictEqual([['DirectView.getFocusedUid', 'Editor']])
+  expect(editorRpc.invocations).toStrictEqual([['Editor.executeViewletCommand', 42, 'Editor.type', 'abc']])
 })
 
 test('uses the main area editor when no editor owns focus', async () => {
@@ -54,12 +54,12 @@ test('uses the main area editor when no editor owns focus', async () => {
 
   await ActiveEditorWorker.invoke('Editor.type', 'abc')
 
-  expect(rendererProcessRpc.invocations).toEqual([
+  expect(rendererProcessRpc.invocations).toStrictEqual([
     ['DirectView.getFocusedUid', 'Editor'],
     ['DirectView.getUid', 'MainArea'],
   ])
-  expect(mainAreaRpc.invocations).toEqual([['MainArea.getActiveEditorUid', 7]])
-  expect(editorRpc.invocations).toEqual([['Editor.executeViewletCommand', 42, 'Editor.type', 'abc']])
+  expect(mainAreaRpc.invocations).toStrictEqual([['MainArea.getActiveEditorUid', 7]])
+  expect(editorRpc.invocations).toStrictEqual([['Editor.executeViewletCommand', 42, 'Editor.type', 'abc']])
   await MainAreaWorker.dispose()
 })
 
@@ -93,9 +93,9 @@ test('invokes the main area editor even when another editor owns focus', async (
   try {
     const text = await ActiveEditorWorker.invokeMainArea('Editor.getText')
     expect(text).toBe('main area text')
-    expect(rendererProcessRpc.invocations).toEqual([['DirectView.getUid', 'MainArea']])
-    expect(mainAreaRpc.invocations).toEqual([['MainArea.getActiveEditorUid', 7]])
-    expect(editorRpc.invocations).toEqual([['Editor.getText', 42]])
+    expect(rendererProcessRpc.invocations).toStrictEqual([['DirectView.getUid', 'MainArea']])
+    expect(mainAreaRpc.invocations).toStrictEqual([['MainArea.getActiveEditorUid', 7]])
+    expect(editorRpc.invocations).toStrictEqual([['Editor.getText', 42]])
   } finally {
     await MainAreaWorker.dispose()
   }
@@ -108,7 +108,7 @@ test('uses renderer worker before direct connections are initialized', async () 
 
   await ActiveEditorWorker.invoke('Editor.type', 'abc')
 
-  expect(mockRpc.invocations).toEqual([['Editor.type', 'abc']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.type', 'abc']])
 })
 
 test('uses renderer worker when active editor lookup is unavailable', async () => {
@@ -125,7 +125,7 @@ test('uses renderer worker when active editor lookup is unavailable', async () =
 
   await ActiveEditorWorker.invoke('Editor.type', 'abc')
 
-  expect(mockRpc.invocations).toEqual([['Editor.type', 'abc']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.type', 'abc']])
 })
 
 test('keeps renderer-worker-only editor commands on renderer worker', async () => {
@@ -136,5 +136,5 @@ test('keeps renderer-worker-only editor commands on renderer worker', async () =
 
   await ActiveEditorWorker.invoke('Editor.rename')
 
-  expect(mockRpc.invocations).toEqual([['Editor.rename']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.rename']])
 })

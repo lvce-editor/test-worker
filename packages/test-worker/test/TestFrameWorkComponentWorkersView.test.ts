@@ -22,7 +22,7 @@ test('open and refresh', async () => {
   await WorkersView.refresh()
   await WorkersView.resize(800, 600)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Main.openUri', 'workers:///1'],
     ['Workers.setError', error],
     ['Workers.autoRefresh'],

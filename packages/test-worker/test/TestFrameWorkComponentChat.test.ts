@@ -9,7 +9,7 @@ test('handleChatListContextMenu', async () => {
     },
   })
   await Chat.handleChatListContextMenu(10, 20)
-  expect(mockRpc.invocations).toEqual([['Chat.handleChatListContextMenu', 10, 20]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleChatListContextMenu', 10, 20]])
 })
 
 test('handleClickBack', async () => {
@@ -19,7 +19,7 @@ test('handleClickBack', async () => {
     },
   })
   await Chat.handleClickBack()
-  expect(mockRpc.invocations).toEqual([['Chat.handleClickBack']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleClickBack']])
 })
 
 test('handleClickSettings', async () => {
@@ -29,7 +29,7 @@ test('handleClickSettings', async () => {
     },
   })
   await Chat.handleClickSettings()
-  expect(mockRpc.invocations).toEqual([['Chat.handleClickSettings']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleClickSettings']])
 })
 
 test('setNewChatModelPickerEnabled', async () => {
@@ -39,7 +39,7 @@ test('setNewChatModelPickerEnabled', async () => {
     },
   })
   await Chat.setNewChatModelPickerEnabled(true)
-  expect(mockRpc.invocations).toEqual([['Chat.setNewChatModelPickerEnabled', true]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.setNewChatModelPickerEnabled', true]])
 })
 
 test('openAgentModePicker', async () => {
@@ -49,7 +49,7 @@ test('openAgentModePicker', async () => {
     },
   })
   await Chat.openAgentModePicker()
-  expect(mockRpc.invocations).toEqual([['Chat.openAgentModePicker']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.openAgentModePicker']])
 })
 
 test('selectIndex', async () => {
@@ -59,7 +59,7 @@ test('selectIndex', async () => {
     },
   })
   await Chat.selectIndex(3)
-  expect(mockRpc.invocations).toEqual([['Chat.selectIndex', 3]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.selectIndex', 3]])
 })
 
 test('handleClickClose', async () => {
@@ -69,7 +69,7 @@ test('handleClickClose', async () => {
     },
   })
   await Chat.handleClickClose()
-  expect(mockRpc.invocations).toEqual([['Chat.handleClickClose']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleClickClose']])
 })
 
 test('handleClickNew', async () => {
@@ -79,7 +79,7 @@ test('handleClickNew', async () => {
     },
   })
   await Chat.handleClickNew()
-  expect(mockRpc.invocations).toEqual([['Chat.handleClickNew']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleClickNew']])
 })
 
 test('enterNewLine', async () => {
@@ -89,7 +89,7 @@ test('enterNewLine', async () => {
     },
   })
   await Chat.enterNewLine()
-  expect(mockRpc.invocations).toEqual([['Chat.enterNewLine']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.enterNewLine']])
 })
 
 test('show', async () => {
@@ -102,7 +102,7 @@ test('show', async () => {
     },
   })
   await Chat.show()
-  expect(mockRpc.invocations).toEqual([['Layout.showSecondarySideBar'], ['Chat.reset']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.showSecondarySideBar'], ['Chat.reset']])
 })
 
 test('getSelectedSessionId', async () => {
@@ -113,7 +113,7 @@ test('getSelectedSessionId', async () => {
   })
   const result = await Chat.getSelectedSessionId()
   expect(result).toBe('session-1')
-  expect(mockRpc.invocations).toEqual([['Chat.getSelectedSessionId']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.getSelectedSessionId']])
 })
 
 test('handleInput', async () => {
@@ -123,7 +123,7 @@ test('handleInput', async () => {
     },
   })
   await Chat.handleInput('hello')
-  expect(mockRpc.invocations).toEqual([['Chat.handleInput', 'composer', 'hello', 'script']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleInput', 'composer', 'hello', 'script']])
 })
 
 test('handleDropFiles', async () => {
@@ -137,7 +137,7 @@ test('handleDropFiles', async () => {
     id: 1,
   }
   await Chat.handleDropFiles(file)
-  expect(mockRpc.invocations).toEqual([['Chat.handleDropFiles', 'composer-drop-target', [file]]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleDropFiles', 'composer-drop-target', [file]]])
 })
 
 test('handleClickSessionDebug', async () => {
@@ -147,7 +147,7 @@ test('handleClickSessionDebug', async () => {
     },
   })
   await Chat.handleClickSessionDebug()
-  expect(mockRpc.invocations).toEqual([['Chat.handleClickSessionDebug']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleClickSessionDebug']])
 })
 
 test('handleChatHeaderContextMenu', async () => {
@@ -157,7 +157,7 @@ test('handleChatHeaderContextMenu', async () => {
     },
   })
   await Chat.handleChatHeaderContextMenu()
-  expect(mockRpc.invocations).toEqual([['Chat.handleChatHeaderContextMenu', 0, 0]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleChatHeaderContextMenu', 0, 0]])
 })
 
 test('reset', async () => {
@@ -167,7 +167,7 @@ test('reset', async () => {
     },
   })
   await Chat.reset()
-  expect(mockRpc.invocations).toEqual([['Chat.reset']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.reset']])
 })
 
 test('mockOpenApiStreamFinish', async () => {
@@ -177,7 +177,7 @@ test('mockOpenApiStreamFinish', async () => {
     },
   })
   await Chat.mockOpenApiStreamFinish()
-  expect(mockRpc.invocations).toEqual([['Chat.mockOpenApiStreamFinish']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.mockOpenApiStreamFinish']])
 })
 
 test('mockOpenApiStreamPushChunk', async () => {
@@ -187,7 +187,7 @@ test('mockOpenApiStreamPushChunk', async () => {
     },
   })
   await Chat.mockOpenApiStreamPushChunk('chunk-1')
-  expect(mockRpc.invocations).toEqual([['Chat.mockOpenApiStreamPushChunk', 'chunk-1']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.mockOpenApiStreamPushChunk', 'chunk-1']])
 })
 
 test('handleSubmit', async () => {
@@ -197,7 +197,7 @@ test('handleSubmit', async () => {
     },
   })
   await Chat.handleSubmit()
-  expect(mockRpc.invocations).toEqual([['Chat.handleSubmit']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleSubmit']])
 })
 
 test('setStreamingEnabled', async () => {
@@ -207,7 +207,7 @@ test('setStreamingEnabled', async () => {
     },
   })
   await Chat.setStreamingEnabled(true)
-  expect(mockRpc.invocations).toEqual([['Chat.setStreamingEnabled', true]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.setStreamingEnabled', true]])
 })
 
 test('useMockApi', async () => {
@@ -217,7 +217,7 @@ test('useMockApi', async () => {
     },
   })
   await Chat.useMockApi()
-  expect(mockRpc.invocations).toEqual([['Chat.useMockApi', true]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.useMockApi', true]])
 })
 
 test('registerMockResponse', async () => {
@@ -230,7 +230,7 @@ test('registerMockResponse', async () => {
     text: 'response text',
   }
   await Chat.registerMockResponse(options)
-  expect(mockRpc.invocations).toEqual([['Chat.registerMockResponse', options]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.registerMockResponse', options]])
 })
 
 test('setAuthEnabled', async () => {
@@ -240,7 +240,7 @@ test('setAuthEnabled', async () => {
     },
   })
   await Chat.setAuthEnabled(false)
-  expect(mockRpc.invocations).toEqual([['Chat.setAuthEnabled', false]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.setAuthEnabled', false]])
 })
 
 test('mockBackendAuthResponse', async () => {
@@ -253,7 +253,7 @@ test('mockBackendAuthResponse', async () => {
     ok: true,
   }
   await Chat.mockBackendAuthResponse(response)
-  expect(mockRpc.invocations).toEqual([['Chat.mockBackendAuthResponse', response]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.mockBackendAuthResponse', response]])
 })
 
 test('mockOpenApiRequestGetAll', async () => {
@@ -263,8 +263,8 @@ test('mockOpenApiRequestGetAll', async () => {
     },
   })
   const result = await Chat.mockOpenApiRequestGetAll()
-  expect(result).toEqual([{ id: 1 }])
-  expect(mockRpc.invocations).toEqual([['Chat.mockOpenApiRequestGetAll']])
+  expect(result).toStrictEqual([{ id: 1 }])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.mockOpenApiRequestGetAll']])
 })
 
 test('rerender', async () => {
@@ -274,7 +274,7 @@ test('rerender', async () => {
     },
   })
   await Chat.rerender()
-  expect(mockRpc.invocations).toEqual([['Chat.rerender']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.rerender']])
 })
 
 test('mockOpenApiRequestReset', async () => {
@@ -284,7 +284,7 @@ test('mockOpenApiRequestReset', async () => {
     },
   })
   await Chat.mockOpenApiRequestReset()
-  expect(mockRpc.invocations).toEqual([['Chat.mockOpenApiRequestReset']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.mockOpenApiRequestReset']])
 })
 
 test('mockOpenApiStreamReset', async () => {
@@ -294,7 +294,7 @@ test('mockOpenApiStreamReset', async () => {
     },
   })
   await Chat.mockOpenApiStreamReset()
-  expect(mockRpc.invocations).toEqual([['Chat.mockOpenApiStreamReset']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.mockOpenApiStreamReset']])
 })
 
 test('handleClickDelete', async () => {
@@ -304,7 +304,7 @@ test('handleClickDelete', async () => {
     },
   })
   await Chat.handleClickDelete()
-  expect(mockRpc.invocations).toEqual([['Chat.handleClickDelete']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleClickDelete']])
 })
 
 test('handleContextMenuChatImageAttachment', async () => {
@@ -314,7 +314,7 @@ test('handleContextMenuChatImageAttachment', async () => {
     },
   })
   await Chat.handleContextMenuChatImageAttachment('attachment-1', 10, 20)
-  expect(mockRpc.invocations).toEqual([['Chat.handleContextMenuChatImageAttachment', 'attachment-1', 10, 20]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleContextMenuChatImageAttachment', 'attachment-1', 10, 20]])
 })
 
 test('deleteSessionAtIndex', async () => {
@@ -324,7 +324,7 @@ test('deleteSessionAtIndex', async () => {
     },
   })
   await Chat.deleteSessionAtIndex(2)
-  expect(mockRpc.invocations).toEqual([['Chat.deleteSessionAtIndex', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.deleteSessionAtIndex', 2]])
 })
 
 test('handleModelChange', async () => {
@@ -334,7 +334,7 @@ test('handleModelChange', async () => {
     },
   })
   await Chat.handleModelChange('gpt-5.3-codex')
-  expect(mockRpc.invocations).toEqual([['Chat.handleModelChange', 'gpt-5.3-codex']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleModelChange', 'gpt-5.3-codex']])
 })
 
 test('handleModelInputBlur', async () => {
@@ -345,7 +345,7 @@ test('handleModelInputBlur', async () => {
   })
   const result = await Chat.handleModelInputBlur()
   expect(result).toBeUndefined()
-  expect(mockRpc.invocations).toEqual([['Chat.handleModelInputBlur']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleModelInputBlur']])
 })
 
 test('handleInputPaste', async () => {
@@ -355,7 +355,7 @@ test('handleInputPaste', async () => {
     },
   })
   await Chat.handleInputPaste()
-  expect(mockRpc.invocations).toEqual([['Chat.handleInputPaste']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleInputPaste']])
 })
 
 test('handleInputCopy', async () => {
@@ -365,7 +365,7 @@ test('handleInputCopy', async () => {
     },
   })
   await Chat.handleInputCopy()
-  expect(mockRpc.invocations).toEqual([['Chat.handleInputCopy']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleInputCopy']])
 })
 
 test('handleInputCut', async () => {
@@ -375,7 +375,7 @@ test('handleInputCut', async () => {
     },
   })
   await Chat.handleInputCut()
-  expect(mockRpc.invocations).toEqual([['Chat.handleInputCut']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleInputCut']])
 })
 
 test('clearInput', async () => {
@@ -385,7 +385,7 @@ test('clearInput', async () => {
     },
   })
   await Chat.clearInput()
-  expect(mockRpc.invocations).toEqual([['Chat.clearInput']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.clearInput']])
 })
 
 test('mockOpenAiResponse', async () => {
@@ -400,7 +400,7 @@ test('mockOpenAiResponse', async () => {
   }
   const result = await Chat.mockOpenAiResponse(options)
   expect(result).toBeUndefined()
-  expect(mockRpc.invocations).toEqual([['Chat.mockOpenAiResponse', options]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.mockOpenAiResponse', options]])
 })
 
 test('handleInputFocus', async () => {
@@ -411,7 +411,7 @@ test('handleInputFocus', async () => {
   })
   const result = await Chat.handleInputFocus()
   expect(result).toBeUndefined()
-  expect(mockRpc.invocations).toEqual([['Chat.handleInputFocus', 'chat-list']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleInputFocus', 'chat-list']])
 })
 
 test('chatListFocusPrevious', async () => {
@@ -422,7 +422,7 @@ test('chatListFocusPrevious', async () => {
   })
   const result = await Chat.chatListFocusPrevious()
   expect(result).toBeUndefined()
-  expect(mockRpc.invocations).toEqual([['Chat.chatListFocusPrevious']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.chatListFocusPrevious']])
 })
 
 test('chatListFocusFirst', async () => {
@@ -433,7 +433,7 @@ test('chatListFocusFirst', async () => {
   })
   const result = await Chat.chatListFocusFirst()
   expect(result).toBeUndefined()
-  expect(mockRpc.invocations).toEqual([['Chat.chatListFocusFirst']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.chatListFocusFirst']])
 })
 
 test('chatListFocusLast', async () => {
@@ -444,7 +444,7 @@ test('chatListFocusLast', async () => {
   })
   const result = await Chat.chatListFocusLast()
   expect(result).toBeUndefined()
-  expect(mockRpc.invocations).toEqual([['Chat.chatListFocusLast']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.chatListFocusLast']])
 })
 
 test('chatListFocusNext', async () => {
@@ -455,7 +455,7 @@ test('chatListFocusNext', async () => {
   })
   const result = await Chat.chatListFocusNext()
   expect(result).toBeUndefined()
-  expect(mockRpc.invocations).toEqual([['Chat.chatListFocusNext']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.chatListFocusNext']])
 })
 
 test('setNowForTest', async () => {
@@ -466,7 +466,7 @@ test('setNowForTest', async () => {
   })
   const result = await Chat.setNowForTest(123)
   expect(result).toBeUndefined()
-  expect(mockRpc.invocations).toEqual([['Chat.setNowForTest', 123]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.setNowForTest', 123]])
 })
 
 test('getAuthState', async () => {
@@ -478,10 +478,10 @@ test('getAuthState', async () => {
     },
   })
   const result = await Chat.getAuthState()
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     authenticated: true,
   })
-  expect(mockRpc.invocations).toEqual([['Chat.getAuthState']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.getAuthState']])
 })
 
 test('setReasoningPickerEnabled', async () => {
@@ -491,7 +491,7 @@ test('setReasoningPickerEnabled', async () => {
     },
   })
   await Chat.setReasoningPickerEnabled(true)
-  expect(mockRpc.invocations).toEqual([['Chat.setReasoningPickerEnabled', true]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.setReasoningPickerEnabled', true]])
 })
 
 test('setReasoningEffort', async () => {
@@ -501,7 +501,7 @@ test('setReasoningEffort', async () => {
     },
   })
   await Chat.setReasoningEffort('high')
-  expect(mockRpc.invocations).toEqual([['Chat.setReasoningEffort', 'high']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.setReasoningEffort', 'high']])
 })
 
 test('setBackendUrl', async () => {
@@ -511,7 +511,7 @@ test('setBackendUrl', async () => {
     },
   })
   await Chat.setBackendUrl('http://localhost:3000')
-  expect(mockRpc.invocations).toEqual([['Chat.setBackendUrl', 'http://localhost:3000']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.setBackendUrl', 'http://localhost:3000']])
 })
 
 test('setScrollDownButtonEnabled', async () => {
@@ -521,7 +521,7 @@ test('setScrollDownButtonEnabled', async () => {
     },
   })
   await Chat.setScrollDownButtonEnabled(false)
-  expect(mockRpc.invocations).toEqual([['Chat.setScrollDownButtonEnabled', false]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.setScrollDownButtonEnabled', false]])
 })
 
 test('showComposerAttachmentPreviewOverlay', async () => {
@@ -531,7 +531,7 @@ test('showComposerAttachmentPreviewOverlay', async () => {
     },
   })
   await Chat.showComposerAttachmentPreviewOverlay('attachment-1')
-  expect(mockRpc.invocations).toEqual([['Chat.showComposerAttachmentPreviewOverlay', 'attachment-1']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.showComposerAttachmentPreviewOverlay', 'attachment-1']])
 })
 
 test('handleErrorComposerAttachmentPreviewOverlay', async () => {
@@ -542,7 +542,7 @@ test('handleErrorComposerAttachmentPreviewOverlay', async () => {
   })
   const result = await Chat.handleErrorComposerAttachmentPreviewOverlay()
   expect(result).toBeUndefined()
-  expect(mockRpc.invocations).toEqual([['Chat.handleErrorComposerAttachmentPreviewOverlay']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleErrorComposerAttachmentPreviewOverlay']])
 })
 
 test('handleMessagesScroll', async () => {
@@ -552,7 +552,7 @@ test('handleMessagesScroll', async () => {
     },
   })
   await Chat.handleMessagesScroll(1, 10, 20)
-  expect(mockRpc.invocations).toEqual([['Chat.handleMessagesScroll', 1, 10, 20]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleMessagesScroll', 1, 10, 20]])
 })
 
 test('openMockSession', async () => {
@@ -563,7 +563,7 @@ test('openMockSession', async () => {
   })
   const messages = [{ content: 'hello', role: 'user' }]
   await Chat.openMockSession('session-1', messages)
-  expect(mockRpc.invocations).toEqual([['Chat.openMockSession', 'session-1', messages]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.openMockSession', 'session-1', messages]])
 })
 
 test('mockBackendSetHttpErrorResponse', async () => {
@@ -578,7 +578,7 @@ test('mockBackendSetHttpErrorResponse', async () => {
     statusCode: 401,
   }
   await Chat.mockBackendSetHttpErrorResponse(response)
-  expect(mockRpc.invocations).toEqual([['Chat.mockBackendSetHttpErrorResponse', 401, response]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.mockBackendSetHttpErrorResponse', 401, response]])
 })
 
 test('openGitBranchPicker', async () => {
@@ -588,7 +588,7 @@ test('openGitBranchPicker', async () => {
     },
   })
   await Chat.openGitBranchPicker()
-  expect(mockRpc.invocations).toEqual([['Chat.openGitBranchPicker']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.openGitBranchPicker']])
 })
 
 test('closeGitBranchPicker', async () => {
@@ -598,7 +598,7 @@ test('closeGitBranchPicker', async () => {
     },
   })
   await Chat.closeGitBranchPicker()
-  expect(mockRpc.invocations).toEqual([['Chat.closeGitBranchPicker']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.closeGitBranchPicker']])
 })
 
 test('setSearchEnabled', async () => {
@@ -608,7 +608,7 @@ test('setSearchEnabled', async () => {
     },
   })
   await Chat.setSearchEnabled(true)
-  expect(mockRpc.invocations).toEqual([['Chat.setSearchEnabled', true]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.setSearchEnabled', true]])
 })
 
 test('openModelPicker', async () => {
@@ -618,7 +618,7 @@ test('openModelPicker', async () => {
     },
   })
   await Chat.openModelPicker()
-  expect(mockRpc.invocations).toEqual([['Chat.openModelPicker']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.openModelPicker']])
 })
 
 test('handleModelPickerInput', async () => {
@@ -628,7 +628,7 @@ test('handleModelPickerInput', async () => {
     },
   })
   await Chat.handleModelPickerInput('gpt')
-  expect(mockRpc.invocations).toEqual([['Chat.handleInput', 'model-picker-search', 'gpt']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleInput', 'model-picker-search', 'gpt']])
 })
 
 test('mockOpenApiSetResponse', async () => {
@@ -643,7 +643,7 @@ test('mockOpenApiSetResponse', async () => {
     },
   ]
   await Chat.mockOpenApiSetResponse(items)
-  expect(mockRpc.invocations).toEqual([['Chat.mockOpenApiSetResponse', items]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.mockOpenApiSetResponse', items]])
 })
 
 test('setAddContextButtonEnabled', async () => {
@@ -653,7 +653,7 @@ test('setAddContextButtonEnabled', async () => {
     },
   })
   await Chat.setAddContextButtonEnabled(false)
-  expect(mockRpc.invocations).toEqual([['Chat.setAddContextButtonEnabled', false]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.setAddContextButtonEnabled', false]])
 })
 
 test('setQuestionToolEnabled', async () => {
@@ -663,7 +663,7 @@ test('setQuestionToolEnabled', async () => {
     },
   })
   await Chat.setQuestionToolEnabled(true)
-  expect(mockRpc.invocations).toEqual([['Chat.setQuestionToolEnabled', true]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.setQuestionToolEnabled', true]])
 })
 
 test('handleClickFileName', async () => {
@@ -673,7 +673,7 @@ test('handleClickFileName', async () => {
     },
   })
   await Chat.handleClickFileName('src/test.ts')
-  expect(mockRpc.invocations).toEqual([['Chat.handleClickFileName', 'src/test.ts']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleClickFileName', 'src/test.ts']])
 })
 
 test('handleProjectListContextMenu', async () => {
@@ -683,7 +683,7 @@ test('handleProjectListContextMenu', async () => {
     },
   })
   await Chat.handleProjectListContextMenu(5, 10, 20)
-  expect(mockRpc.invocations).toEqual([['Chat.handleProjectListContextMenu', 5, 10, 20]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleProjectListContextMenu', 5, 10, 20]])
 })
 
 test('handleAgentModeChange', async () => {
@@ -694,7 +694,7 @@ test('handleAgentModeChange', async () => {
   })
   const result = await Chat.handleAgentModeChange('agent')
   expect(result).toBeUndefined()
-  expect(mockRpc.invocations).toEqual([['Chat.handleAgentModeChange', 'agent']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.handleAgentModeChange', 'agent']])
 })
 
 test('setUseOwnBackend', async () => {
@@ -704,7 +704,7 @@ test('setUseOwnBackend', async () => {
     },
   })
   await Chat.setUseOwnBackend(true)
-  expect(mockRpc.invocations).toEqual([['Chat.setUseOwnBackend', true]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.setUseOwnBackend', true]])
 })
 
 test('shouldHaveComposerSelection', async () => {
@@ -717,7 +717,7 @@ test('shouldHaveComposerSelection', async () => {
     },
   })
   await Chat.shouldHaveComposerSelection(2, 5)
-  expect(mockRpc.invocations).toEqual([['Chat.getComposerSelection']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.getComposerSelection']])
 })
 
 test('shouldHaveComposerSelection throws for mismatched selection', async () => {
@@ -730,7 +730,7 @@ test('shouldHaveComposerSelection throws for mismatched selection', async () => 
     },
   })
   await expect(Chat.shouldHaveComposerSelection(2, 5)).rejects.toThrow('Expected selection to be { start: 2, end: 5 }, but got { start: 1, end: 4 }')
-  expect(mockRpc.invocations).toEqual([['Chat.getComposerSelection']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.getComposerSelection']])
 })
 
 test('openDebugView', async () => {
@@ -741,7 +741,7 @@ test('openDebugView', async () => {
   })
   const result = await Chat.openDebugView()
   expect(result).toBeUndefined()
-  expect(mockRpc.invocations).toEqual([['Chat.openDebugView']])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.openDebugView']])
 })
 
 test('setShowChatListTime', async () => {
@@ -753,8 +753,8 @@ test('setShowChatListTime', async () => {
     },
   })
   const result = await Chat.setShowChatListTime(true)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     changed: true,
   })
-  expect(mockRpc.invocations).toEqual([['Chat.setShowChatListTime', true]])
+  expect(mockRpc.invocations).toStrictEqual([['Chat.setShowChatListTime', true]])
 })

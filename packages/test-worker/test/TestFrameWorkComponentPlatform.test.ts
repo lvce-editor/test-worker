@@ -26,7 +26,7 @@ test('getNodePath delegates to PlatformPaths.getNodePath', async () => {
 
   const nodePath = await Platform.getNodePath()
   expect(nodePath).toBe('/usr/bin/node')
-  expect(mockRpc.invocations).toEqual([['Platform.getNodePath']])
+  expect(mockRpc.invocations).toStrictEqual([['Platform.getNodePath']])
 })
 
 test('isFirefox delegates to platform detection', () => {

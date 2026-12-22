@@ -11,7 +11,7 @@ test('show', async () => {
   })
 
   await SettingsView.show()
-  expect(mockRpc.invocations).toEqual([['Main.openUri', 'settings://']])
+  expect(mockRpc.invocations).toStrictEqual([['Main.openUri', 'settings://']])
 })
 
 test('handleInput', async () => {
@@ -22,7 +22,7 @@ test('handleInput', async () => {
   })
 
   await SettingsView.handleInput('search text')
-  expect(mockRpc.invocations).toEqual([['Settings.handleInput', 'search text', InputSource.Script]])
+  expect(mockRpc.invocations).toStrictEqual([['Settings.handleInput', 'search text', InputSource.Script]])
 })
 
 test('usePreviousSearchValue', async () => {
@@ -33,7 +33,7 @@ test('usePreviousSearchValue', async () => {
   })
 
   await SettingsView.usePreviousSearchValue()
-  expect(mockRpc.invocations).toEqual([['Settings.usePreviousSearchValue']])
+  expect(mockRpc.invocations).toStrictEqual([['Settings.usePreviousSearchValue']])
 })
 
 test('useNextSearchValue', async () => {
@@ -44,7 +44,7 @@ test('useNextSearchValue', async () => {
   })
 
   await SettingsView.useNextSearchValue()
-  expect(mockRpc.invocations).toEqual([['Settings.useNextSearchValue']])
+  expect(mockRpc.invocations).toStrictEqual([['Settings.useNextSearchValue']])
 })
 
 test('clear', async () => {
@@ -55,7 +55,7 @@ test('clear', async () => {
   })
 
   await SettingsView.clear('query')
-  expect(mockRpc.invocations).toEqual([['Settings.clear', 'query', InputSource.Script]])
+  expect(mockRpc.invocations).toStrictEqual([['Settings.clear', 'query', InputSource.Script]])
 })
 
 test('selectWorkspace', async () => {
@@ -66,7 +66,7 @@ test('selectWorkspace', async () => {
   })
 
   await SettingsView.selectWorkspace()
-  expect(mockRpc.invocations).toEqual([['Settings.handleClickTab', 'workspace']])
+  expect(mockRpc.invocations).toStrictEqual([['Settings.handleClickTab', 'workspace']])
 })
 
 test('selectTextEditor', async () => {
@@ -77,7 +77,7 @@ test('selectTextEditor', async () => {
   })
 
   await SettingsView.selectTextEditor()
-  expect(mockRpc.invocations).toEqual([['Settings.handleClickTab', 'text-editor']])
+  expect(mockRpc.invocations).toStrictEqual([['Settings.handleClickTab', 'text-editor']])
 })
 
 test('selectExtensions', async () => {
@@ -88,7 +88,7 @@ test('selectExtensions', async () => {
   })
 
   await SettingsView.selectExtensions()
-  expect(mockRpc.invocations).toEqual([['Settings.handleClickTab', 'extensions']])
+  expect(mockRpc.invocations).toStrictEqual([['Settings.handleClickTab', 'extensions']])
 })
 
 test('clearHistory', async () => {
@@ -99,7 +99,7 @@ test('clearHistory', async () => {
   })
 
   await SettingsView.clearHistory()
-  expect(mockRpc.invocations).toEqual([['Settings.clearHistory']])
+  expect(mockRpc.invocations).toStrictEqual([['Settings.clearHistory']])
 })
 
 test('selectWindow', async () => {
@@ -110,7 +110,7 @@ test('selectWindow', async () => {
   })
 
   await SettingsView.selectWindow()
-  expect(mockRpc.invocations).toEqual([['Settings.handleClickTab', 'window']])
+  expect(mockRpc.invocations).toStrictEqual([['Settings.handleClickTab', 'window']])
 })
 
 test('handleClickFilterButton', async () => {
@@ -121,7 +121,7 @@ test('handleClickFilterButton', async () => {
   })
 
   await SettingsView.handleClickFilterButton(100, 200)
-  expect(mockRpc.invocations).toEqual([['Settings.handleClickFilterButton', 100, 200]])
+  expect(mockRpc.invocations).toStrictEqual([['Settings.handleClickFilterButton', 100, 200]])
 })
 
 test('selectTab', async () => {
@@ -132,7 +132,7 @@ test('selectTab', async () => {
   })
 
   await SettingsView.selectTab('custom-tab')
-  expect(mockRpc.invocations).toEqual([['Settings.handleClickTab', 'custom-tab']])
+  expect(mockRpc.invocations).toStrictEqual([['Settings.handleClickTab', 'custom-tab']])
 })
 
 test('handleScroll', async () => {
@@ -143,5 +143,5 @@ test('handleScroll', async () => {
   })
 
   await SettingsView.handleScroll(250)
-  expect(mockRpc.invocations).toEqual([['Settings.handleScroll', 250, InputSource.Script]])
+  expect(mockRpc.invocations).toStrictEqual([['Settings.handleScroll', 250, InputSource.Script]])
 })

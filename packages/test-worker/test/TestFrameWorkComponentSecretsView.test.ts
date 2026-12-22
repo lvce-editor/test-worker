@@ -13,7 +13,7 @@ test('show and setData', async () => {
   const data = [{ extensionId: 'sample.extension', key: 'token', value: 'secret' }]
   await SecretsView.show()
   await SecretsView.setData(data)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Main.openUri', 'secrets://'],
     ['SecretsView.setData', data],
   ])
@@ -40,7 +40,7 @@ test('actions click the view and selected row buttons', async () => {
   await SecretsView.deleteSecret(3)
 
   expect(mockRpc.invocations).toHaveLength(6)
-  expect(mockRpc.invocations.map((invocation) => invocation[0])).toEqual([
+  expect(mockRpc.invocations.map((invocation) => invocation[0])).toStrictEqual([
     'TestFrameWork.performAction',
     'TestFrameWork.performAction',
     'TestFrameWork.performAction',

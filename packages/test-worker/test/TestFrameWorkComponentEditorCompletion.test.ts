@@ -11,7 +11,7 @@ test('selectIndex', async () => {
 
   await EditorCompletion.selectIndex(3)
 
-  expect(mockRpc.invocations).toEqual([['EditorCompletion.selectIndex', 3]])
+  expect(mockRpc.invocations).toStrictEqual([['EditorCompletion.selectIndex', 3]])
 })
 
 test('selectCurrentIndex', async () => {
@@ -23,7 +23,7 @@ test('selectCurrentIndex', async () => {
 
   await EditorCompletion.selectCurrentIndex()
 
-  expect(mockRpc.invocations).toEqual([['EditorCompletion.selectCurrentIndex']])
+  expect(mockRpc.invocations).toStrictEqual([['EditorCompletion.selectCurrentIndex']])
 })
 
 test('close', async () => {
@@ -35,7 +35,7 @@ test('close', async () => {
 
   await EditorCompletion.close()
 
-  expect(mockRpc.invocations).toEqual([['EditorCompletion.close']])
+  expect(mockRpc.invocations).toStrictEqual([['EditorCompletion.close']])
 })
 
 test('handleWheel', async () => {
@@ -47,7 +47,7 @@ test('handleWheel', async () => {
 
   await EditorCompletion.handleWheel(0, 100)
 
-  expect(mockRpc.invocations).toEqual([['EditorCompletion.handleWheel', 0, 100]])
+  expect(mockRpc.invocations).toStrictEqual([['EditorCompletion.handleWheel', 0, 100]])
 })
 
 test('handlePointerdown', async () => {
@@ -59,5 +59,5 @@ test('handlePointerdown', async () => {
 
   await EditorCompletion.handlePointerdown(150, 200)
 
-  expect(mockRpc.invocations).toEqual([['EditorCompletion.handlePointerdown', 150, 200]])
+  expect(mockRpc.invocations).toStrictEqual([['EditorCompletion.handlePointerdown', 150, 200]])
 })

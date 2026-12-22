@@ -44,7 +44,7 @@ test('commands', async () => {
   await RunningExtensions.reportIssue(6)
   await RunningExtensions.startProfile()
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Main.openUri', 'running-extensions:///1'],
     ['RunningExtensions.setExtensions', extensions],
     ['RunningExtensions.handleContextMenu', 1, 10, 20],
@@ -108,7 +108,7 @@ test('select clicks the requested row', async () => {
     type: 4,
   })
   expect(action).toBe('click')
-  expect(options).toEqual({
+  expect(options).toStrictEqual({
     bubbles: true,
     button: 0,
     cancable: true,

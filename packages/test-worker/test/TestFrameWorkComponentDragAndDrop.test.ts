@@ -23,7 +23,7 @@ test('createDropSession invokes renderer process', async () => {
   ]
 
   expect(await DragAndDrop.createDropSession(items)).toBe(42)
-  expect(rpc.invocations).toEqual([['TestFrameWork.createDropSession', items]])
+  expect(rpc.invocations).toStrictEqual([['TestFrameWork.createDropSession', items]])
 })
 
 test('dropOnMain passes the new session to the editor area', async () => {
@@ -44,8 +44,8 @@ test('dropOnMain passes the new session to the editor area', async () => {
 
   await DragAndDrop.dropOnMain(items)
 
-  expect(rpc.invocations[0]).toEqual(['TestFrameWork.createDropSession', items])
-  expect(mockRpc.invocations).toEqual([['Main.handleDrop', 42]])
+  expect(rpc.invocations[0]).toStrictEqual(['TestFrameWork.createDropSession', items])
+  expect(mockRpc.invocations).toStrictEqual([['Main.handleDrop', 42]])
 })
 
 test('dropOnExplorer passes the drop coordinates and new session to Explorer', async () => {
@@ -66,8 +66,8 @@ test('dropOnExplorer passes the drop coordinates and new session to Explorer', a
 
   await DragAndDrop.dropOnExplorer(items, 150, 250)
 
-  expect(rpc.invocations[0]).toEqual(['TestFrameWork.createDropSession', items])
-  expect(mockRpc.invocations).toEqual([['Explorer.handleDrop', 150, 250, 42]])
+  expect(rpc.invocations[0]).toStrictEqual(['TestFrameWork.createDropSession', items])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.handleDrop', 150, 250, 42]])
 })
 
 test('getDragData returns the prepared payload', async () => {
@@ -79,7 +79,7 @@ test('getDragData returns the prepared payload', async () => {
   })
 
   await expect(DragAndDrop.getDragData()).resolves.toBe(dragData)
-  expect(mockRpc.invocations).toEqual([['Viewlet.getDragData']])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.getDragData']])
 })
 
 test('getDragData reports missing drag data', async () => {
@@ -90,7 +90,7 @@ test('getDragData reports missing drag data', async () => {
   })
 
   await expect(DragAndDrop.getDragData()).rejects.toThrow('Expected drag data to be available')
-  expect(mockRpc.invocations).toEqual([['Viewlet.getDragData']])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.getDragData']])
 })
 
 test('shouldHaveDragData compares MIME types and values independently of their order', async () => {
@@ -105,7 +105,7 @@ test('shouldHaveDragData compares MIME types and values independently of their o
   })
 
   await DragAndDrop.shouldHaveDragData(items.toReversed())
-  expect(mockRpc.invocations).toEqual([['Viewlet.getDragData']])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.getDragData']])
 })
 
 test.each([
@@ -120,7 +120,7 @@ test.each([
   })
 
   await expect(DragAndDrop.shouldHaveDragData(expected)).rejects.toThrow('Expected drag data')
-  expect(mockRpc.invocations).toEqual([['Viewlet.getDragData']])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.getDragData']])
 })
 
 test('createDropSessionFromDragData preserves every prepared MIME type and URI', async () => {
@@ -145,8 +145,8 @@ test('createDropSessionFromDragData preserves every prepared MIME type and URI',
   RendererProcess.state.rpc = rpc
 
   await expect(DragAndDrop.createDropSessionFromDragData()).resolves.toBe(42)
-  expect(mockRpc.invocations).toEqual([['Viewlet.getDragData']])
-  expect(rpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.getDragData']])
+  expect(rpc.invocations).toStrictEqual([
     [
       'TestFrameWork.createDropSession',
       [

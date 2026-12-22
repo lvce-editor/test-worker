@@ -2,7 +2,7 @@ import { test, expect } from '@jest/globals'
 import * as ElementActions from '../src/parts/ElementActions/ElementActions.ts'
 
 test('mouseEvent', () => {
-  expect(ElementActions.mouseEvent('mousedown', { button: 0 })).toEqual({
+  expect(ElementActions.mouseEvent('mousedown', { button: 0 })).toStrictEqual({
     constructor: 'MouseEvent',
     eventType: 'mousedown',
     options: { button: 0 },
@@ -11,7 +11,7 @@ test('mouseEvent', () => {
 })
 
 test('mouseDown', () => {
-  expect(ElementActions.mouseDown({ button: 0 })).toEqual([
+  expect(ElementActions.mouseDown({ button: 0 })).toStrictEqual([
     {
       constructor: 'MouseEvent',
       eventType: 'mousedown',
@@ -22,7 +22,7 @@ test('mouseDown', () => {
 })
 
 test('mouseUp', () => {
-  expect(ElementActions.mouseUp({ button: 0 })).toEqual([
+  expect(ElementActions.mouseUp({ button: 0 })).toStrictEqual([
     {
       constructor: 'MouseEvent',
       eventType: 'mouseup',
@@ -33,7 +33,7 @@ test('mouseUp', () => {
 })
 
 test('click - left button', () => {
-  expect(ElementActions.click({ button: 0 })).toEqual([
+  expect(ElementActions.click({ button: 0 })).toStrictEqual([
     {
       constructor: 'MouseEvent',
       eventType: 'mousedown',
@@ -56,7 +56,7 @@ test('click - left button', () => {
 })
 
 test('click - right button', () => {
-  expect(ElementActions.click({ button: 2 })).toEqual([
+  expect(ElementActions.click({ button: 2 })).toStrictEqual([
     {
       constructor: 'MouseEvent',
       eventType: 'mousedown',
@@ -85,7 +85,7 @@ test('click - right button', () => {
 })
 
 test('hover', () => {
-  expect(ElementActions.hover({})).toEqual([
+  expect(ElementActions.hover({})).toStrictEqual([
     {
       constructor: 'MouseEvent',
       eventType: 'mouseenter',
@@ -96,7 +96,7 @@ test('hover', () => {
 })
 
 test('type', () => {
-  expect(ElementActions.type({ text: 'abc' })).toEqual([
+  expect(ElementActions.type({ text: 'abc' })).toStrictEqual([
     {
       constructor: '',
       eventType: '',
@@ -107,7 +107,7 @@ test('type', () => {
 })
 
 test('keyboardEvent', () => {
-  expect(ElementActions.keyboardEvent('keydown', { key: 'a' })).toEqual({
+  expect(ElementActions.keyboardEvent('keydown', { key: 'a' })).toStrictEqual({
     constructor: 'MouseEvent',
     eventType: 'keydown',
     options: { key: 'a' },
@@ -116,7 +116,7 @@ test('keyboardEvent', () => {
 })
 
 test('keyDown', () => {
-  expect(ElementActions.keyDown({ key: 'a' })).toEqual([
+  expect(ElementActions.keyDown({ key: 'a' })).toStrictEqual([
     {
       constructor: 'MouseEvent',
       eventType: 'keydown',
@@ -127,7 +127,7 @@ test('keyDown', () => {
 })
 
 test('keyUp', () => {
-  expect(ElementActions.keyUp({ key: 'a' })).toEqual([
+  expect(ElementActions.keyUp({ key: 'a' })).toStrictEqual([
     {
       constructor: 'MouseEvent',
       eventType: 'keyup',

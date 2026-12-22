@@ -10,7 +10,7 @@ test('closeMenu', async () => {
   })
 
   await TitleBar.closeMenu()
-  expect(mockRpc.invocations).toEqual([['TitleBar.closeMenu']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.closeMenu']])
 })
 
 test('focus', async () => {
@@ -21,7 +21,7 @@ test('focus', async () => {
   })
 
   await TitleBar.focus()
-  expect(mockRpc.invocations).toEqual([['TitleBar.focus']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.focus']])
 })
 
 test('focusFirst', async () => {
@@ -32,7 +32,7 @@ test('focusFirst', async () => {
   })
 
   await TitleBar.focusFirst()
-  expect(mockRpc.invocations).toEqual([['TitleBar.focusFirst']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.focusFirst']])
 })
 
 test('setTitleTemplate', async () => {
@@ -43,7 +43,7 @@ test('setTitleTemplate', async () => {
   })
 
   await TitleBar.setTitleTemplate('{fileName} - {folderName}')
-  expect(mockRpc.invocations).toEqual([['TitleBar.setTitleTemplate', '{fileName} - {folderName}']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.setTitleTemplate', '{fileName} - {folderName}']])
 })
 
 test('setWidth', async () => {
@@ -54,7 +54,7 @@ test('setWidth', async () => {
   })
 
   await TitleBar.setWidth(900)
-  expect(mockRpc.invocations).toEqual([['TitleBar.setWidth', 900]])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.setWidth', 900]])
 })
 
 test('handleWorkspaceChange', async () => {
@@ -65,7 +65,7 @@ test('handleWorkspaceChange', async () => {
   })
 
   await TitleBar.handleWorkspaceChange('/workspace/project')
-  expect(mockRpc.invocations).toEqual([['TitleBar.handleWorkspaceChange', '/workspace/project']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.handleWorkspaceChange', '/workspace/project']])
 })
 
 test('focusIndex', async () => {
@@ -76,7 +76,7 @@ test('focusIndex', async () => {
   })
 
   await TitleBar.focusIndex(4)
-  expect(mockRpc.invocations).toEqual([['TitleBar.focusIndex', 4]])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.focusIndex', 4]])
 })
 
 test('focusLast', async () => {
@@ -87,7 +87,7 @@ test('focusLast', async () => {
   })
 
   await TitleBar.focusLast()
-  expect(mockRpc.invocations).toEqual([['TitleBar.focusLast']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.focusLast']])
 })
 
 test('focusNext', async () => {
@@ -98,7 +98,7 @@ test('focusNext', async () => {
   })
 
   await TitleBar.focusNext()
-  expect(mockRpc.invocations).toEqual([['TitleBar.focusNext']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.focusNext']])
 })
 
 test('focusPrevious', async () => {
@@ -109,7 +109,7 @@ test('focusPrevious', async () => {
   })
 
   await TitleBar.focusPrevious()
-  expect(mockRpc.invocations).toEqual([['TitleBar.focusPrevious']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.focusPrevious']])
 })
 
 test('handleKeyArrowDown', async () => {
@@ -120,7 +120,7 @@ test('handleKeyArrowDown', async () => {
   })
 
   await TitleBar.handleKeyArrowDown()
-  expect(mockRpc.invocations).toEqual([['TitleBar.handleKeyArrowDown']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.handleKeyArrowDown']])
 })
 
 test('handleKeyArrowLeft', async () => {
@@ -131,7 +131,7 @@ test('handleKeyArrowLeft', async () => {
   })
 
   await TitleBar.handleKeyArrowLeft()
-  expect(mockRpc.invocations).toEqual([['TitleBar.handleKeyArrowLeft']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.handleKeyArrowLeft']])
 })
 
 test('handleKeyArrowRight', async () => {
@@ -142,7 +142,7 @@ test('handleKeyArrowRight', async () => {
   })
 
   await TitleBar.handleKeyArrowRight()
-  expect(mockRpc.invocations).toEqual([['TitleBar.handleKeyArrowRight']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.handleKeyArrowRight']])
 })
 
 test('handleKeyArrowUp', async () => {
@@ -153,7 +153,7 @@ test('handleKeyArrowUp', async () => {
   })
 
   await TitleBar.handleKeyArrowUp()
-  expect(mockRpc.invocations).toEqual([['TitleBar.handleKeyArrowUp']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.handleKeyArrowUp']])
 })
 
 test('handleKeyEnd', async () => {
@@ -164,7 +164,7 @@ test('handleKeyEnd', async () => {
   })
 
   await TitleBar.handleKeyEnd()
-  expect(mockRpc.invocations).toEqual([['TitleBar.handleKeyEnd']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.handleKeyEnd']])
 })
 
 test('handleKeyHome', async () => {
@@ -175,7 +175,7 @@ test('handleKeyHome', async () => {
   })
 
   await TitleBar.handleKeyHome()
-  expect(mockRpc.invocations).toEqual([['TitleBar.handleKeyHome']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.handleKeyHome']])
 })
 
 test('handleKeySpace', async () => {
@@ -186,7 +186,7 @@ test('handleKeySpace', async () => {
   })
 
   await TitleBar.handleKeySpace()
-  expect(mockRpc.invocations).toEqual([['TitleBar.handleKeySpace']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.handleKeySpace']])
 })
 
 test('handleKeyEscape', async () => {
@@ -197,7 +197,7 @@ test('handleKeyEscape', async () => {
   })
 
   await TitleBar.handleKeyEscape()
-  expect(mockRpc.invocations).toEqual([['TitleBar.handleKeyEscape']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.handleKeyEscape']])
 })
 
 test('toggleIndex', async () => {
@@ -208,7 +208,7 @@ test('toggleIndex', async () => {
   })
 
   await TitleBar.toggleIndex(2)
-  expect(mockRpc.invocations).toEqual([['TitleBar.toggleIndex', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.toggleIndex', 2]])
 })
 
 test('toggleMenu', async () => {
@@ -219,7 +219,7 @@ test('toggleMenu', async () => {
   })
 
   await TitleBar.toggleMenu()
-  expect(mockRpc.invocations).toEqual([['TitleBar.toggleMenu']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.toggleMenu']])
 })
 
 test('handleContextMenu', async () => {
@@ -230,7 +230,7 @@ test('handleContextMenu', async () => {
   })
 
   await TitleBar.handleContextMenu(1, 150, 50)
-  expect(mockRpc.invocations).toEqual([['TitleBar.handleContextMenu', 1, 150, 50]])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.handleContextMenu', 1, 150, 50]])
 })
 
 test('setWidth waits for the command to complete', async () => {
@@ -250,7 +250,7 @@ test('setWidth waits for the command to complete', async () => {
   resolve()
   await pending
   expect(completed).toBe(true)
-  expect(mockRpc.invocations).toEqual([['TitleBar.setWidth', 900]])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.setWidth', 900]])
 })
 
 test('handleWorkspaceChange propagates command errors', async () => {
@@ -260,7 +260,7 @@ test('handleWorkspaceChange propagates command errors', async () => {
     },
   })
   await expect(TitleBar.handleWorkspaceChange('/workspace/project')).rejects.toThrow('workspace change failed')
-  expect(mockRpc.invocations).toEqual([['TitleBar.handleWorkspaceChange', '/workspace/project']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.handleWorkspaceChange', '/workspace/project']])
 })
 
 test('hideCommandCenter', async () => {
@@ -271,7 +271,7 @@ test('hideCommandCenter', async () => {
   })
 
   await TitleBar.hideCommandCenter()
-  expect(mockRpc.invocations).toEqual([['TitleBar.hideCommandCenter']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.hideCommandCenter']])
 })
 
 test('showCommandCenter', async () => {
@@ -282,7 +282,7 @@ test('showCommandCenter', async () => {
   })
 
   await TitleBar.showCommandCenter()
-  expect(mockRpc.invocations).toEqual([['TitleBar.showCommandCenter']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.showCommandCenter']])
 })
 
 test('handleCommandCenterClick', async () => {
@@ -293,7 +293,7 @@ test('handleCommandCenterClick', async () => {
   })
 
   await TitleBar.handleCommandCenterClick()
-  expect(mockRpc.invocations).toEqual([['TitleBar.handleCommandCenterClick']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.handleCommandCenterClick']])
 })
 
 test('handleCommandCenterKeyDown', async () => {
@@ -304,7 +304,7 @@ test('handleCommandCenterKeyDown', async () => {
   })
 
   await TitleBar.handleCommandCenterKeyDown('Enter')
-  expect(mockRpc.invocations).toEqual([['TitleBar.handleCommandCenterKeyDown', 'Enter']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.handleCommandCenterKeyDown', 'Enter']])
 })
 
 test('handleClick', async () => {
@@ -315,7 +315,7 @@ test('handleClick', async () => {
   })
 
   await TitleBar.handleClick(0, 2)
-  expect(mockRpc.invocations).toEqual([['TitleBar.handleClick', 0, 2]])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.handleClick', 0, 2]])
 })
 
 test('handleMenuClick', async () => {
@@ -326,7 +326,7 @@ test('handleMenuClick', async () => {
   })
 
   await TitleBar.handleMenuClick(0, 4)
-  expect(mockRpc.invocations).toEqual([['TitleBar.handleMenuClick', 0, 4]])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.handleMenuClick', 0, 4]])
 })
 
 test('handleMouseOver', async () => {
@@ -337,7 +337,7 @@ test('handleMouseOver', async () => {
   })
 
   await TitleBar.handleMouseOver(7)
-  expect(mockRpc.invocations).toEqual([['TitleBar.handleMouseOver', 7]])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.handleMouseOver', 7]])
 })
 
 test('handlePointerOut', async () => {
@@ -348,7 +348,7 @@ test('handlePointerOut', async () => {
   })
 
   await TitleBar.handlePointerOut(1000, 1000)
-  expect(mockRpc.invocations).toEqual([['TitleBar.handlePointerOut', 1000, 1000]])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.handlePointerOut', 1000, 1000]])
 })
 
 test('handleKeyEnter', async () => {
@@ -359,7 +359,7 @@ test('handleKeyEnter', async () => {
   })
 
   await TitleBar.handleKeyEnter()
-  expect(mockRpc.invocations).toEqual([['TitleBar.handleKeyEnter']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.handleKeyEnter']])
 })
 
 test('handleKeyArrowRight sends one invocation without options', async () => {
@@ -371,7 +371,7 @@ test('handleKeyArrowRight sends one invocation without options', async () => {
 
   await TitleBar.handleKeyArrowRight({})
   await TitleBar.handleKeyArrowRight()
-  expect(mockRpc.invocations).toEqual([['TitleBar.handleKeyArrowRight'], ['TitleBar.handleKeyArrowRight']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.handleKeyArrowRight'], ['TitleBar.handleKeyArrowRight']])
 })
 
 test('handleKeyArrowDown repeats the command sequentially with times', async () => {
@@ -382,7 +382,7 @@ test('handleKeyArrowDown repeats the command sequentially with times', async () 
   })
 
   await TitleBar.handleKeyArrowDown({ times: 3 })
-  expect(mockRpc.invocations).toEqual([['TitleBar.handleKeyArrowDown'], ['TitleBar.handleKeyArrowDown'], ['TitleBar.handleKeyArrowDown']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.handleKeyArrowDown'], ['TitleBar.handleKeyArrowDown'], ['TitleBar.handleKeyArrowDown']])
 })
 
 test('focusNext repeats the command with times', async () => {
@@ -393,5 +393,5 @@ test('focusNext repeats the command with times', async () => {
   })
 
   await TitleBar.focusNext({ times: 2 })
-  expect(mockRpc.invocations).toEqual([['TitleBar.focusNext'], ['TitleBar.focusNext']])
+  expect(mockRpc.invocations).toStrictEqual([['TitleBar.focusNext'], ['TitleBar.focusNext']])
 })

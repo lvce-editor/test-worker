@@ -20,7 +20,7 @@ test('getFileMapNode handles empty directory', async () => {
   expect(Object.keys(result)).toHaveLength(0)
 
   // Verify the RPC was called
-  expect(mockRpc.invocations).toEqual([['FileSystem.readDirWithFileTypes', 'file:///test/path']])
+  expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', 'file:///test/path']])
 })
 
 test('getFileMapNode handles directory with files', async () => {
@@ -51,7 +51,7 @@ test('getFileMapNode handles directory with files', async () => {
   expect(result['file2.js']).toBe('content of file2')
 
   // Verify the RPC calls were made
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.readDirWithFileTypes', 'file:///test/path'],
     ['FileSystem.readFile', 'file:///test/path/file1.txt'],
     ['FileSystem.readFile', 'file:///test/path/file2.js'],
@@ -89,7 +89,7 @@ test('getFileMapNode handles nested directories', async () => {
   expect(result['subdir/nested.txt']).toBe('nested file content')
 
   // Verify the RPC calls were made
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.readDirWithFileTypes', 'file:///test/path'],
     ['FileSystem.readDirWithFileTypes', 'file:///test/path/subdir'],
     ['FileSystem.readFile', 'file:///test/path/subdir/nested.txt'],

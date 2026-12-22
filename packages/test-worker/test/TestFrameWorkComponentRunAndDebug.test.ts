@@ -10,7 +10,7 @@ test('show', async () => {
   })
 
   await RunAndDebug.show()
-  expect(mockRpc.invocations).toEqual([['SideBar.openViewlet', 'Run And Debug']])
+  expect(mockRpc.invocations).toStrictEqual([['SideBar.openViewlet', 'Run And Debug']])
 })
 
 test('handleClickSectionBreakPoints', async () => {
@@ -21,7 +21,7 @@ test('handleClickSectionBreakPoints', async () => {
   })
 
   await RunAndDebug.handleClickSectionBreakPoints()
-  expect(mockRpc.invocations).toEqual([['Run And Debug.handleClickSectionBreakPoints']])
+  expect(mockRpc.invocations).toStrictEqual([['Run And Debug.handleClickSectionBreakPoints']])
 })
 
 test('handleClickSectionWatch', async () => {
@@ -32,7 +32,7 @@ test('handleClickSectionWatch', async () => {
   })
 
   await RunAndDebug.handleClickSectionWatch()
-  expect(mockRpc.invocations).toEqual([['Run And Debug.handleClickSectionWatch']])
+  expect(mockRpc.invocations).toStrictEqual([['Run And Debug.handleClickSectionWatch']])
 })
 
 test('addWatchExpression', async () => {
@@ -43,7 +43,7 @@ test('addWatchExpression', async () => {
   })
 
   await RunAndDebug.addWatchExpression('a + b')
-  expect(mockRpc.invocations).toEqual([['Run And Debug.addWatchExpression', 'a + b']])
+  expect(mockRpc.invocations).toStrictEqual([['Run And Debug.addWatchExpression', 'a + b']])
 })
 
 test('handleWatchValueChange', async () => {
@@ -54,7 +54,7 @@ test('handleWatchValueChange', async () => {
   })
 
   await RunAndDebug.handleWatchValueChange()
-  expect(mockRpc.invocations).toEqual([['Run And Debug.handleWatchValueChange']])
+  expect(mockRpc.invocations).toStrictEqual([['Run And Debug.handleWatchValueChange']])
 })
 
 test('acceptWatchExpressionEdit', async () => {
@@ -65,7 +65,7 @@ test('acceptWatchExpressionEdit', async () => {
   })
 
   await RunAndDebug.acceptWatchExpressionEdit()
-  expect(mockRpc.invocations).toEqual([['Run And Debug.acceptWatchExpressionEdit']])
+  expect(mockRpc.invocations).toStrictEqual([['Run And Debug.acceptWatchExpressionEdit']])
 })
 
 test('selectIndex', async () => {
@@ -76,7 +76,7 @@ test('selectIndex', async () => {
   })
 
   await RunAndDebug.selectIndex(3)
-  expect(mockRpc.invocations).toEqual([['Run And Debug.selectIndex', 3]])
+  expect(mockRpc.invocations).toStrictEqual([['Run And Debug.selectIndex', 3]])
 })
 
 test('setPauseOnExceptions', async () => {
@@ -87,7 +87,7 @@ test('setPauseOnExceptions', async () => {
   })
 
   await RunAndDebug.setPauseOnExceptions(1)
-  expect(mockRpc.invocations).toEqual([['Run And Debug.setPauseOnExceptions', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['Run And Debug.setPauseOnExceptions', 1]])
 })
 
 test('handleRename', async () => {
@@ -98,7 +98,7 @@ test('handleRename', async () => {
   })
 
   await RunAndDebug.handleRename()
-  expect(mockRpc.invocations).toEqual([['Run And Debug.handleRename']])
+  expect(mockRpc.invocations).toStrictEqual([['Run And Debug.handleRename']])
 })
 
 test('handleSpace', async () => {
@@ -109,5 +109,5 @@ test('handleSpace', async () => {
   })
 
   await RunAndDebug.handleSpace()
-  expect(mockRpc.invocations).toEqual([['Run And Debug.handleSpace']])
+  expect(mockRpc.invocations).toStrictEqual([['Run And Debug.handleSpace']])
 })

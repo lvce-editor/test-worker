@@ -40,7 +40,7 @@ export const test = async ({ BaseUrl }) => {
 
   await TestModule.execute(scriptUrl, 1, assetDir)
 
-  expect(TestInfoCache.last()).toEqual({
+  expect(TestInfoCache.last()).toStrictEqual({
     assetDir,
     inProgress: false,
     platform: 1,
@@ -49,7 +49,7 @@ export const test = async ({ BaseUrl }) => {
   expect(consoleInfoSpy).toHaveBeenCalledTimes(1)
   expect(consoleInfoSpy).toHaveBeenCalledWith(expect.stringMatching(passInfoPattern))
   expect(TestState.getMockRpc('test-pass-rpc')).toBe(module.mockRpc)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TestFrameWork.showOverlay', 'pass', 'green', expect.stringMatching(passMessagePattern)],
     ['Preferences.get', 'E2eTest.hotReload'],
   ])
@@ -77,13 +77,13 @@ export const test = async () => {}
 
   await TestModule.execute(scriptUrl, 2, assetDir)
 
-  expect(TestInfoCache.last()).toEqual({
+  expect(TestInfoCache.last()).toStrictEqual({
     assetDir,
     inProgress: false,
     platform: 2,
     url: scriptUrl,
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TestFrameWork.showOverlay', 'skip', 'yellow', 'test skipped skip-test'],
     ['Preferences.get', 'E2eTest.hotReload'],
   ])
@@ -104,13 +104,13 @@ export const name = 'no-test'
 
   await expect(TestModule.execute(scriptUrl, 3, assetDir)).resolves.toBeUndefined()
 
-  expect(TestInfoCache.last()).toEqual({
+  expect(TestInfoCache.last()).toStrictEqual({
     assetDir,
     inProgress: false,
     platform: 3,
     url: scriptUrl,
   })
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'E2eTest.hotReload']])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'E2eTest.hotReload']])
 })
 
 test('execute handles import errors as failed tests', async () => {
@@ -131,7 +131,7 @@ invalid syntax here
 
   await expect(TestModule.execute(scriptUrl, 4, assetDir)).resolves.toBeUndefined()
 
-  expect(TestInfoCache.last()).toEqual({
+  expect(TestInfoCache.last()).toStrictEqual({
     assetDir,
     inProgress: false,
     platform: 4,
@@ -143,7 +143,7 @@ invalid syntax here
       message: expect.stringContaining('Failed to import test'),
     }),
   )
-  expect(mockRpc.invocations).toEqual([['TestFrameWork.showOverlay', 'fail', 'red', expect.stringContaining('Failed to import test')]])
+  expect(mockRpc.invocations).toStrictEqual([['TestFrameWork.showOverlay', 'fail', 'red', expect.stringContaining('Failed to import test')]])
 
   consoleErrorSpy.mockRestore()
 })
@@ -204,22 +204,22 @@ export const test = async () => {}
     assetDir,
   )
 
-  expect(TestInfoCache.last()).toEqual({
+  expect(TestInfoCache.last()).toStrictEqual({
     assetDir,
     inProgress: false,
     platform: 1,
     url: href,
   })
   expect(mockRpc.invocations).toHaveLength(12)
-  expect(mockRpc.invocations.slice(0, 5)).toEqual([
+  expect(mockRpc.invocations.slice(0, 5)).toStrictEqual([
     ['FileSystem.remove', 'memfs:///workspace'],
     ['FileSystem.mkdir', 'memfs:///workspace'],
     ['Main.closeAllEditors'],
     ['Layout.resetViewLocations'],
     ['ActivityBar.resize', { height: 336, width: 48, x: 0, y: 0 }],
   ])
-  expect(mockRpc.invocations.slice(5, 10)).toEqual(mockRpc.invocations.slice(0, 5))
-  expect(mockRpc.invocations[10]).toEqual(['TestFrameWork.showOverlay', 'fail', 'red', expect.stringMatching(allTestsMixedSummaryPattern)])
+  expect(mockRpc.invocations.slice(5, 10)).toStrictEqual(mockRpc.invocations.slice(0, 5))
+  expect(mockRpc.invocations[10]).toStrictEqual(['TestFrameWork.showOverlay', 'fail', 'red', expect.stringMatching(allTestsMixedSummaryPattern)])
   expect(mockRpc.invocations[11]?.[0]).toBe('TestFrameWork.showTestResults')
   const results = JSON.parse(String(mockRpc.invocations[11]?.[1]))
   expect(results).toMatchObject([
@@ -319,7 +319,7 @@ export const test = async () => {
     delete testGlobals.__secondImportStarted
   }
 
-  expect(events).toEqual([
+  expect(events).toStrictEqual([
     'import-first-start',
     'import-second-start',
     'import-second-end',
@@ -351,7 +351,7 @@ invalid syntax here
 
   await TestModule.executeAll([{ name: 'broken-test.js', url: brokenUrl }], href, 1, assetDir)
 
-  expect(mockRpc.invocations[0]).toEqual(['TestFrameWork.showOverlay', 'fail', 'red', expect.stringMatching(allTestsFailedSummaryPattern)])
+  expect(mockRpc.invocations[0]).toStrictEqual(['TestFrameWork.showOverlay', 'fail', 'red', expect.stringMatching(allTestsFailedSummaryPattern)])
   const results = JSON.parse(String(mockRpc.invocations[1]?.[1]))
   expect(results).toHaveLength(1)
   expect(results[0]).toMatchObject({
@@ -403,7 +403,7 @@ export const test = async () => {}
     assetDir,
   )
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['FileSystem.remove', 'memfs:///workspace'],
     ['FileSystem.mkdir', 'memfs:///workspace'],
     ['Main.closeAllEditors'],

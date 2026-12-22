@@ -11,9 +11,9 @@ test('addTest and getTests empties queue', () => {
   TestState.addTest('t2', () => {})
   const tests1 = TestState.getTests()
   expect(Array.isArray(tests1)).toBe(true)
-  expect(tests1.map((t) => t.name)).toEqual(['t1', 't2'])
+  expect(tests1.map((t) => t.name)).toStrictEqual(['t1', 't2'])
   const tests2 = TestState.getTests()
-  expect(tests2).toEqual([])
+  expect(tests2).toStrictEqual([])
 })
 
 test('setMockRpc and getMockRpc by name', () => {

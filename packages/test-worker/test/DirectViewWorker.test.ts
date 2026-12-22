@@ -36,15 +36,15 @@ test('invokes a view command through a lazy direct worker rpc', async () => {
   await DirectViewWorker.invoke('Explorer', 'Explorer.focusIndex', 3)
   await DirectViewWorker.invoke('Explorer', 'Explorer.focusNext')
 
-  expect(rendererProcessInvocations).toEqual([
+  expect(rendererProcessInvocations).toStrictEqual([
     ['DirectView.getUid', 'Explorer'],
     ['DirectView.getUid', 'Explorer'],
   ])
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['SendMessagePortToExtensionHostWorker.sendMessagePortToViewWorker', expect.anything(), 'Explorer'],
     ['SendMessagePortToExtensionHostWorker.sendMessagePortToViewWorker', expect.anything(), 'Explorer'],
   ])
-  expect(viewInvocations).toEqual([
+  expect(viewInvocations).toStrictEqual([
     ['Viewlet.executeViewletCommand', 42, 'focusIndex', 3],
     ['Viewlet.executeViewletCommand', 42, 'focusNext'],
   ])
@@ -82,15 +82,15 @@ test('invokes status bar item commands through the initialized direct view rpc',
   await StatusBar.createItemRight(item)
   await StatusBar.updateItemRight(item)
 
-  expect(rendererProcessInvocations).toEqual([
+  expect(rendererProcessInvocations).toStrictEqual([
     ['DirectView.getUid', 'StatusBar'],
     ['DirectView.getUid', 'StatusBar'],
   ])
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['SendMessagePortToExtensionHostWorker.sendMessagePortToViewWorker', expect.anything(), 'StatusBar'],
     ['SendMessagePortToExtensionHostWorker.sendMessagePortToViewWorker', expect.anything(), 'StatusBar'],
   ])
-  expect(viewInvocations).toEqual([
+  expect(viewInvocations).toStrictEqual([
     ['Viewlet.executeViewletCommand', 42, 'itemRightCreate', item],
     ['Viewlet.executeViewletCommand', 42, 'itemRightUpdate', item],
   ])
@@ -103,7 +103,7 @@ test('uses renderer worker before direct connections are initialized', async () 
 
   await DirectViewWorker.invoke('Explorer', 'Explorer.focusIndex', 3)
 
-  expect(mockRpc.invocations).toEqual([['Explorer.focusIndex', 3]])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.focusIndex', 3]])
 })
 
 test('uses renderer worker when direct view lookup is unavailable', async () => {
@@ -120,7 +120,7 @@ test('uses renderer worker when direct view lookup is unavailable', async () => 
 
   await DirectViewWorker.invoke('Explorer', 'Explorer.focusIndex', 3)
 
-  expect(mockRpc.invocations).toEqual([['Explorer.focusIndex', 3]])
+  expect(mockRpc.invocations).toStrictEqual([['Explorer.focusIndex', 3]])
 })
 
 test.each([
@@ -159,7 +159,7 @@ test.each([
   const rpcId = commandId.slice(0, commandId.indexOf('.'))
   await DirectViewWorker.invoke(rpcId, commandId, 'argument')
 
-  expect(mockRpc.invocations).toEqual([[commandId, 'argument']])
+  expect(mockRpc.invocations).toStrictEqual([[commandId, 'argument']])
 })
 
 test('reconnects after a view worker is recreated between commands', async () => {

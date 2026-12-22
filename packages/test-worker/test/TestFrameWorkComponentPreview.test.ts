@@ -10,7 +10,7 @@ test('open', async () => {
   })
 
   await Preview.open('file:///tmp/preview.html')
-  expect(mockRpc.invocations).toEqual([['Layout.showPreview', 'file:///tmp/preview.html']])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.showPreview', 'file:///tmp/preview.html']])
 })
 
 test('handleClick', async () => {
@@ -21,7 +21,7 @@ test('handleClick', async () => {
   })
 
   await Preview.handleClick('hd-1')
-  expect(mockRpc.invocations).toEqual([['Preview.handleClick', 'hd-1']])
+  expect(mockRpc.invocations).toStrictEqual([['Preview.handleClick', 'hd-1']])
 })
 
 test('handleInput', async () => {
@@ -32,7 +32,7 @@ test('handleInput', async () => {
   })
 
   await Preview.handleInput('hd-1', 'new value')
-  expect(mockRpc.invocations).toEqual([['Preview.handleInput', 'hd-1', 'new value']])
+  expect(mockRpc.invocations).toStrictEqual([['Preview.handleInput', 'hd-1', 'new value']])
 })
 
 test('handleMouseDown', async () => {
@@ -43,7 +43,7 @@ test('handleMouseDown', async () => {
   })
 
   await Preview.handleMouseDown('hd-1', 12, 34)
-  expect(mockRpc.invocations).toEqual([['Preview.handleMouseDown', 'hd-1', 12, 34]])
+  expect(mockRpc.invocations).toStrictEqual([['Preview.handleMouseDown', 'hd-1', 12, 34]])
 })
 
 test('handleMouseUp', async () => {
@@ -54,7 +54,7 @@ test('handleMouseUp', async () => {
   })
 
   await Preview.handleMouseUp('hd-1', 'value', 12, 34)
-  expect(mockRpc.invocations).toEqual([['Preview.handleMouseUp', 'hd-1', 'value', 12, 34]])
+  expect(mockRpc.invocations).toStrictEqual([['Preview.handleMouseUp', 'hd-1', 'value', 12, 34]])
 })
 
 test('handleMouseMove', async () => {
@@ -65,7 +65,7 @@ test('handleMouseMove', async () => {
   })
 
   await Preview.handleMouseMove('hd-1', 'value', 12, 34)
-  expect(mockRpc.invocations).toEqual([['Preview.handleMouseMove', 'hd-1', 'value', 12, 34]])
+  expect(mockRpc.invocations).toStrictEqual([['Preview.handleMouseMove', 'hd-1', 'value', 12, 34]])
 })
 
 test('handleKeyDown', async () => {
@@ -76,7 +76,7 @@ test('handleKeyDown', async () => {
   })
 
   await Preview.handleKeyDown('hd-1', 'Enter', 'Enter')
-  expect(mockRpc.invocations).toEqual([['Preview.handleKeyDown', 'hd-1', 'Enter', 'Enter']])
+  expect(mockRpc.invocations).toStrictEqual([['Preview.handleKeyDown', 'hd-1', 'Enter', 'Enter']])
 })
 
 test('setUri', async () => {
@@ -87,7 +87,7 @@ test('setUri', async () => {
   })
 
   await Preview.setUri('file:///tmp/updated-preview.html')
-  expect(mockRpc.invocations).toEqual([['Preview.setUri', 'file:///tmp/updated-preview.html']])
+  expect(mockRpc.invocations).toStrictEqual([['Preview.setUri', 'file:///tmp/updated-preview.html']])
 })
 
 test('waitForClick', async () => {
@@ -99,7 +99,7 @@ test('waitForClick', async () => {
 
   // eslint-disable-next-line @typescript-eslint/no-deprecated
   await Preview.waitForClick()
-  expect(mockRpc.invocations).toEqual([['Preview.waitForClick']])
+  expect(mockRpc.invocations).toStrictEqual([['Preview.waitForClick']])
 })
 
 test('waitForMutation', async () => {
@@ -110,5 +110,5 @@ test('waitForMutation', async () => {
   })
 
   await Preview.waitForMutation()
-  expect(mockRpc.invocations).toEqual([['Preview.waitForMutation']])
+  expect(mockRpc.invocations).toStrictEqual([['Preview.waitForMutation']])
 })

@@ -11,7 +11,7 @@ test('roundTestResults rounds timestamps to at most two decimal places', () => {
     },
   ])
 
-  expect(results).toEqual([
+  expect(results).toStrictEqual([
     {
       end: 267.21,
       name: 'sample.js',
@@ -30,7 +30,7 @@ test('roundTestResults does not mutate input results', () => {
   const results = roundTestResults([result])
 
   expect(results[0]).not.toBe(result)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     end: 1.234,
     start: 0.123,
   })

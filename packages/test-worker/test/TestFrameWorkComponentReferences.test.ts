@@ -11,7 +11,7 @@ test('clear', async () => {
 
   await References.clear()
 
-  expect(mockRpc.invocations).toEqual([['References.clear']])
+  expect(mockRpc.invocations).toStrictEqual([['References.clear']])
 })
 
 test('collapseAll', async () => {
@@ -23,7 +23,7 @@ test('collapseAll', async () => {
 
   await References.collapseAll()
 
-  expect(mockRpc.invocations).toEqual([['References.collapseAll']])
+  expect(mockRpc.invocations).toStrictEqual([['References.collapseAll']])
 })
 
 test('refresh', async () => {
@@ -35,5 +35,5 @@ test('refresh', async () => {
 
   await References.refresh()
 
-  expect(mockRpc.invocations).toEqual([['References.refresh']])
+  expect(mockRpc.invocations).toStrictEqual([['References.refresh']])
 })

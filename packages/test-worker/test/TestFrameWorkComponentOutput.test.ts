@@ -14,7 +14,7 @@ test('show', async () => {
 
   await Output.show()
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Layout.showPanel', 'Output'],
     ['Panel.selectIndex', 1],
   ])
@@ -29,7 +29,7 @@ test('handleFilterInput', async () => {
 
   await Output.handleFilterInput('test filter')
 
-  expect(mockRpc.invocations).toEqual([['Output.handleFilterInput', 'test filter', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Output.handleFilterInput', 'test filter', 2]])
 })
 
 test('selectChannel', async () => {
@@ -41,7 +41,7 @@ test('selectChannel', async () => {
 
   await Output.selectChannel('test-channel-id')
 
-  expect(mockRpc.invocations).toEqual([['Output.selectChannel', 'test-channel-id']])
+  expect(mockRpc.invocations).toStrictEqual([['Output.selectChannel', 'test-channel-id']])
 })
 
 test('clear', async () => {
@@ -53,7 +53,7 @@ test('clear', async () => {
 
   await Output.clear()
 
-  expect(mockRpc.invocations).toEqual([['Output.clear']])
+  expect(mockRpc.invocations).toStrictEqual([['Output.clear']])
 })
 
 test('saveAs', async () => {
@@ -65,5 +65,5 @@ test('saveAs', async () => {
 
   await Output.saveAs()
 
-  expect(mockRpc.invocations).toEqual([['Output.saveAs']])
+  expect(mockRpc.invocations).toStrictEqual([['Output.saveAs']])
 })

@@ -12,7 +12,7 @@ test('show', async () => {
 
   await Search.show()
 
-  expect(mockRpc.invocations).toEqual([['SideBar.openViewlet', 'Search']])
+  expect(mockRpc.invocations).toStrictEqual([['SideBar.openViewlet', 'Search']])
 })
 
 test('setValue', async () => {
@@ -23,7 +23,7 @@ test('setValue', async () => {
   })
 
   await Search.setValue('test')
-  expect(mockRpc.invocations).toEqual([['Search.handleInput', 'test', InputSource.Script]])
+  expect(mockRpc.invocations).toStrictEqual([['Search.handleInput', 'test', InputSource.Script]])
 })
 
 test('setReplaceValue', async () => {
@@ -34,7 +34,7 @@ test('setReplaceValue', async () => {
   })
 
   await Search.setReplaceValue('replace')
-  expect(mockRpc.invocations).toEqual([['Search.handleReplaceInput', 'replace', InputSource.Script]])
+  expect(mockRpc.invocations).toStrictEqual([['Search.handleReplaceInput', 'replace', InputSource.Script]])
 })
 
 test('setExcludeValue', async () => {
@@ -45,7 +45,7 @@ test('setExcludeValue', async () => {
   })
 
   await Search.setExcludeValue('exclude')
-  expect(mockRpc.invocations).toEqual([['Search.handleExcludeInput', 'exclude', InputSource.Script]])
+  expect(mockRpc.invocations).toStrictEqual([['Search.handleExcludeInput', 'exclude', InputSource.Script]])
 })
 
 test('replaceAll', async () => {
@@ -56,7 +56,7 @@ test('replaceAll', async () => {
   })
 
   await Search.replaceAll()
-  expect(mockRpc.invocations).toEqual([['Search.replaceAll']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.replaceAll']])
 })
 
 test('setIncludeValue', async () => {
@@ -67,7 +67,7 @@ test('setIncludeValue', async () => {
   })
 
   await Search.setIncludeValue('include')
-  expect(mockRpc.invocations).toEqual([['Search.handleIncludeInput', 'include', InputSource.Script]])
+  expect(mockRpc.invocations).toStrictEqual([['Search.handleIncludeInput', 'include', InputSource.Script]])
 })
 
 test('clearSearchResults', async () => {
@@ -78,7 +78,7 @@ test('clearSearchResults', async () => {
   })
 
   await Search.clearSearchResults()
-  expect(mockRpc.invocations).toEqual([['Search.clearSearchResults']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.clearSearchResults']])
 })
 
 test('openDetails', async () => {
@@ -89,7 +89,7 @@ test('openDetails', async () => {
   })
 
   await Search.openDetails()
-  expect(mockRpc.invocations).toEqual([['Search.openDetails']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.openDetails']])
 })
 
 test('collapseDetails', async () => {
@@ -100,7 +100,7 @@ test('collapseDetails', async () => {
   })
 
   await Search.collapseDetails()
-  expect(mockRpc.invocations).toEqual([['Search.collapseDetails']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.collapseDetails']])
 })
 
 test('dismissItem', async () => {
@@ -111,7 +111,7 @@ test('dismissItem', async () => {
   })
 
   await Search.dismissItem()
-  expect(mockRpc.invocations).toEqual([['Search.dismissItem']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.dismissItem']])
 })
 
 test('focusFirst', async () => {
@@ -122,7 +122,7 @@ test('focusFirst', async () => {
   })
 
   await Search.focusFirst()
-  expect(mockRpc.invocations).toEqual([['Search.focusFirst']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.focusFirst']])
 })
 
 test('focusIndex', async () => {
@@ -133,7 +133,7 @@ test('focusIndex', async () => {
   })
 
   await Search.focusIndex(1)
-  expect(mockRpc.invocations).toEqual([['Search.focusIndex', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['Search.focusIndex', 1]])
 })
 
 test('selectIndex', async () => {
@@ -144,7 +144,7 @@ test('selectIndex', async () => {
   })
 
   await Search.selectIndex(1)
-  expect(mockRpc.invocations).toEqual([['Search.selectIndex', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['Search.selectIndex', 1]])
 })
 
 test('focusNext', async () => {
@@ -155,7 +155,7 @@ test('focusNext', async () => {
   })
 
   await Search.focusNext()
-  expect(mockRpc.invocations).toEqual([['Search.focusNext']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.focusNext']])
 })
 
 test('handleWheel', async () => {
@@ -166,7 +166,7 @@ test('handleWheel', async () => {
   })
 
   await Search.handleWheel(0, 100)
-  expect(mockRpc.invocations).toEqual([['Search.handleWheel', 0, 100]])
+  expect(mockRpc.invocations).toStrictEqual([['Search.handleWheel', 0, 100]])
 })
 
 test('focusNextPage', async () => {
@@ -177,7 +177,7 @@ test('focusNextPage', async () => {
   })
 
   await Search.focusNextPage()
-  expect(mockRpc.invocations).toEqual([['Search.focusPage']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.focusPage']])
 })
 
 test('focusPreviousPage', async () => {
@@ -188,7 +188,7 @@ test('focusPreviousPage', async () => {
   })
 
   await Search.focusPreviousPage()
-  expect(mockRpc.invocations).toEqual([['Search.focusPreviousPage']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.focusPreviousPage']])
 })
 
 test('focusPrevious', async () => {
@@ -199,7 +199,7 @@ test('focusPrevious', async () => {
   })
 
   await Search.focusPrevious()
-  expect(mockRpc.invocations).toEqual([['Search.focusPrevious']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.focusPrevious']])
 })
 
 test('toggleSearchDetails', async () => {
@@ -210,7 +210,7 @@ test('toggleSearchDetails', async () => {
   })
 
   await Search.toggleSearchDetails()
-  expect(mockRpc.invocations).toEqual([['Search.toggleSearchDetails']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.toggleSearchDetails']])
 })
 
 test('toggleMatchCase', async () => {
@@ -221,7 +221,7 @@ test('toggleMatchCase', async () => {
   })
 
   await Search.toggleMatchCase()
-  expect(mockRpc.invocations).toEqual([['Search.toggleMatchCase']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.toggleMatchCase']])
 })
 
 test('toggleMatchWholeWord', async () => {
@@ -232,7 +232,7 @@ test('toggleMatchWholeWord', async () => {
   })
 
   await Search.toggleMatchWholeWord()
-  expect(mockRpc.invocations).toEqual([['Search.toggleMatchWholeWord']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.toggleMatchWholeWord']])
 })
 
 test('togglePreserveCase', async () => {
@@ -243,7 +243,7 @@ test('togglePreserveCase', async () => {
   })
 
   await Search.togglePreserveCase()
-  expect(mockRpc.invocations).toEqual([['Search.togglePreserveCase']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.togglePreserveCase']])
 })
 
 test('toggleUseRegularExpression', async () => {
@@ -254,7 +254,7 @@ test('toggleUseRegularExpression', async () => {
   })
 
   await Search.toggleUseRegularExpression()
-  expect(mockRpc.invocations).toEqual([['Search.toggleUseRegularExpression']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.toggleUseRegularExpression']])
 })
 
 test('toggleReplace', async () => {
@@ -265,7 +265,7 @@ test('toggleReplace', async () => {
   })
 
   await Search.toggleReplace()
-  expect(mockRpc.invocations).toEqual([['Search.toggleReplace']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.toggleReplace']])
 })
 
 test('open', async () => {
@@ -276,7 +276,7 @@ test('open', async () => {
   })
 
   await Search.open()
-  expect(mockRpc.invocations).toEqual([['SideBar.openViewlet', 'Search']])
+  expect(mockRpc.invocations).toStrictEqual([['SideBar.openViewlet', 'Search']])
 })
 
 test('setLimit', async () => {
@@ -287,7 +287,7 @@ test('setLimit', async () => {
   })
 
   await Search.setLimit(100)
-  expect(mockRpc.invocations).toEqual([['Search.setLimit', 100]])
+  expect(mockRpc.invocations).toStrictEqual([['Search.setLimit', 100]])
 })
 
 test('handleListBlur', async () => {
@@ -298,7 +298,7 @@ test('handleListBlur', async () => {
   })
 
   await Search.handleListBlur()
-  expect(mockRpc.invocations).toEqual([['Search.handleListBlur']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.handleListBlur']])
 })
 
 test('collapseAll', async () => {
@@ -309,7 +309,7 @@ test('collapseAll', async () => {
   })
 
   await Search.collapseAll()
-  expect(mockRpc.invocations).toEqual([['Search.collapseAll']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.collapseAll']])
 })
 
 test('copy', async () => {
@@ -320,7 +320,7 @@ test('copy', async () => {
   })
 
   await Search.copy()
-  expect(mockRpc.invocations).toEqual([['Search.copy']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.copy']])
 })
 
 test('copyPath', async () => {
@@ -331,7 +331,7 @@ test('copyPath', async () => {
   })
 
   await Search.copyPath()
-  expect(mockRpc.invocations).toEqual([['Search.copyPath']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.copyPath']])
 })
 
 test('handleInputCut', async () => {
@@ -342,7 +342,7 @@ test('handleInputCut', async () => {
   })
 
   await Search.handleInputCut('SearchValue')
-  expect(mockRpc.invocations).toEqual([['Search.handleInputCut', 'SearchValue']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.handleInputCut', 'SearchValue']])
 })
 
 test('handleInputPaste', async () => {
@@ -353,7 +353,7 @@ test('handleInputPaste', async () => {
   })
 
   await Search.handleInputPaste('SearchValue')
-  expect(mockRpc.invocations).toEqual([['Search.handleInputPaste', 'SearchValue']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.handleInputPaste', 'SearchValue']])
 })
 
 test('handleInputCopy', async () => {
@@ -364,7 +364,7 @@ test('handleInputCopy', async () => {
   })
 
   await Search.handleInputCopy('SearchValue')
-  expect(mockRpc.invocations).toEqual([['Search.handleInputCopy', 'SearchValue']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.handleInputCopy', 'SearchValue']])
 })
 
 test('handleInputSelectionChange', async () => {
@@ -375,7 +375,7 @@ test('handleInputSelectionChange', async () => {
   })
 
   await Search.handleInputSelectionChange('SearchValue', 10, 20)
-  expect(mockRpc.invocations).toEqual([['Search.handleInputSelectionChange', 'SearchValue', 10, 20]])
+  expect(mockRpc.invocations).toStrictEqual([['Search.handleInputSelectionChange', 'SearchValue', 10, 20]])
 })
 
 test('handleInputContextMenu', async () => {
@@ -386,7 +386,7 @@ test('handleInputContextMenu', async () => {
   })
 
   await Search.handleInputContextMenu('SearchValue', 2, 100, 200)
-  expect(mockRpc.invocations).toEqual([['Search.handleInputConextMenu', 'SearchValue', 2, 100, 200]])
+  expect(mockRpc.invocations).toStrictEqual([['Search.handleInputConextMenu', 'SearchValue', 2, 100, 200]])
 })
 
 test('handleContextMenu', async () => {
@@ -397,7 +397,7 @@ test('handleContextMenu', async () => {
   })
 
   await Search.handleContextMenu(2, 150, 250)
-  expect(mockRpc.invocations).toEqual([['Search.handleContextMenu', 2, 150, 250]])
+  expect(mockRpc.invocations).toStrictEqual([['Search.handleContextMenu', 2, 150, 250]])
 })
 
 test('enableRenderFolderPaths', async () => {
@@ -408,7 +408,7 @@ test('enableRenderFolderPaths', async () => {
   })
 
   await Search.enableRenderFolderPaths()
-  expect(mockRpc.invocations).toEqual([['Search.enableRenderFolderPaths']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.enableRenderFolderPaths']])
 })
 
 test('disableRenderFolderPaths', async () => {
@@ -419,5 +419,5 @@ test('disableRenderFolderPaths', async () => {
   })
 
   await Search.disableRenderFolderPaths()
-  expect(mockRpc.invocations).toEqual([['Search.disableRenderFolderPaths']])
+  expect(mockRpc.invocations).toStrictEqual([['Search.disableRenderFolderPaths']])
 })

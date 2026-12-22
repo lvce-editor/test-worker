@@ -16,8 +16,8 @@ test('addWebExtension', async () => {
 
   await Extension.addWebExtension('extensions/web')
 
-  expect(mockRpc.invocations).toEqual([['ExtensionMeta.addWebExtension', 'extensions/web']])
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.addWebExtension', 'extensions/web']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionMeta.addWebExtension', 'extensions/web']])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([['Extensions.addWebExtension', 'extensions/web']])
 })
 
 test('addNodeExtension', async () => {
@@ -29,7 +29,7 @@ test('addNodeExtension', async () => {
 
   await Extension.addNodeExtension('extensions/node')
 
-  expect(mockRpc.invocations).toEqual([['ExtensionMeta.addNodeExtension', 'extensions/node']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionMeta.addNodeExtension', 'extensions/node']])
 })
 
 test('executeFormattingProvider', async () => {
@@ -45,9 +45,11 @@ test('executeFormattingProvider', async () => {
     uri: '/test.js',
   }
 
-  await expect(Extension.executeFormattingProvider(textDocument)).resolves.toEqual([{ endOffset: 13, inserted: 'const value = 1', startOffset: 0 }])
+  await expect(Extension.executeFormattingProvider(textDocument)).resolves.toStrictEqual([
+    { endOffset: 13, inserted: 'const value = 1', startOffset: 0 },
+  ])
 
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.executeFormattingProvider', textDocument]])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([['Extensions.executeFormattingProvider', textDocument]])
 })
 
 test('executeCompletionProvider', async () => {
@@ -63,9 +65,9 @@ test('executeCompletionProvider', async () => {
     uri: '/test.js',
   }
 
-  await expect(Extension.executeCompletionProvider(textDocument, 3)).resolves.toEqual([{ label: 'console' }])
+  await expect(Extension.executeCompletionProvider(textDocument, 3)).resolves.toStrictEqual([{ label: 'console' }])
 
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.executeCompletionProvider', textDocument, 3]])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([['Extensions.executeCompletionProvider', textDocument, 3]])
 })
 
 test('enableWorkspace', async () => {
@@ -77,7 +79,7 @@ test('enableWorkspace', async () => {
 
   await Extension.enableWorkspace('test.extension')
 
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.enableWorkspace', 'test.extension']])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([['Extensions.enableWorkspace', 'test.extension']])
 })
 
 test('disableWorkspace', async () => {
@@ -89,7 +91,7 @@ test('disableWorkspace', async () => {
 
   await Extension.disableWorkspace('test.extension')
 
-  expect(mockExtensionManagementRpc.invocations).toEqual([['Extensions.disableWorkspace', 'test.extension']])
+  expect(mockExtensionManagementRpc.invocations).toStrictEqual([['Extensions.disableWorkspace', 'test.extension']])
 })
 
 test('activateByEvent', async () => {
@@ -101,5 +103,5 @@ test('activateByEvent', async () => {
 
   await Extension.activateByEvent('onCommand:test.run', '/asset', 2)
 
-  expect(mockRpc.invocations).toEqual([['Extensions.activateByEvent', 'onCommand:test.run', '/asset', 2]])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.activateByEvent', 'onCommand:test.run', '/asset', 2]])
 })

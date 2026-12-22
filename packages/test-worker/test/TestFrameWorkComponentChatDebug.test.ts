@@ -9,7 +9,7 @@ test('open', async () => {
     },
   })
   await ChatDebug.open('e2e-session')
-  expect(mockRpc.invocations).toEqual([['Main.openUri', 'chat-debug://e2e-session']])
+  expect(mockRpc.invocations).toStrictEqual([['Main.openUri', 'chat-debug://e2e-session']])
 })
 
 test('open2 without optional inputs', async () => {
@@ -22,7 +22,7 @@ test('open2 without optional inputs', async () => {
     sessionId: 'e2e-session',
     useDevtoolsLayout: false,
   })
-  expect(mockRpc.invocations).toEqual([['Main.openUri', 'chat-debug://e2e-session']])
+  expect(mockRpc.invocations).toStrictEqual([['Main.openUri', 'chat-debug://e2e-session']])
 })
 
 test('open2 with events and devtools layout', async () => {
@@ -49,7 +49,7 @@ test('open2 with events and devtools layout', async () => {
     sessionId: 'e2e-session',
     useDevtoolsLayout: true,
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Main.openUri', 'chat-debug://e2e-session'],
     ['ChatDebug.setEvents', events],
     ['ChatDebug.handleInput', 'useDevtoolsLayout', '', true],
@@ -79,7 +79,7 @@ test('open2 with events only', async () => {
     useDevtoolsLayout: false,
   })
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Main.openUri', 'chat-debug://e2e-session'],
     ['ChatDebug.setEvents', events],
   ])
@@ -100,7 +100,7 @@ test('open2 with devtools layout only', async () => {
     useDevtoolsLayout: true,
   })
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Main.openUri', 'chat-debug://e2e-session'],
     ['ChatDebug.handleInput', 'useDevtoolsLayout', '', true],
   ])
@@ -120,7 +120,7 @@ test('setEvents', async () => {
     },
   ]
   await ChatDebug.setEvents(events)
-  expect(mockRpc.invocations).toEqual([['ChatDebug.setEvents', events]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.setEvents', events]])
 })
 
 test('useDevtoolsLayout', async () => {
@@ -130,7 +130,7 @@ test('useDevtoolsLayout', async () => {
     },
   })
   await ChatDebug.useDevtoolsLayout()
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleInput', 'useDevtoolsLayout', '', true]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleInput', 'useDevtoolsLayout', '', true]])
 })
 
 test('setFilter', async () => {
@@ -140,7 +140,7 @@ test('setFilter', async () => {
     },
   })
   await ChatDebug.setFilter('beta')
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleInput', 'filter', 'beta', false]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleInput', 'filter', 'beta', false]])
 })
 
 test('setEventCategoryFilter', async () => {
@@ -150,7 +150,7 @@ test('setEventCategoryFilter', async () => {
     },
   })
   await ChatDebug.setEventCategoryFilter('request')
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleInput', 'eventCategoryFilter', 'request', false]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleInput', 'eventCategoryFilter', 'request', false]])
 })
 
 test('setTimelineRangePreset', async () => {
@@ -160,7 +160,7 @@ test('setTimelineRangePreset', async () => {
     },
   })
   await ChatDebug.setTimelineRangePreset('all')
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleInput', 'timelineRangePreset', 'all', false]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleInput', 'timelineRangePreset', 'all', false]])
 })
 
 test('setShowInputEvents', async () => {
@@ -170,7 +170,7 @@ test('setShowInputEvents', async () => {
     },
   })
   await ChatDebug.setShowInputEvents(true)
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleInput', 'showInputEvents', '', true]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleInput', 'showInputEvents', '', true]])
 })
 
 test('setShowResponsePartEvents', async () => {
@@ -180,7 +180,7 @@ test('setShowResponsePartEvents', async () => {
     },
   })
   await ChatDebug.setShowResponsePartEvents(true)
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleInput', 'showResponsePartEvents', '', true]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleInput', 'showResponsePartEvents', '', true]])
 })
 
 test('setShowEventStreamFinishedEvents', async () => {
@@ -190,7 +190,7 @@ test('setShowEventStreamFinishedEvents', async () => {
     },
   })
   await ChatDebug.setShowEventStreamFinishedEvents(true)
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleInput', 'showEventStreamFinishedEvents', '', true]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleInput', 'showEventStreamFinishedEvents', '', true]])
 })
 
 test('handleInput', async () => {
@@ -200,7 +200,7 @@ test('handleInput', async () => {
     },
   })
   await ChatDebug.handleInput('filter', 'alpha', false)
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleInput', 'filter', 'alpha', false]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleInput', 'filter', 'alpha', false]])
 })
 
 test('selectEventRow', async () => {
@@ -210,7 +210,7 @@ test('selectEventRow', async () => {
     },
   })
   await ChatDebug.selectEventRow(3)
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleEventRowClick', '3']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleEventRowClick', '3']])
 })
 
 test('closeDetails', async () => {
@@ -220,7 +220,7 @@ test('closeDetails', async () => {
     },
   })
   await ChatDebug.closeDetails()
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleInput', 'closeDetails', 'close', false]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleInput', 'closeDetails', 'close', false]])
 })
 
 test('openTabPreview', async () => {
@@ -230,7 +230,7 @@ test('openTabPreview', async () => {
     },
   })
   await ChatDebug.openTabPreview()
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleInput', 'detailTab', 'preview', false]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleInput', 'detailTab', 'preview', false]])
 })
 
 test('openTabPayload', async () => {
@@ -240,7 +240,7 @@ test('openTabPayload', async () => {
     },
   })
   await ChatDebug.openTabPayload()
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleInput', 'detailTab', 'payload', false]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleInput', 'detailTab', 'payload', false]])
 })
 
 test('openTabResponse', async () => {
@@ -250,7 +250,7 @@ test('openTabResponse', async () => {
     },
   })
   await ChatDebug.openTabResponse()
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleInput', 'detailTab', 'response', false]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleInput', 'detailTab', 'response', false]])
 })
 
 test('openTab', async () => {
@@ -262,7 +262,7 @@ test('openTab', async () => {
 
   await ChatDebug.openTab('headers')
 
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleInput', 'detailTab', 'headers', false]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleInput', 'detailTab', 'headers', false]])
 })
 
 test('openTabTiming', async () => {
@@ -272,7 +272,7 @@ test('openTabTiming', async () => {
     },
   })
   await ChatDebug.openTabTiming()
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleInput', 'detailTab', 'timing', false]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleInput', 'detailTab', 'timing', false]])
 })
 
 test('setIndexedDbSupportForTest', async () => {
@@ -282,7 +282,7 @@ test('setIndexedDbSupportForTest', async () => {
     },
   })
   await ChatDebug.setIndexedDbSupportForTest(false)
-  expect(mockRpc.invocations).toEqual([['ChatDebug.setIndexedDbSupportForTest', false]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.setIndexedDbSupportForTest', false]])
 })
 
 test('resetIndexedDbSupportForTest', async () => {
@@ -292,7 +292,7 @@ test('resetIndexedDbSupportForTest', async () => {
     },
   })
   await ChatDebug.resetIndexedDbSupportForTest()
-  expect(mockRpc.invocations).toEqual([['ChatDebug.setIndexedDbSupportForTest']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.setIndexedDbSupportForTest']])
 })
 
 test('setSessionId', async () => {
@@ -302,7 +302,7 @@ test('setSessionId', async () => {
     },
   })
   await ChatDebug.setSessionId('session-1')
-  expect(mockRpc.invocations).toEqual([['ChatDebug.setSessionId', 'session-1']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.setSessionId', 'session-1']])
 })
 
 test('appendStoredEventForTest', async () => {
@@ -316,7 +316,7 @@ test('appendStoredEventForTest', async () => {
     type: 'request',
   }
   await ChatDebug.appendStoredEventForTest(event)
-  expect(mockRpc.invocations).toEqual([['ChatDebug.appendStoredEventForTest', event]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.appendStoredEventForTest', event]])
 })
 
 test('handleClickRefresh', async () => {
@@ -326,7 +326,7 @@ test('handleClickRefresh', async () => {
     },
   })
   await ChatDebug.handleClickRefresh()
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleClickRefresh']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleClickRefresh']])
 })
 
 test('handleTimelineDoubleClick', async () => {
@@ -336,7 +336,7 @@ test('handleTimelineDoubleClick', async () => {
     },
   })
   await ChatDebug.handleTimelineDoubleClick()
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleTimelineDoubleClick']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleTimelineDoubleClick']])
 })
 
 test('toggleHeadersSection', async () => {
@@ -346,7 +346,7 @@ test('toggleHeadersSection', async () => {
     },
   })
   await ChatDebug.toggleHeadersSection('request')
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleInput', 'toggleHeadersSection', 'request', false]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleInput', 'toggleHeadersSection', 'request', false]])
 })
 
 test('handleRootContextMenu', async () => {
@@ -356,7 +356,7 @@ test('handleRootContextMenu', async () => {
     },
   })
   await ChatDebug.handleRootContextMenu()
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleRootContextMenu']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleRootContextMenu']])
 })
 
 test('handleHeaderContextMenu', async () => {
@@ -366,7 +366,7 @@ test('handleHeaderContextMenu', async () => {
     },
   })
   await ChatDebug.handleHeaderContextMenu(10, 20)
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleHeaderContextMenu', 10, 20]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleHeaderContextMenu', 10, 20]])
 })
 
 test('handlePreviewTextPointerDown', async () => {
@@ -376,7 +376,7 @@ test('handlePreviewTextPointerDown', async () => {
     },
   })
   await ChatDebug.handlePreviewTextPointerDown(11, 22)
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handlePreviewTextPointerDown', 11, 22]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handlePreviewTextPointerDown', 11, 22]])
 })
 
 test('handleTableFocus', async () => {
@@ -386,7 +386,7 @@ test('handleTableFocus', async () => {
     },
   })
   await ChatDebug.handleTableFocus()
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleTableFocus']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleTableFocus']])
 })
 
 test('handleTimelinePointerDown', async () => {
@@ -396,7 +396,7 @@ test('handleTimelinePointerDown', async () => {
     },
   })
   await ChatDebug.handleTimelinePointerDown('request', 101, 202)
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleTimelinePointerDown', 'request', 101, 202]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleTimelinePointerDown', 'request', 101, 202]])
 })
 
 test('handleTimelinePointerMove', async () => {
@@ -406,7 +406,7 @@ test('handleTimelinePointerMove', async () => {
     },
   })
   await ChatDebug.handleTimelinePointerMove(303)
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleTimelinePointerMove', 303]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleTimelinePointerMove', 303]])
 })
 
 test('handleTimelinePointerUp', async () => {
@@ -416,7 +416,7 @@ test('handleTimelinePointerUp', async () => {
     },
   })
   await ChatDebug.handleTimelinePointerUp(404)
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleTimelinePointerUp', 404]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleTimelinePointerUp', 404]])
 })
 
 test('openTabTokens', async () => {
@@ -426,7 +426,7 @@ test('openTabTokens', async () => {
     },
   })
   await ChatDebug.openTabTokens()
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleInput', 'detailTab', 'tokens', false]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleInput', 'detailTab', 'tokens', false]])
 })
 
 test('openTabHeaders', async () => {
@@ -436,7 +436,7 @@ test('openTabHeaders', async () => {
     },
   })
   await ChatDebug.openTabHeaders()
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleInput', 'detailTab', 'headers', false]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleInput', 'detailTab', 'headers', false]])
 })
 
 test('handleTableBodyContextMenu', async () => {
@@ -446,7 +446,7 @@ test('handleTableBodyContextMenu', async () => {
     },
   })
   await ChatDebug.handleTableBodyContextMenu(55, 66)
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleTableBodyContextMenu', 55, 66]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleTableBodyContextMenu', 55, 66]])
 })
 
 test('shouldHavePayload wraps renderer errors with autofix metadata', async () => {
@@ -474,7 +474,7 @@ test('shouldHavePayload wraps renderer errors with autofix metadata', async () =
     expectedPayload,
   })
 
-  expect(mockRpc.invocations).toEqual([['ChatDebug.shouldHavePayload', expectedPayload]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.shouldHavePayload', expectedPayload]])
 })
 
 test('shouldHavePayload uses renderer error actual field when actualPayload is missing', async () => {
@@ -502,7 +502,7 @@ test('shouldHavePayload uses renderer error actual field when actualPayload is m
     expectedPayload,
   })
 
-  expect(mockRpc.invocations).toEqual([['ChatDebug.shouldHavePayload', expectedPayload]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.shouldHavePayload', expectedPayload]])
 })
 
 test('shouldHavePayload leaves actualPayload undefined for non-object renderer errors', async () => {
@@ -521,7 +521,7 @@ test('shouldHavePayload leaves actualPayload undefined for non-object renderer e
     expectedPayload,
   })
 
-  expect(mockRpc.invocations).toEqual([['ChatDebug.shouldHavePayload', expectedPayload]])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.shouldHavePayload', expectedPayload]])
 })
 
 test('shouldHavePayload2 compares payload locally', async () => {
@@ -558,7 +558,7 @@ test('shouldHavePayload2 compares payload locally', async () => {
 
   await expect(ChatDebug.shouldHavePayload2(expectedPayload)).resolves.toBeUndefined()
 
-  expect(mockRpc.invocations).toEqual([['ChatDebug.getPayload']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.getPayload']])
 })
 
 test('shouldHavePayload2 wraps local comparison errors with autofix metadata', async () => {
@@ -589,7 +589,7 @@ test('shouldHavePayload2 wraps local comparison errors with autofix metadata', a
     message: 'Expected payload.items[0].id to equal 2 but got 1',
   })
 
-  expect(mockRpc.invocations).toEqual([['ChatDebug.getPayload']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.getPayload']])
 })
 
 test('shouldHaveResponse compares response locally', async () => {
@@ -612,7 +612,7 @@ test('shouldHaveResponse compares response locally', async () => {
 
   await expect(ChatDebug.shouldHaveResponse(expectedPayload)).resolves.toBeUndefined()
 
-  expect(mockRpc.invocations).toEqual([['ChatDebug.getResponse']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.getResponse']])
 })
 
 test('shouldHaveResponse wraps local comparison errors with autofix metadata', async () => {
@@ -639,7 +639,7 @@ test('shouldHaveResponse wraps local comparison errors with autofix metadata', a
     name: 'ChatDebugShouldHavePayloadError',
   })
 
-  expect(mockRpc.invocations).toEqual([['ChatDebug.getResponse']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.getResponse']])
 })
 
 test('handleEventCategoryFilter', async () => {
@@ -651,5 +651,5 @@ test('handleEventCategoryFilter', async () => {
 
   await ChatDebug.handleEventCategoryFilter('network')
 
-  expect(mockRpc.invocations).toEqual([['ChatDebug.handleEventCategoryFilter', 'network']])
+  expect(mockRpc.invocations).toStrictEqual([['ChatDebug.handleEventCategoryFilter', 'network']])
 })

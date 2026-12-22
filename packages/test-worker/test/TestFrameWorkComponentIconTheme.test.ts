@@ -11,13 +11,13 @@ test('setIconTheme', async () => {
 
   await IconTheme.setIconTheme('vs-code-icon-theme')
 
-  expect(mockRpc.invocations).toEqual([['IconTheme.setIconTheme', 'vs-code-icon-theme']])
+  expect(mockRpc.invocations).toStrictEqual([['IconTheme.setIconTheme', 'vs-code-icon-theme']])
 })
 
 test('getFileIcon', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
     'IconTheme.getFileIcon'(file: { name: string }) {
-      expect(file).toEqual({ name: 'test.xml' })
+      expect(file).toStrictEqual({ name: 'test.xml' })
       return 'file-icon.svg'
     },
   })
@@ -25,7 +25,7 @@ test('getFileIcon', async () => {
   const result = await IconTheme.getFileIcon({ name: 'test.xml' })
 
   expect(result).toBe('file-icon.svg')
-  expect(mockRpc.invocations).toEqual([['IconTheme.getFileIcon', { name: 'test.xml' }]])
+  expect(mockRpc.invocations).toStrictEqual([['IconTheme.getFileIcon', { name: 'test.xml' }]])
 })
 
 test('getFileIcon propagates rpc errors', async () => {
@@ -37,5 +37,5 @@ test('getFileIcon propagates rpc errors', async () => {
 
   await expect(IconTheme.getFileIcon({ name: 'test.xml' })).rejects.toThrow('icon lookup failed')
 
-  expect(mockRpc.invocations).toEqual([['IconTheme.getFileIcon', { name: 'test.xml' }]])
+  expect(mockRpc.invocations).toStrictEqual([['IconTheme.getFileIcon', { name: 'test.xml' }]])
 })

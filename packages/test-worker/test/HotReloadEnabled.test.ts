@@ -10,7 +10,7 @@ test('hotReloadEnabled returns true when preference is truthy', async () => {
   })
   const result = await hotReloadEnabled()
   expect(result).toBe(true)
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'E2eTest.hotReload']])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'E2eTest.hotReload']])
 })
 
 test('hotReloadEnabled returns false when preference is falsy', async () => {
@@ -21,7 +21,7 @@ test('hotReloadEnabled returns false when preference is falsy', async () => {
   })
   const result = await hotReloadEnabled()
   expect(result).toBe(false)
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'E2eTest.hotReload']])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'E2eTest.hotReload']])
 })
 
 test('hotReloadEnabled returns false when preference is null', async () => {
@@ -32,7 +32,7 @@ test('hotReloadEnabled returns false when preference is null', async () => {
   })
   const result = await hotReloadEnabled()
   expect(result).toBe(false)
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'E2eTest.hotReload']])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'E2eTest.hotReload']])
 })
 
 test('hotReloadEnabled returns false when preference is undefined', async () => {
@@ -43,7 +43,7 @@ test('hotReloadEnabled returns false when preference is undefined', async () => 
   })
   const result = await hotReloadEnabled()
   expect(result).toBe(false)
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'E2eTest.hotReload']])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'E2eTest.hotReload']])
 })
 
 test('hotReloadEnabled returns false when preference is empty string', async () => {
@@ -54,7 +54,7 @@ test('hotReloadEnabled returns false when preference is empty string', async () 
   })
   const result = await hotReloadEnabled()
   expect(result).toBe(false)
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'E2eTest.hotReload']])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'E2eTest.hotReload']])
 })
 
 test('hotReloadEnabled returns true when preference is number 1', async () => {
@@ -65,5 +65,5 @@ test('hotReloadEnabled returns true when preference is number 1', async () => {
   })
   const result = await hotReloadEnabled()
   expect(result).toBe(true)
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'E2eTest.hotReload']])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'E2eTest.hotReload']])
 })

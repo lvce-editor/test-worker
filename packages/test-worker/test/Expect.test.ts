@@ -25,7 +25,9 @@ test('toHaveText: ok path', async () => {
   const expectLocator = ExpectMod.expect(locator)
   await expectLocator.toHaveText('Hello')
 
-  expect(mockRpc.invocations).toEqual([['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToHaveText, { text: 'Hello' }]])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToHaveText, { text: 'Hello' }],
+  ])
 })
 
 test('sends chained, has-text, and nth locator data without duplicate selector text', async () => {
@@ -39,7 +41,7 @@ test('sends chained, has-text, and nth locator data without duplicate selector t
   const expectLocator = ExpectMod.expect(locator)
   await expectLocator.toBeVisible()
 
-  expect(mockRpc.invocations).toEqual([['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToBeVisible, {}]])
+  expect(mockRpc.invocations).toStrictEqual([['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToBeVisible, {}]])
 })
 
 test('keeps legacy locator payload for webview conditions', async () => {
@@ -57,7 +59,7 @@ test('keeps legacy locator payload for webview conditions', async () => {
 
   await ExpectMod.expect(locator).toBeVisible()
 
-  expect(invocations).toEqual([['TestFrameWork.checkSingleElementCondition', locator, ConditionType.ToBeVisible, {}]])
+  expect(invocations).toStrictEqual([['TestFrameWork.checkSingleElementCondition', locator, ConditionType.ToBeVisible, {}]])
 })
 
 test('toHaveText: error path builds ConditionErrors', async () => {
@@ -77,7 +79,7 @@ test('toHaveText: error path builds ConditionErrors', async () => {
   })
 
   // Verify the RPC was called
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToHaveText, { text: 'World' }],
     ['TestFrameWork.checkConditionError', ConditionType.ToHaveText, locator._parsed, { text: 'World' }],
   ])
@@ -92,7 +94,7 @@ test('toHaveCount: validates number', async () => {
   const locator = createLocator('.item')
   const expectLocator = ExpectMod.expect(locator)
   await expectLocator.toHaveCount(2)
-  expect(mockRpc.invocations).toEqual([['TestFrameWork.checkMultiElementCondition', locator._parsed, ConditionType.ToHaveCount, { count: 2 }]])
+  expect(mockRpc.invocations).toStrictEqual([['TestFrameWork.checkMultiElementCondition', locator._parsed, ConditionType.ToHaveCount, { count: 2 }]])
 })
 
 test('toBeVisible: negated throws guidance', async () => {
@@ -117,7 +119,7 @@ test('checkMultiElementCondition: error path builds ConditionErrors', async () =
     message: expect.stringContaining('expected .item to have count 2 but was 1'),
   })
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TestFrameWork.checkMultiElementCondition', locator._parsed, ConditionType.ToHaveCount, { count: 2 }],
     ['TestFrameWork.checkConditionError', ConditionType.ToHaveCount, locator._parsed],
   ])
@@ -134,7 +136,7 @@ test('toBeVisible: success path', async () => {
   const expectLocator = ExpectMod.expect(locator)
   await expectLocator.toBeVisible()
 
-  expect(mockRpc.invocations).toEqual([['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToBeVisible, {}]])
+  expect(mockRpc.invocations).toStrictEqual([['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToBeVisible, {}]])
 })
 
 test('toContainText: success path', async () => {
@@ -148,7 +150,7 @@ test('toContainText: success path', async () => {
   const expectLocator = ExpectMod.expect(locator)
   await expectLocator.toContainText('Hello World')
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToContainText, { text: 'Hello World' }],
   ])
 })
@@ -169,7 +171,7 @@ test('toContainText: error path', async () => {
     message: expect.stringContaining('expected selector div to contain text "World" but was "Hello"'),
   })
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToContainText, { text: 'World' }],
     ['TestFrameWork.checkConditionError', ConditionType.ToContainText, locator._parsed, { text: 'World' }],
   ])
@@ -186,7 +188,7 @@ test('toHaveValue: success path', async () => {
   const expectLocator = ExpectMod.expect(locator)
   await expectLocator.toHaveValue('test value')
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToHaveValue, { value: 'test value' }],
   ])
 })
@@ -207,7 +209,7 @@ test('toHaveValue: error path', async () => {
     message: expect.stringContaining('expected selector input to have value expected value'),
   })
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToHaveValue, { value: 'expected value' }],
   ])
 })
@@ -223,7 +225,7 @@ test('toBeFocused: success path', async () => {
   const expectLocator = ExpectMod.expect(locator)
   await expectLocator.toBeFocused()
 
-  expect(mockRpc.invocations).toEqual([['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToBeFocused, undefined]])
+  expect(mockRpc.invocations).toStrictEqual([['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToBeFocused, undefined]])
 })
 
 test('toBeFocused: error path', async () => {
@@ -242,9 +244,9 @@ test('toBeFocused: error path', async () => {
     message: expect.stringContaining('expected input to be focused but active element is false'),
   })
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToBeFocused, undefined],
-    ['TestFrameWork.checkConditionError', ConditionType.ToBeFocused, locator._parsed, undefined],
+    ['TestFrameWork.checkConditionError', ConditionType.ToBeFocused, locator._parsed],
   ])
 })
 
@@ -259,7 +261,7 @@ test('toHaveCSS: success path', async () => {
   const expectLocator = ExpectMod.expect(locator)
   await expectLocator.toHaveCSS('color', 'red')
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToHaveCss, { key: 'color', value: 'red' }],
   ])
 })
@@ -280,7 +282,7 @@ test('toHaveCSS: error path', async () => {
     message: expect.stringContaining('expected div to have css color red but was blue'),
   })
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToHaveCss, { key: 'color', value: 'red' }],
     ['TestFrameWork.checkConditionError', ConditionType.ToHaveCss, locator._parsed, { key: 'color', value: 'red' }],
   ])
@@ -297,7 +299,7 @@ test('toHaveAttribute: success path', async () => {
   const expectLocator = ExpectMod.expect(locator)
   await expectLocator.toHaveAttribute('type', 'text')
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToHaveAttribute, { key: 'type', value: 'text' }],
   ])
 })
@@ -318,7 +320,7 @@ test('toHaveAttribute: error path', async () => {
     message: expect.stringContaining('expected input to have attribute type text but was password'),
   })
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToHaveAttribute, { key: 'type', value: 'text' }],
     ['TestFrameWork.checkConditionError', ConditionType.ToHaveAttribute, locator._parsed, { key: 'type', value: 'text' }],
   ])
@@ -335,7 +337,7 @@ test('toHaveJSProperty: success path', async () => {
   const expectLocator = ExpectMod.expect(locator)
   await expectLocator.toHaveJSProperty('innerHTML', '<span>test</span>')
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToHaveJSProperty, { key: 'innerHTML', value: '<span>test</span>' }],
   ])
 })
@@ -356,7 +358,7 @@ test('toHaveJSProperty: error path', async () => {
     message: expect.stringContaining('expected div to have js property innerHTML <span>test</span> but was <div>different</div>'),
   })
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToHaveJSProperty, { key: 'innerHTML', value: '<span>test</span>' }],
     ['TestFrameWork.checkConditionError', ConditionType.ToHaveJSProperty, locator._parsed, { key: 'innerHTML', value: '<span>test</span>' }],
   ])
@@ -379,7 +381,7 @@ test('toHaveJSProperty: accepts primitive values and rejects objects at compile 
   }
   expect(typeof rejectObjectValue).toBe('function')
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToHaveJSProperty, { key: 'error', value: null }],
   ])
 })
@@ -395,7 +397,7 @@ test('toHaveClass: success path', async () => {
   const expectLocator = ExpectMod.expect(locator)
   await expectLocator.toHaveClass('active')
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToHaveClass, { className: 'active' }],
   ])
 })
@@ -416,7 +418,7 @@ test('toHaveClass: error path', async () => {
     message: expect.stringContaining('expected div to have class active'),
   })
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToHaveClass, { className: 'active' }],
     ['TestFrameWork.checkConditionError', ConditionType.ToHaveClass, locator._parsed, { className: 'active' }],
   ])
@@ -433,7 +435,9 @@ test('toHaveId: success path', async () => {
   const expectLocator = ExpectMod.expect(locator)
   await expectLocator.toHaveId('my-element')
 
-  expect(mockRpc.invocations).toEqual([['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToHaveId, { id: 'my-element' }]])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToHaveId, { id: 'my-element' }],
+  ])
 })
 
 test('toHaveId: error path', async () => {
@@ -452,7 +456,7 @@ test('toHaveId: error path', async () => {
     message: expect.stringContaining('expected div to have id my-element but was different-id'),
   })
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TestFrameWork.checkSingleElementCondition', locator._parsed, ConditionType.ToHaveId, { id: 'my-element' }],
     ['TestFrameWork.checkConditionError', ConditionType.ToHaveId, locator._parsed, { id: 'my-element' }],
   ])
@@ -469,7 +473,7 @@ test('toBeHidden: success path', async () => {
   const expectLocator = ExpectMod.expect(locator)
   await expectLocator.toBeHidden()
 
-  expect(mockRpc.invocations).toEqual([['TestFrameWork.checkMultiElementCondition', locator._parsed, ConditionType.ToBeHidden, {}]])
+  expect(mockRpc.invocations).toStrictEqual([['TestFrameWork.checkMultiElementCondition', locator._parsed, ConditionType.ToBeHidden, {}]])
 })
 
 test('toBeHidden: error path', async () => {
@@ -488,7 +492,7 @@ test('toBeHidden: error path', async () => {
     message: expect.stringContaining('expected div to be hidden'),
   })
 
-  expect(mockRpc.invocations).toEqual([['TestFrameWork.checkMultiElementCondition', locator._parsed, ConditionType.ToBeHidden, {}]])
+  expect(mockRpc.invocations).toStrictEqual([['TestFrameWork.checkMultiElementCondition', locator._parsed, ConditionType.ToBeHidden, {}]])
 })
 
 test('screenshot matcher awaits the runner and forwards chained locator and fixture URI', async () => {
@@ -499,7 +503,7 @@ test('screenshot matcher awaits the runner and forwards chained locator and fixt
     },
   })
   await expect(ExpectMod.expect(locator).toMatchScreenShot('about/dialog.svg')).rejects.toThrow('SVG screenshot is missing: about/dialog.svg')
-  expect(mockRpc.invocations).toEqual([['TestFrameWork.toMatchScreenShot', locator._parsed, 'about/dialog.svg']])
+  expect(mockRpc.invocations).toStrictEqual([['TestFrameWork.toMatchScreenShot', locator._parsed, 'about/dialog.svg']])
 })
 
 test('screenshot matcher passes when the runner resolves', async () => {

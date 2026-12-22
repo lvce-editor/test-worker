@@ -6,7 +6,7 @@ test('create locator with selector only', () => {
   const locator = createLocator('button')
 
   expect(locator._selector).toBe('button')
-  expect(locator._parsed).toEqual([
+  expect(locator._parsed).toStrictEqual([
     {
       selector: 'button',
       type: 1,
@@ -21,7 +21,7 @@ test('create locator with selector and hasText option', () => {
   const locator = createLocator('button', options)
 
   expect(locator._selector).toBe('button')
-  expect(locator._parsed).toEqual([
+  expect(locator._parsed).toStrictEqual([
     {
       selector: 'button',
       type: 1,
@@ -40,7 +40,7 @@ test('create locator with selector and nth option', () => {
   const locator = createLocator('button', options)
 
   expect(locator._selector).toBe('button')
-  expect(locator._parsed).toEqual([
+  expect(locator._parsed).toStrictEqual([
     {
       selector: 'button',
       type: 1,
@@ -60,7 +60,7 @@ test('create locator with all options', () => {
   const locator = createLocator('button', options)
 
   expect(locator._selector).toBe('button')
-  expect(locator._parsed).toEqual([
+  expect(locator._parsed).toStrictEqual([
     {
       selector: 'button',
       type: 1,
@@ -81,7 +81,7 @@ test('create locator with empty options object', () => {
   const locator = createLocator('button', options)
 
   expect(locator._selector).toBe('button')
-  expect(locator._parsed).toEqual([
+  expect(locator._parsed).toStrictEqual([
     {
       selector: 'button',
       type: 1,
@@ -92,7 +92,7 @@ test('create locator with empty options object', () => {
 test('create locator parses combined css and text selector', () => {
   const locator = createLocator('.button text=Save')
 
-  expect(locator._parsed).toEqual([
+  expect(locator._parsed).toStrictEqual([
     {
       selector: '.button',
       type: 1,

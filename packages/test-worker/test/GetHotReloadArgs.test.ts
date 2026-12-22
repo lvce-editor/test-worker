@@ -16,7 +16,7 @@ const createMockTestInfoItem = (overrides?: Partial<TestInfoItem>): TestInfoItem
 test('returns shouldHotReload false when latestItem is undefined', () => {
   const result = getHotReloadArgs(undefined, mockLocationHref, mockTime)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     assetDir: '',
     platform: 0,
     shouldHotReload: false,
@@ -28,7 +28,7 @@ test('returns shouldHotReload false when inProgress is true', () => {
   const latestItem = createMockTestInfoItem({ inProgress: true })
   const result = getHotReloadArgs(latestItem, mockLocationHref, mockTime)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     assetDir: '',
     platform: 0,
     shouldHotReload: false,
@@ -46,7 +46,7 @@ test('returns shouldHotReload true when latestItem is valid and inProgress is fa
 
   const result = getHotReloadArgs(latestItem, mockLocationHref, mockTime)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     assetDir: '/my-assets',
     platform: 2,
     shouldHotReload: true,
@@ -62,7 +62,7 @@ test('adds time query parameter to URL', () => {
 
   const result = getHotReloadArgs(latestItem, mockLocationHref, time)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     assetDir: '/assets',
     platform: 1,
     shouldHotReload: true,
@@ -76,7 +76,7 @@ test('preserves assetDir from latestItem', () => {
 
   const result = getHotReloadArgs(latestItem, mockLocationHref, mockTime)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     assetDir,
     platform: 1,
     shouldHotReload: true,
@@ -90,7 +90,7 @@ test('preserves platform from latestItem', () => {
 
   const result = getHotReloadArgs(latestItem, mockLocationHref, mockTime)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     assetDir: '/assets',
     platform,
     shouldHotReload: true,
@@ -111,7 +111,7 @@ test('handles different URL formats', () => {
 
     const result = getHotReloadArgs(latestItem, mockLocationHref, mockTime)
 
-    expect(result).toEqual({
+    expect(result).toStrictEqual({
       assetDir: '/assets',
       platform: 1,
       shouldHotReload: true,
@@ -125,7 +125,7 @@ test('handles empty assetDir', () => {
 
   const result = getHotReloadArgs(latestItem, mockLocationHref, mockTime)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     assetDir: '',
     platform: 1,
     shouldHotReload: true,
@@ -138,7 +138,7 @@ test('handles platform 0', () => {
 
   const result = getHotReloadArgs(latestItem, mockLocationHref, mockTime)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     assetDir: '/assets',
     platform: 0,
     shouldHotReload: true,
@@ -152,7 +152,7 @@ test('uses locationHref for query parameter construction', () => {
 
   const result = getHotReloadArgs(latestItem, customLocationHref, mockTime)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     assetDir: '/assets',
     platform: 1,
     shouldHotReload: true,
