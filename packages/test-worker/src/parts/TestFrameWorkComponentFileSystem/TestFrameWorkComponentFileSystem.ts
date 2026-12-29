@@ -112,6 +112,14 @@ export const shouldHaveFile = async (uri: string, expectedContent: string): Prom
   }
 }
 
+export const shouldHaveFiles = async (files: readonly FileItem[]): Promise<void> => {
+  await Promise.all(
+    files.map((file) => {
+      return shouldHaveFile(file.uri, file.content)
+    }),
+  )
+}
+
 export const remove = async (uri: string): Promise<void> => {
   await RendererWorker.invoke('FileSystem.remove', uri)
 }
