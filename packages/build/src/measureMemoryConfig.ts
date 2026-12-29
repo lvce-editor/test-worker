@@ -18,7 +18,9 @@ import { root } from './root.ts'
 // Ubuntu PR CI measured the candidate at 812,688 bytes (over the 811,500 limit). Threshold raised to 813,000 (312 bytes headroom).
 // Card 6b3187618a8accf28622879a (clickItem test API, +1 thin wrapper): local Linux main 812,628 -> candidate 813,020 bytes (+392, +0.05%).
 // Ubuntu PR CI measured the candidate at 813,020 bytes and macOS at 813,092 bytes (over the 813,000 limit). Threshold raised to 813,500 (408 bytes headroom over the highest measured candidate).
-export const threshold = 813_500
+// Card 6b30422a29d99432dcc8089b (FileSystem.shouldHaveFiles, +1 thin wrapper): local Linux main 813,020 -> candidate 813,700 bytes (+680, +0.08%).
+// PR CI measured the candidate at 813,700 bytes on Ubuntu and Windows and 813,772 bytes on macOS (over the 813,500 limit). Threshold raised to 814,200 (428 bytes headroom over the highest measured candidate).
+export const threshold = 814_200
 
 export const instantiations = 181_000
 
