@@ -298,7 +298,7 @@ export const toggleBlockComment = async (): Promise<void> => {
 }
 
 export const selectAll = async (): Promise<void> => {
-  await ActiveEditorWorker.invoke('Editor.toggleBlockComment')
+  await ActiveEditorWorker.invoke('Editor.selectAll')
 }
 
 export const openColorPicker = async (): Promise<void> => {
@@ -453,11 +453,11 @@ export const shouldHaveSelections = async (expectedSelections: Uint32Array): Pro
 }
 
 export const undo = async (): Promise<void> => {
-  await EditorWorker.invoke('Editor.undo')
+  await ActiveEditorWorker.invoke('Editor.undo')
 }
 
 export const redo = async (): Promise<void> => {
-  await EditorWorker.invoke('Editor.redo')
+  await ActiveEditorWorker.invoke('Editor.redo')
 }
 
 export const shouldHaveDiagnostics = async (expectedDiagnostics: readonly Diagnostic[]): Promise<void> => {

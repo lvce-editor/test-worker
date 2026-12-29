@@ -769,13 +769,13 @@ test('toggleBlockComment', async () => {
 
 test('selectAll', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
-    'Editor.toggleBlockComment'() {
+    'Editor.selectAll'() {
       return undefined
     },
   })
 
   await Editor.selectAll()
-  expect(mockRpc.invocations).toStrictEqual([['Editor.toggleBlockComment']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.selectAll']])
 })
 
 test('openColorPicker', async () => {
@@ -1429,7 +1429,7 @@ test('shouldHaveSelections - throws error when selections do not match', async (
 })
 
 test('undo', async () => {
-  using mockRpc = EditorWorker.registerMockRpc({
+  using mockRpc = RendererWorker.registerMockRpc({
     'Editor.undo'() {
       return undefined
     },
@@ -1440,7 +1440,7 @@ test('undo', async () => {
 })
 
 test('redo', async () => {
-  using mockRpc = EditorWorker.registerMockRpc({
+  using mockRpc = RendererWorker.registerMockRpc({
     'Editor.redo'() {
       return undefined
     },
