@@ -456,6 +456,104 @@ test('shouldHaveFile throws when entry is not a file', async () => {
   expect(mockRpc.invocations).toStrictEqual([['FileSystem.readDirWithFileTypes', 'memfs:///']])
 })
 
+test('shouldHaveFiles passes when all files match', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'FileSystem.readDirWithFileTypes'() {
+      return [
+        { name: 'file1.txt', type: DirentType.File },
+        { name: 'file2.txt', type: DirentType.File },
+      ]
+    },
+    'FileSystem.readFile'(uri: string) {
+      return uri === 'memfs:///file1.txt' ? 'content1' : 'content2'
+    },
+  })
+
+  await FileSystem.shouldHaveFiles([
+    { content: 'content1', uri: 'memfs:///file1.txt' },
+    { content: 'content2', uri: 'memfs:///file2.txt' },
+  ])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['FileSystem.readDirWithFileTypes', 'memfs:///'],
+    ['FileSystem.readDirWithFileTypes', 'memfs:///'],
+    ['FileSystem.readFile', 'memfs:///file1.txt'],
+    ['FileSystem.readFile', 'memfs:///file2.txt'],
+  ])
+})
+
+test('shouldHaveFiles throws when a file does not exist', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'FileSystem.readDirWithFileTypes'(uri: string) {
+      return uri === 'memfs:///' ? [{ name: 'file1.txt', type: DirentType.File }] : []
+    },
+    'FileSystem.readFile'() {
+      return 'content1'
+    },
+  })
+
+  await expect(
+    FileSystem.shouldHaveFiles([
+      { content: 'content1', uri: 'memfs:///file1.txt' },
+      { content: 'content2', uri: 'memfs:///file2.txt' },
+    ]),
+  ).rejects.toThrow('expected filesystem to have file "memfs:///file2.txt" but it was not found')
+  expect(mockRpc.invocations).toContainEqual(['FileSystem.readDirWithFileTypes', 'memfs:///'])
+})
+
+test('shouldHaveFiles throws when file content does not match', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'FileSystem.readDirWithFileTypes'() {
+      return [
+        { name: 'file1.txt', type: DirentType.File },
+        { name: 'file2.txt', type: DirentType.File },
+      ]
+    },
+    'FileSystem.readFile'(uri: string) {
+      return uri === 'memfs:///file1.txt' ? 'content1' : 'actual'
+    },
+  })
+
+  await expect(
+    FileSystem.shouldHaveFiles([
+      { content: 'content1', uri: 'memfs:///file1.txt' },
+      { content: 'expected', uri: 'memfs:///file2.txt' },
+    ]),
+  ).rejects.toThrow('expected file "memfs:///file2.txt" to have content "expected" but got "actual"')
+  expect(mockRpc.invocations).toContainEqual(['FileSystem.readFile', 'memfs:///file2.txt'])
+})
+
+test('shouldHaveFiles checks files in parallel', async () => {
+  const { promise: firstReadDirPromise, resolve: resolveFirstReadDir } = Promise.withResolvers<readonly unknown[]>()
+  let isFirstReadDir = true
+
+  using mockRpc = RendererWorker.registerMockRpc({
+    'FileSystem.readDirWithFileTypes'() {
+      if (isFirstReadDir) {
+        isFirstReadDir = false
+        return firstReadDirPromise
+      }
+      return Promise.resolve([{ name: 'file2.txt', type: DirentType.File }])
+    },
+    'FileSystem.readFile'() {
+      return 'content2'
+    },
+  })
+
+  const resultPromise = FileSystem.shouldHaveFiles([
+    { content: 'content1', uri: 'memfs:///file1.txt' },
+    { content: 'content2', uri: 'memfs:///file2.txt' },
+  ])
+
+  expect(mockRpc.invocations).toStrictEqual([
+    ['FileSystem.readDirWithFileTypes', 'memfs:///'],
+    ['FileSystem.readDirWithFileTypes', 'memfs:///'],
+  ])
+
+  resolveFirstReadDir([{ name: 'file1.txt', type: DirentType.File }])
+
+  await expect(resultPromise).rejects.toThrow('expected file "memfs:///file1.txt" to have content "content1" but got "content2"')
+})
+
 test('createExecutable', async () => {
   const dateNowMock = jest.spyOn(Date, 'now').mockReturnValue(123)
   using mockRpc = RendererWorker.registerMockRpc({

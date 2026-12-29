@@ -13,6 +13,8 @@ export const test: Test = async ({ FileSystem }) => {
     { content: 'café\nこんにちは\n', uri: second },
   ])
 
-  await FileSystem.shouldHaveFile(first, 'replacement content')
-  await FileSystem.shouldHaveFile(second, 'café\nこんにちは\n')
+  await FileSystem.shouldHaveFiles([
+    { content: 'replacement content', uri: first },
+    { content: 'café\nこんにちは\n', uri: second },
+  ])
 }
