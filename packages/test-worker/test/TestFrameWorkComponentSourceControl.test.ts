@@ -46,6 +46,17 @@ test('handleClickSourceControlButtons', async () => {
   expect(mockRpc.invocations).toStrictEqual([['Source Control.handleClickSourceControlButtons', 1, 'commit']])
 })
 
+test('clickItem', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'Source Control.handleClickSourceControlButtons'() {
+      return undefined
+    },
+  })
+
+  await SourceControl.clickItem({ button: 'Stage', index: 1 })
+  expect(mockRpc.invocations).toStrictEqual([['Source Control.handleClickSourceControlButtons', 1, 'Stage']])
+})
+
 test('handleContextMenu', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
     'Source Control.handleContextMenu'() {

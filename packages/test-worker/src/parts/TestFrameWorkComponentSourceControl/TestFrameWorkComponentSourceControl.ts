@@ -18,6 +18,15 @@ export const handleClickSourceControlButtons = async (index: number, name: strin
   await DirectViewWorker.invoke('SourceControl', 'Source Control.handleClickSourceControlButtons', index, name)
 }
 
+export interface ClickItemOptions {
+  readonly button: string
+  readonly index: number
+}
+
+export const clickItem = async ({ button, index }: ClickItemOptions): Promise<void> => {
+  await handleClickSourceControlButtons(index, button)
+}
+
 export const handleContextMenu = async (button: number, x: number, y: number): Promise<void> => {
   await DirectViewWorker.invoke('SourceControl', 'Source Control.handleContextMenu', button, x, y)
 }
