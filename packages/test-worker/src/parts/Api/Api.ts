@@ -16,6 +16,7 @@ import type * as ContextMenu from '../TestFrameWorkComponentContextMenu/TestFram
 import type * as Devcontainer from '../TestFrameWorkComponentDevcontainer/TestFrameWorkComponentDevcontainer.ts'
 import type * as Developer from '../TestFrameWorkComponentDeveloper/TestFrameWorkComponentDeveloper.ts'
 import type * as Dialog from '../TestFrameWorkComponentDialog/TestFrameWorkComponentDialog.ts'
+import type * as Dom from '../TestFrameWorkComponentDom/TestFrameWorkComponentDom.ts'
 import type * as DragAndDrop from '../TestFrameWorkComponentDragAndDrop/TestFrameWorkComponentDragAndDrop.ts'
 import type * as Editor from '../TestFrameWorkComponentEditor/TestFrameWorkComponentEditor.ts'
 import type * as EditorCompletion from '../TestFrameWorkComponentEditorCompletion/TestFrameWorkComponentEditorCompletion.ts'
@@ -95,6 +96,7 @@ export interface Api {
   Developer: typeof Developer
   Dialog: typeof Dialog
   DiffView: typeof DiffView
+  Dom: typeof Dom
   DragAndDrop: typeof DragAndDrop
   Editor: typeof Editor
   EditorCompletion: typeof EditorCompletion

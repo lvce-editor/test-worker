@@ -15,6 +15,7 @@ export * as Devcontainer from '../TestFrameWorkComponentDevcontainer/TestFrameWo
 export * as Developer from '../TestFrameWorkComponentDeveloper/TestFrameWorkComponentDeveloper.ts'
 export * as Dialog from '../TestFrameWorkComponentDialog/TestFrameWorkComponentDialog.ts'
 export * as DiffView from '../TestFrameWorkComponentDiffView/TestFrameWorkComponentDiffView.ts'
+export * as Dom from '../TestFrameWorkComponentDom/TestFrameWorkComponentDom.ts'
 export * as DragAndDrop from '../TestFrameWorkComponentDragAndDrop/TestFrameWorkComponentDragAndDrop.ts'
 export * as Editor from '../TestFrameWorkComponentEditor/TestFrameWorkComponentEditor.ts'
 export * as EditorCompletion from '../TestFrameWorkComponentEditorCompletion/TestFrameWorkComponentEditorCompletion.ts'
