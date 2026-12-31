@@ -1,3 +1,4 @@
+import type { DisposableMockRpc } from '@lvce-editor/rpc-registry'
 import { expect, test } from '@jest/globals'
 import { ExtensionManagementWorker, RendererWorker } from '@lvce-editor/rpc-registry'
 import * as Extension from '../src/parts/TestFrameWorkComponentExtension/TestFrameWorkComponentExtension.ts'
@@ -18,6 +19,83 @@ test('addWebExtension', async () => {
 
   expect(mockRpc.invocations).toStrictEqual([['ExtensionMeta.addWebExtension', 'extensions/web']])
   expect(mockExtensionManagementRpc.invocations).toStrictEqual([['Extensions.addWebExtension', 'extensions/web']])
+})
+
+interface ExtensionMocks extends Disposable {
+  readonly rendererWorker: DisposableMockRpc
+}
+
+const createExtensionMocks = (overrides: Readonly<Record<string, () => unknown>> = {}): ExtensionMocks => {
+  const rendererWorker = RendererWorker.registerMockRpc({
+    'ExtensionMeta.addWebExtension'() {},
+    'ExtensionMeta.removeWebExtension'() {},
+    ...overrides,
+  })
+  const extensionManagementWorker = ExtensionManagementWorker.registerMockRpc({
+    'Extensions.addWebExtension'() {},
+  })
+  return {
+    rendererWorker,
+    [Symbol.dispose](): void {
+      rendererWorker[Symbol.dispose]()
+      extensionManagementWorker[Symbol.dispose]()
+    },
+  }
+}
+
+const failAfterAdding = async (): Promise<void> => {
+  await using _extension = await Extension.addWebExtension('extensions/web')
+  throw new Error('test failed')
+}
+
+const added = ['ExtensionMeta.addWebExtension', 'extensions/web']
+const removed = ['ExtensionMeta.removeWebExtension', 'extensions/web']
+
+test('addWebExtension - removes the extension at the end of the scope', async () => {
+  using mocks = createExtensionMocks()
+  {
+    await using _extension = await Extension.addWebExtension('extensions/web')
+    expect(mocks.rendererWorker.invocations).toStrictEqual([added])
+  }
+  expect(mocks.rendererWorker.invocations).toStrictEqual([added, removed])
+})
+
+test('addWebExtension - removes the extension when the test fails', async () => {
+  using mocks = createExtensionMocks()
+  await expect(failAfterAdding()).rejects.toThrow('test failed')
+  expect(mocks.rendererWorker.invocations).toStrictEqual([added, removed])
+})
+
+test('addWebExtension - removes the extension once when disposed twice', async () => {
+  using mocks = createExtensionMocks()
+  const extension = await Extension.addWebExtension('extensions/web')
+  await Promise.all([extension[Symbol.asyncDispose](), extension[Symbol.asyncDispose]()])
+  await extension[Symbol.asyncDispose]()
+  expect(mocks.rendererWorker.invocations).toStrictEqual([added, removed])
+})
+
+test('addWebExtension - removes the extension when adding it fails halfway', async () => {
+  using mocks = createExtensionMocks({
+    'ExtensionMeta.addWebExtension'() {
+      throw new Error('add failed')
+    },
+    'ExtensionMeta.removeWebExtension'() {
+      throw new Error('remove failed')
+    },
+  })
+  await expect(Extension.addWebExtension('extensions/web')).rejects.toThrow('add failed')
+  expect(mocks.rendererWorker.invocations).toStrictEqual([added, removed])
+})
+
+test('addNodeExtension - returns a disposable extension', async () => {
+  using mocks = createExtensionMocks({
+    'ExtensionMeta.addNodeExtension'() {
+      return undefined
+    },
+  })
+  const extension = await Extension.addNodeExtension('extensions/web')
+  await extension[Symbol.asyncDispose]()
+  expect(mocks.rendererWorker.invocations).toStrictEqual([['ExtensionMeta.addNodeExtension', 'extensions/web'], removed])
 })
 
 test('addNodeExtension', async () => {

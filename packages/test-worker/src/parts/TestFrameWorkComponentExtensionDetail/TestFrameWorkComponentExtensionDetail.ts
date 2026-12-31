@@ -1,4 +1,5 @@
 import { RendererWorker } from '@lvce-editor/rpc-registry'
+import { disposeAfterError, type AddedExtension } from '../AddedExtension/AddedExtension.ts'
 import * as DirectViewWorker from '../DirectViewWorker/DirectViewWorker.ts'
 import { addWebExtension } from '../TestFrameWorkComponentExtension/TestFrameWorkComponentExtension.ts'
 
@@ -172,9 +173,15 @@ export const resetGithubApiMock = async (): Promise<void> => {
   await DirectViewWorker.invoke('ExtensionDetail', 'ExtensionDetail.resetGithubApiMock')
 }
 
-export const openGithubChangelog = async (extensionUri: string, extensionId: string, options: GithubApiMock): Promise<void> => {
-  await addWebExtension(extensionUri)
-  await open(extensionId)
-  await mockGithubApi(options)
-  await selectChangelog()
+export const openGithubChangelog = async (extensionUri: string, extensionId: string, options: GithubApiMock): Promise<AddedExtension> => {
+  const extension = await addWebExtension(extensionUri)
+  try {
+    await open(extensionId)
+    await mockGithubApi(options)
+    await selectChangelog()
+  } catch (error) {
+    await disposeAfterError(extension)
+    throw error
+  }
+  return extension
 }

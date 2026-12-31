@@ -265,6 +265,24 @@ test('openGithubChangelog', async () => {
   ])
 })
 
+test('openGithubChangelog - removes the extension when opening it fails', async () => {
+  using mockExtensionManagementRpc = ExtensionManagementWorker.registerMockRpc({
+    'Extensions.addWebExtension'() {},
+  })
+  using mockRpc = RendererWorker.registerMockRpc({
+    'ExtensionMeta.addWebExtension'() {},
+    'ExtensionMeta.removeWebExtension'() {},
+    'Main.openUri'() {
+      throw new Error('open failed')
+    },
+  })
+
+  await expect(ExtensionDetail.openGithubChangelog('file:///extension', 'test.extension', { type: 'success' })).rejects.toThrow('open failed')
+
+  expect(mockExtensionManagementRpc.invocations).toHaveLength(1)
+  expect(mockRpc.invocations.at(-1)).toStrictEqual(['ExtensionMeta.removeWebExtension', 'file:///extension'])
+})
+
 test('handleChangelogContextMenu', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
     'ExtensionDetail.handleChangelogContextMenu'() {
