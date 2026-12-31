@@ -88,3 +88,25 @@ test('view and add editor locators stay scoped to Ports', () => {
     })
   }
 })
+
+test('add port steps can be invoked individually', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'Ports.handleAddPortInput'() {},
+    'Ports.startAddPort'() {},
+    'Ports.submitAddPort'() {},
+  })
+
+  await Ports.startAddPort()
+  await Ports.handleAddPortInput('3000')
+  await Ports.submitAddPort()
+
+  expect(mockRpc.invocations).toStrictEqual([['Ports.startAddPort'], ['Ports.handleAddPortInput', '3000'], ['Ports.submitAddPort']])
+})
+
+test('root, rows and row locators', () => {
+  const root = { selector: '.Ports', type: 1 }
+  const rows = { selector: '.PortsTableBody .PortsTableRow', type: 1 }
+  expect(Ports.root()).toMatchObject({ _parsed: [root] })
+  expect(Ports.rows()).toMatchObject({ _parsed: [root, rows] })
+  expect(Ports.row(1)).toMatchObject({ _parsed: [root, rows, { index: 1, type: 4 }] })
+})

@@ -2,6 +2,8 @@ import { expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import * as StatusBar from '../src/parts/TestFrameWorkComponentStatusBar/TestFrameWorkComponentStatusBar.ts'
 
+const textElement: StatusBar.StatusBarItemElement = { type: 'text', value: 'test.item' }
+
 test('update calls StatusBar.updateStatusBarItems', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
     'StatusBar.updateStatusBarItems'() {
@@ -15,7 +17,7 @@ test('update calls StatusBar.updateStatusBarItems', async () => {
 test('createItemRight forwards the item', async () => {
   const item = {
     ariaLabel: 'test.item',
-    elements: [{ type: 'text' as const, value: 'test.item' }],
+    elements: [textElement],
     name: 'test.item',
     tooltip: 'test.item',
   }
@@ -31,7 +33,7 @@ test('createItemRight forwards the item', async () => {
 test('updateItemRight forwards the item', async () => {
   const item = {
     ariaLabel: 'test.item',
-    elements: [{ type: 'text' as const, value: 'test.item' }],
+    elements: [textElement],
     name: 'test.item',
     tooltip: 'test.item',
   }
@@ -47,7 +49,7 @@ test('updateItemRight forwards the item', async () => {
 test('updateItemLeft forwards the item', async () => {
   const item = {
     ariaLabel: 'test.item',
-    elements: [{ type: 'text' as const, value: 'test.item' }],
+    elements: [textElement],
     name: 'test.item',
     tooltip: 'test.item',
   }

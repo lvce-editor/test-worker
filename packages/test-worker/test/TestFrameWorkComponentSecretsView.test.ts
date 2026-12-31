@@ -49,3 +49,12 @@ test('actions click the view and selected row buttons', async () => {
     'TestFrameWork.performAction',
   ])
 })
+
+test('row selects the row at the given index', () => {
+  expect(SecretsView.row(2)).toMatchObject({
+    _parsed: [
+      { selector: '.SecretsViewRow', type: 1 },
+      { index: 2, type: 4 },
+    ],
+  })
+})
