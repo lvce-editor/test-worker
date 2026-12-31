@@ -22,7 +22,9 @@ import { root } from './root.ts'
 // PR CI measured the candidate at 813,700 bytes on Ubuntu and Windows and 813,772 bytes on macOS (over the 813,500 limit). Threshold raised to 814,200 (428 bytes headroom over the highest measured candidate).
 // Card 6b359950283cc3024ec5e025 (disposable added extensions): local Linux main 813,700 -> candidate 814,332 bytes (+632, +0.08%).
 // Threshold raised to 814,700 (296 bytes headroom over the expected macOS value of 814,404).
-export const threshold = 814_700
+// Card 6b36147651cbe437af31e141 (Dom page object, +4 thin getters and getElementBounds): local Linux main 814,332 -> candidate 816,296 bytes (+1,964, +0.24%).
+// Ubuntu, macOS and Windows PR CI all measured the candidate at 816,296 bytes (over the 814,700 limit). Threshold raised to 816,600 (304 bytes headroom).
+export const threshold = 816_600
 
 export const instantiations = 181_000
 
