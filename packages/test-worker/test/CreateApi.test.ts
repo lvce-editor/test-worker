@@ -39,6 +39,7 @@ test('createApi includes all expected components', () => {
   expect(api.Dialog).toBeDefined()
   expect(api.DragAndDrop).toBeDefined()
   expect(api.DiffView).toBeDefined()
+  expect(api.Dom.getElementHeight).toBeDefined()
   expect(api.Editor).toBeDefined()
   expect(api.Explorer).toBeDefined()
   expect(api.Extension).toBeDefined()

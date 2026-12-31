@@ -16,6 +16,7 @@ import * as ContextMenu from '../TestFrameWorkComponentContextMenu/TestFrameWork
 import * as Devcontainer from '../TestFrameWorkComponentDevcontainer/TestFrameWorkComponentDevcontainer.ts'
 import * as Developer from '../TestFrameWorkComponentDeveloper/TestFrameWorkComponentDeveloper.ts'
 import * as Dialog from '../TestFrameWorkComponentDialog/TestFrameWorkComponentDialog.ts'
+import * as Dom from '../TestFrameWorkComponentDom/TestFrameWorkComponentDom.ts'
 import * as DragAndDrop from '../TestFrameWorkComponentDragAndDrop/TestFrameWorkComponentDragAndDrop.ts'
 import * as Editor from '../TestFrameWorkComponentEditor/TestFrameWorkComponentEditor.ts'
 import * as EditorCompletion from '../TestFrameWorkComponentEditorCompletion/TestFrameWorkComponentEditorCompletion.ts'
@@ -92,6 +93,7 @@ export const createApi = (platform: number, assetDir: string): Api => {
     Developer,
     Dialog,
     DiffView,
+    Dom,
     DragAndDrop,
     Editor,
     EditorCompletion,
