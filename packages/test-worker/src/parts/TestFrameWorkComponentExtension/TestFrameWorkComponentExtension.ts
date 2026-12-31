@@ -1,4 +1,5 @@
 import { ExtensionManagementWorker, RendererWorker } from '@lvce-editor/rpc-registry'
+import { createAddedExtension, disposeAfterError, type AddedExtension } from '../AddedExtension/AddedExtension.ts'
 
 export interface FormattingTextDocument {
   readonly documentId?: number
@@ -25,11 +26,19 @@ export interface CompletionItem {
   readonly [key: string]: unknown
 }
 
-export const addWebExtension = async (relativePath: string): Promise<void> => {
+// Use `await using _extension = await Extension.addWebExtension(uri)` to remove the extension when the test ends.
+export const addWebExtension = async (relativePath: string): Promise<AddedExtension> => {
   // TODO compute absolutePath
   const absolutePath = relativePath
   await ExtensionManagementWorker.invoke('Extensions.addWebExtension', absolutePath)
-  await RendererWorker.invoke('ExtensionMeta.addWebExtension', absolutePath)
+  const extension = createAddedExtension(absolutePath)
+  try {
+    await RendererWorker.invoke('ExtensionMeta.addWebExtension', absolutePath)
+  } catch (error) {
+    await disposeAfterError(extension)
+    throw error
+  }
+  return extension
 }
 
 export const executeFormattingProvider = async (
@@ -54,10 +63,12 @@ export const disableWorkspace = async (id: string): Promise<void> => {
   await ExtensionManagementWorker.disableWorkspace(id)
 }
 
-export const addNodeExtension = async (relativePath: string): Promise<void> => {
+// The renderer worker does not support node extensions yet and rejects this call.
+export const addNodeExtension = async (relativePath: string): Promise<AddedExtension> => {
   // TODO compute absolutePath
   const absolutePath = relativePath
   await RendererWorker.invoke('ExtensionMeta.addNodeExtension', absolutePath)
+  return createAddedExtension(absolutePath)
 }
 
 export const activateByEvent = async (event: string, assetDir: string, platform: number): Promise<void> => {
