@@ -57,7 +57,9 @@ export const writeFiles = async (files: readonly FileItem[]): Promise<void> => {
   )
 }
 
-export const setFiles: (files: readonly FileItem[]) => Promise<void> = writeFiles
+export const setFiles = async (files: readonly FileItem[]): Promise<void> => {
+  await writeFiles(files)
+}
 
 export interface Dirent {
   readonly name: string

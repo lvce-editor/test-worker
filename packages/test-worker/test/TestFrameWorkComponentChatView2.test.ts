@@ -70,3 +70,8 @@ test('show propagates asynchronous extension command failures', async () => {
   await expect(ChatView2.show()).rejects.toThrow(error)
   expect(mockRpc.invocations).toStrictEqual([['Extensions.executeCommand', 'chat2.show']])
 })
+
+test('locators target the activity toggle and activity items', () => {
+  expect(ChatView2.activityToggleButton()).toMatchObject({ _selector: 'button[name="toggle-activity"]' })
+  expect(ChatView2.activityItems()).toMatchObject({ _selector: '.ChatActivityItem' })
+})

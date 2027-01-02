@@ -46,3 +46,27 @@ test('connect confirms the command is visible before selecting it', async () => 
     ['QuickPick.selectItem', 'WSL: Connect to WSL'],
   ])
 })
+
+test('shouldHaveConnectCommand checks the command without selecting it', async () => {
+  using _renderer = RendererWorker.registerMockRpc({
+    'QuickPick.setValue'() {},
+    'TestFrameWork.checkSingleElementCondition'() {},
+    'Viewlet.openWidget'() {},
+  })
+
+  await Wsl.shouldHaveConnectCommand()
+
+  expect(_renderer.invocations).toStrictEqual([
+    ['Viewlet.openWidget', 'QuickPick', 'everything'],
+    ['QuickPick.setValue', '>WSL: Connect to WSL'],
+    [
+      'TestFrameWork.checkSingleElementCondition',
+      [
+        { selector: '.QuickPickItem', type: 1 },
+        { text: 'WSL: Connect to WSL', type: 3 },
+      ],
+      ConditionType.ToBeVisible,
+      {},
+    ],
+  ])
+})
